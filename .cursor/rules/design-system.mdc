@@ -1,0 +1,30 @@
+---
+description: Design system and content honesty rules for theopaintsil.online (minimal neobrutalism)
+alwaysApply: true
+---
+
+# Design system
+
+`DESIGN.md` is the source of truth. Tokens and primitives live in `app/globals.css`; the machine-readable copy is `.impeccable/design.json`. If a change needs a new token or pattern, update `DESIGN.md` in the same change.
+
+## Visual rules
+
+- Four colours only, used flat: ink `#090909`, charcoal `#242424`, cream `#F4F0E8`, grey `#A6A6A6`. No accent colour, tints or gradients.
+- Grey text only on charcoal or ink, never on cream (2.14:1 fails contrast). Muted text on cream is charcoal.
+- Archivo for everything; width and weight rise with rank. Martian Mono uppercase only for data: dates, types, stacks, counts, stamps.
+- ɔ and Ɔ (Bɔdo) come from Archivo Open O, a self-hosted two-glyph font built from Archivo and limited by `unicode-range`. Keep it first in `--font-sans` and `--font-mono`. Never write Bɔdo as Bodo.
+- Structural rules are 3px ink; dividers are 2px. Square corners everywhere: no border radius.
+- Depth is a 6px hard ink offset shadow. Framed clickable elements press into it. No soft, ambient or blurred shadows, and no glassmorphism.
+- Asymmetric 12-column grid: heading left, support right. Prefer ruled rows to grids of rounded cards.
+- No kicker or eyebrow labels above headings: a heading starts its block. Stamps and metadata go below the title.
+- No decorative icons, logo walls, stock photos, AI illustrations or floating elements. The portrait is the only photograph.
+- Motion: the hero role-strip wipe and the press effect only. Everything respects `prefers-reduced-motion`.
+- Accessibility target is WCAG 2.2 AA: visible focus, 44px targets for controls, one H1 per page, labelled forms with announced errors.
+
+## Content honesty
+
+- Content lives in `lib/content/`. Do not invent dates, employers, clients, metrics, links, screenshots or testimonials.
+- Every role declares an engagement type; every project declares its kind; every skill is `professional` (with evidence through `usedAt` or `usedOn`) or `developing`.
+- Security work declares `context: "lab" | "personal" | "professional"`. Learning and labs are never presented as client work.
+- Unknown facts are omitted, not guessed and not flagged on the page: no placeholders, "coming soon" copy, empty sections or empty stack lists, in development or production. Log open questions in `CONTENT-REVIEW.md`.
+- Keep confidential client names and private audit findings out of the repository and the site.
