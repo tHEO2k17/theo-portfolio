@@ -171,7 +171,9 @@ export default function HomePage() {
                     .filter((skill) => skill.level === "professional")
                     .slice(0, 3)
                     .map((skill) => (
-                      <span key={skill.name} className="whitespace-nowrap">
+                      // No nowrap: a long name such as "Google Cloud (Cloud
+                      // Run, …)" is wider than a phone and was clipped.
+                      <span key={skill.name} className="max-w-full">
                         {skill.name}
                       </span>
                     ))}
