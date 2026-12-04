@@ -342,7 +342,7 @@ export const projects: Project[] = [
     domain: ["Insurtech", "Mobile", "Web"],
     summary: "Compare and buy vehicle and personal insurance.",
     overview:
-      "Insurtech platform for comparing and purchasing vehicle and personal insurance. I handled its development lifecycle, and the product reached production and the app stores.",
+      "Insurtech platform for comparing and purchasing vehicle and personal insurance. I worked on it solo and handled its development lifecycle, and the product reached production and the app stores.",
     technologies: ["React", "Flutter", "Node.js", "PostgreSQL"],
     url: "https://banbo.insure/home",
     featured: false,

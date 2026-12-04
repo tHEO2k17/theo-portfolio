@@ -7,8 +7,8 @@
  * - Echo is not cited: no personal ownership of its backend, frontend or
  *   infrastructure is on record yet.
  * - Borga Money and Banbo are cited only with the scope the owner confirmed
- *   (Borga: end-to-end ownership of the Flutter app; Banbo: the development
- *   lifecycle). No title, client, dates or team attribution is on record.
+ *   (Borga: end-to-end ownership of the Flutter app; Banbo: solo work across
+ *   the development lifecycle). No title, client or dates are on record.
  * - Stride is not cited: no component ownership is on record.
  * - Next.js is not cited until a professional role or project names it.
  * - No availability (part-time, full-time, fixed scope) is stated beyond the
@@ -143,7 +143,7 @@ export const services: Service[] = [
       },
       {
         projectSlug: "banbo",
-        text: "Handled the development lifecycle of Banbo, a platform for comparing and buying vehicle and personal insurance, through to production and the app stores.",
+        text: "Worked solo on Banbo, a platform for comparing and buying vehicle and personal insurance, and handled its development lifecycle through to production and the app stores.",
       },
       {
         experienceId: "nsano",
