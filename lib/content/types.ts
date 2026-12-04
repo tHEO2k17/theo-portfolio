@@ -203,7 +203,10 @@ export interface SecurityEntry {
 export interface EducationEntry {
   degree: string;
   institution: string;
-  year: string;
+  /** Year completed. Omitted for study that did not finish. */
+  year?: string;
+  /** Shown under the institution, e.g. progress on a degree not completed. */
+  note?: string;
 }
 
 export interface RecognitionEntry {

@@ -173,9 +173,14 @@ export default function AboutPage() {
                 <li key={entry.degree} className="flex justify-between gap-4 py-4">
                   <span>
                     <span className="block font-[750]">{entry.degree}</span>
-                    <span className="t-muted">{entry.institution}</span>
+                    <span className="t-muted block">{entry.institution}</span>
+                    {entry.note ? (
+                      <span className="t-small mt-1 block">{entry.note}</span>
+                    ) : null}
                   </span>
-                  <span className="t-data shrink-0 pt-1">{entry.year}</span>
+                  {entry.year ? (
+                    <span className="t-data shrink-0 pt-1">{entry.year}</span>
+                  ) : null}
                 </li>
               ))}
             </ul>
