@@ -269,7 +269,7 @@ export const engagementSteps = [
   {
     title: "Delivery in agreed milestones",
     detail:
-      "Working in your repository and tools, with progress updates and reviewable deliverables at agreed intervals.",
+      "Work in your repository and tools, with progress, reviewable deliverables and updates at agreed intervals.",
   },
   {
     title: "A clean handover",
