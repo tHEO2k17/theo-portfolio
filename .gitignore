@@ -33,6 +33,8 @@ next-env.d.ts
 .netlify
 
 # Owner-only working files, kept local because this repository is public:
-# the content review checklist and unpublished security write-up drafts.
+# the content review checklist, the SEO strategy and unpublished security
+# write-up drafts.
 CONTENT-REVIEW.md
 content/drafts/
+SEO-STRATEGY.md

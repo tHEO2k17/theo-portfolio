@@ -35,7 +35,9 @@ Confirmed by the owner (2026-12-03) and used verbatim across Home, About, Contac
 
 ## Capabilities and Constraints
 
-- Routes: Home, About, Experience, Work (with case studies), Security, Engineering, Writing (articles), Contact.
+- Routes: Home, About, Experience, Work (with case studies), Services, Security, Engineering, Writing (articles), Contact.
+- Services (`/services`) is the one page for freelance and consulting intent. Every offer cites a role or professional project from the record; security is shown as a developing specialisation and explicitly excludes penetration testing, audits and compliance work. No pricing, testimonials, client logos or per-country landing pages.
+- Education: the BSc Information Technology at Ghana Technology University College was not completed (106 of 140 credits). Never present it as awarded.
 - Each role must state its engagement type: employment, consulting, contract, freelance contract or apprenticeship. Some engagements ran concurrently (Juduh with tech11, then with Grundfos); the overlap is intentional and explained on the Experience page.
 - Each project must state its kind: professional work, client project, consulting, contract, internal product, personal project or experiment. Not every project is a public product, and proposals are never presented as delivered.
 - Security content must separate learning, labs and practice from professional client work.

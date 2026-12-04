@@ -214,7 +214,7 @@ All h1–h4 default to weight 800, line-height 1.05, letter-spacing -0.015em and
 **Breakpoints.**
 - 640px (sm): role strip goes from stacked to three cells in a row; header wordmark appears; contact form fields pair up; footer colophon goes horizontal.
 - 768px (md): 4 to 12 columns; portrait moves from a wide 16:9 crop under the role strip to a 4:5 frame in its own column.
-- 1024px (lg): full horizontal nav replaces the Menu button; display size switches to clamp(4rem, 7.1vw, 6rem); header height grows from 4.25rem to 4.75rem; delivered-roles grid goes to four columns.
+- 1024px (lg): full horizontal nav replaces the Menu button, and the header wordmark hides until 1280px (xl) to make room for it; display size switches to clamp(4rem, 7.1vw, 6rem); header height grows from 4.25rem to 4.75rem; delivered-roles grid goes to four columns.
 
 **Responsive behaviour.** Mobile keeps the full story in order: name, role strip, cropped portrait, statement, intro, then both actions inside the first screen. Grid rows collapse to stacked cells; ruled list rows keep their rules. Anchored sections scroll with header-height plus 1rem of padding. Horizontal overflow is clipped at the body.
 
@@ -283,6 +283,7 @@ There are no cards in the soft sense; there are frames.
 - **Manifest:** a definition list of facts, 3px top rule, 2px row rules, mono uppercase keys in a column of minmax(6.5rem, 34%), values in Archivo 600.
 - **Ruled list:** the default list form. First item gets a 3px top rule, every item a 2px bottom rule.
 - **Project dossier:** a ruled row for a project with confirmed detail but no case study (Work page: "Platforms and client work" and "My own projects"). Left 4 columns: title (headline size), kind and status stamps below it, role or organisation, and a link to the related role. Right 7 columns from column 6: summary at lead size, overview, an optional scope note in a 3px ink box (used to separate a proposal from its proof of concept), titled square-bullet lists in a two-column grid from 640px (two or three lists), tags, then external links. The row's id is the project slug, so other pages link to `/work#slug`.
+- **Service row:** the Services page's version of the experience row. Left 3 columns: a two-digit index in data type and a stamp (solid "Professional record", or dashed "Developing" for the security offer). Right 9 columns: title at H2, the client's problem at lead size, "What I do" and "What you get" square-bullet lists in a two-column grid from md, then "Where I have done it": a ruled list pairing each evidence sentence with an arrow link to its role (`/experience#id`) or project. An exclusion note, where present, sits in a dashed 3px box because it states a limit. Tags close the row. The row's id is the service id.
 - **Delivered grid:** roles in a 1/2/4 column grid of cells sharing 3px ink borders, each with dates, company, title and an engagement stamp.
 
 ### Inputs / Fields
@@ -292,7 +293,7 @@ There are no cards in the soft sense; there are frames.
 - **Error:** the border turns dashed and a bold small error line follows, led by a 0.5rem ink square. The send-failure notice is a 3px dashed box with an email fallback.
 
 ### Navigation
-- **Header:** sticky, cream, 3px ink bottom rule, height 4.25rem (4.75rem from lg). Left: a 2.5rem ink square monogram "TP" plus the name in Archivo 850 at wdth 120, uppercase (name from 640px).
+- **Header:** sticky, cream, 3px ink bottom rule, height 4.25rem (4.75rem from lg). Left: a 2.5rem ink square monogram "TP" plus the name in Archivo 850 at wdth 120, uppercase (name from 640px, hidden again from 1024px to 1279px so the seven-item nav and the Contact button fit inside the container; shown from 1280px).
 - **Desktop (from 1024px):** text links in Archivo bold 0.9375rem at wdth 108, padding 0.5rem 0.75rem; hover and current page (`aria-current="page"`) are an ink block with cream text. Contact sits apart as a compact primary button.
 - **Mobile (below 1024px):** a secondary "Menu" button opens a full-screen modal dialog with an ink scrim; the menu is a ruled list of uppercase links at clamp(1.75rem, 8vw, 2.5rem), wdth 118, with the current page underlined at 3px. It closes on navigation, on backdrop click, on Escape, and when the viewport grows to desktop; focus returns to the Menu button.
 - **Footer:** ink ground, cream text, name at headline size, roles and colophon in grey, link columns using inline links; a 2px charcoal rule above the colophon.
