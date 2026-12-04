@@ -1,17 +1,10 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
-import { useIsMobileViewport } from "@/hooks/use-scroll-hint";
-import { articleTtsPlan } from "@/lib/writing/tts-plan";
-import { typography } from "@/lib/typography";
-import { cn } from "@/lib/utils";
-
-type ArticleListenProps = {
-  plainText: string;
-  className?: string;
-};
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 
 type ListenState = "idle" | "playing" | "paused";
+
+const PAUSE_BETWEEN_SECTIONS_MS = 350;
 
 function splitForSpeech(text: string) {
   return text
@@ -20,208 +13,148 @@ function splitForSpeech(text: string) {
     .filter(Boolean);
 }
 
-function getReducedMotionPreference() {
-  if (typeof window === "undefined") {
-    return false;
-  }
-  return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+function subscribeNoop() {
+  return () => {};
 }
 
-export function ArticleListen({ plainText, className }: ArticleListenProps) {
-  const isMobile = useIsMobileViewport();
-  const [supported, setSupported] = useState(false);
-  const [reducedMotion, setReducedMotion] = useState(false);
+function isSpeechSupported() {
+  return "speechSynthesis" in window && "SpeechSynthesisUtterance" in window;
+}
+
+/**
+ * Reads the article aloud with the browser's speech synthesis.
+ * Each play starts a new session; callbacks from a stopped session are ignored,
+ * so stopping can never restart speech (Safari and Firefox fire `onend` on cancel).
+ */
+export function ArticleListen({ plainText }: { plainText: string }) {
+  const supported = useSyncExternalStore(
+    subscribeNoop,
+    isSpeechSupported,
+    () => false,
+  );
   const [state, setState] = useState<ListenState>("idle");
-  const chunkIndexRef = useRef(0);
-  const chunksRef = useRef<string[]>([]);
-  const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
+  const sessionRef = useRef(0);
+  const timerRef = useRef<number | null>(null);
+  const listenRef = useRef<HTMLButtonElement>(null);
+  const pauseRef = useRef<HTMLButtonElement>(null);
+  // Where focus goes after the next render swaps the buttons.
+  const focusNextRef = useRef<"listen" | "pause" | null>(null);
 
   useEffect(() => {
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const updateMotion = () => setReducedMotion(motionQuery.matches);
-    updateMotion();
-    motionQuery.addEventListener("change", updateMotion);
+    const target = focusNextRef.current;
+    if (!target) return;
+    focusNextRef.current = null;
+    (target === "listen" ? listenRef : pauseRef).current?.focus();
+  }, [state]);
 
-    setSupported(
-      "speechSynthesis" in window && "SpeechSynthesisUtterance" in window,
-    );
-
-    return () => {
-      motionQuery.removeEventListener("change", updateMotion);
-    };
-  }, []);
-
-  const stop = useCallback(() => {
-    if (typeof window === "undefined" || !window.speechSynthesis) {
-      return;
+  function clearTimer() {
+    if (timerRef.current !== null) {
+      window.clearTimeout(timerRef.current);
+      timerRef.current = null;
     }
+  }
 
+  function stop() {
+    sessionRef.current += 1;
+    clearTimer();
     window.speechSynthesis.cancel();
-    chunkIndexRef.current = 0;
-    utteranceRef.current = null;
     setState("idle");
-  }, []);
+  }
 
-  const speakChunk = useCallback(
-    (index: number) => {
-      if (typeof window === "undefined" || !window.speechSynthesis) {
-        return;
-      }
+  function play() {
+    stop();
+    const session = sessionRef.current;
+    const chunks = splitForSpeech(plainText);
 
-      const chunks = chunksRef.current;
+    const speak = (index: number) => {
+      if (session !== sessionRef.current) return;
       const text = chunks[index];
-
       if (!text) {
-        stop();
+        setState("idle");
         return;
       }
-
       const utterance = new SpeechSynthesisUtterance(text);
-      utterance.lang = articleTtsPlan.voice.preferLang;
-      utterance.rate = articleTtsPlan.voice.rate;
-      utterance.pitch = articleTtsPlan.voice.pitch;
-
+      utterance.lang = "en-GB";
       utterance.onend = () => {
-        const nextIndex = index + 1;
-        chunkIndexRef.current = nextIndex;
-
-        if (nextIndex < chunks.length) {
-          window.setTimeout(() => {
-            speakChunk(nextIndex);
-          }, articleTtsPlan.voice.pauseBetweenSectionsMs);
-        } else {
-          stop();
-        }
+        if (session !== sessionRef.current) return;
+        timerRef.current = window.setTimeout(
+          () => speak(index + 1),
+          PAUSE_BETWEEN_SECTIONS_MS,
+        );
       };
-
       utterance.onerror = () => {
-        stop();
+        if (session === sessionRef.current) setState("idle");
       };
-
-      utteranceRef.current = utterance;
       window.speechSynthesis.speak(utterance);
-      setState("playing");
-    },
-    [stop],
-  );
+    };
 
-  const play = useCallback(() => {
-    if (!plainText.trim() || getReducedMotionPreference()) {
-      return;
-    }
+    setState("playing");
+    speak(0);
+  }
 
-    chunksRef.current = splitForSpeech(plainText);
-    chunkIndexRef.current = 0;
-    window.speechSynthesis?.cancel();
-    speakChunk(0);
-  }, [plainText, speakChunk]);
-
-  const pause = useCallback(() => {
-    if (typeof window === "undefined" || !window.speechSynthesis) {
-      return;
-    }
-
-    if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+  function togglePause() {
+    if (state === "playing") {
       window.speechSynthesis.pause();
       setState("paused");
-    }
-  }, []);
-
-  const resume = useCallback(() => {
-    if (typeof window === "undefined" || !window.speechSynthesis) {
-      return;
-    }
-
-    if (window.speechSynthesis.paused) {
+    } else if (state === "paused") {
       window.speechSynthesis.resume();
       setState("playing");
     }
-  }, []);
+  }
 
+  // Stop speaking when the reader leaves the page.
   useEffect(() => {
+    const session = sessionRef;
     return () => {
-      window.speechSynthesis?.cancel();
+      session.current += 1;
+      if (typeof window !== "undefined" && "speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
     };
   }, []);
 
-  if (!supported || reducedMotion) {
-    return null;
-  }
-
-  const label =
-    state === "playing"
-      ? articleTtsPlan.controls.pause
-      : state === "paused"
-        ? articleTtsPlan.controls.resume
-        : articleTtsPlan.controls.play;
-
-  const statusText =
-    state === "playing"
-      ? isMobile
-        ? articleTtsPlan.readingState.statusTextShort.playing
-        : articleTtsPlan.readingState.statusText.playing
-      : state === "paused"
-        ? isMobile
-          ? articleTtsPlan.readingState.statusTextShort.paused
-          : articleTtsPlan.readingState.statusText.paused
-        : null;
-
-  const handlePrimaryClick = () => {
-    if (state === "idle") {
-      play();
-      return;
-    }
-
-    if (state === "playing") {
-      pause();
-      return;
-    }
-
-    if (state === "paused") {
-      resume();
-    }
-  };
-
-  const buttonClass = cn(
-    typography.caption,
-    "article-listen__button motion-link rounded-sm text-text-tertiary hover:text-accent-warm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
-  );
+  if (!supported) return null;
 
   return (
-    <div
-      className={cn("article-listen", className)}
-      data-state={state}
-    >
-      {statusText ? (
-        <span
-          className={cn(typography.bodySm, "article-listen__status text-text-tertiary")}
-          aria-live={articleTtsPlan.accessibility.ariaLive}
-          role="status"
-        >
-          {statusText}
-        </span>
-      ) : null}
-
-      <div className="article-listen__controls">
+    <div className="flex flex-wrap items-center gap-3" role="group" aria-label="Listen to this article">
+      {state === "idle" ? (
         <button
+          ref={listenRef}
           type="button"
-          onClick={handlePrimaryClick}
-          aria-pressed={state !== "idle"}
-          className={cn(buttonClass, "article-listen__primary")}
-        >
-          {label}
+          onClick={() => {
+            focusNextRef.current = "pause";
+            play();
+          }}
+          className="btn btn-secondary min-h-11 px-4 py-2 text-[0.9375rem]">
+          <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
+            <path d="M2 1l11 6-11 6z" fill="currentColor" />
+          </svg>
+          Listen
         </button>
-
-        {state !== "idle" ? (
+      ) : (
+        <>
+          <button
+            ref={pauseRef}
+            type="button"
+            onClick={togglePause}
+            className="btn btn-primary min-h-11 px-4 py-2 text-[0.9375rem]"
+          >
+            {state === "playing" ? "Pause" : "Resume"}
+          </button>
           <button
             type="button"
-            onClick={stop}
-            className={cn(buttonClass, "article-listen__stop")}
-          >
-            {articleTtsPlan.controls.stop}
+            onClick={() => {
+              focusNextRef.current = "listen";
+              stop();
+            }}
+            className="btn btn-secondary min-h-11 px-4 py-2 text-[0.9375rem]">
+            Stop
           </button>
-        ) : null}
-      </div>
+        </>
+      )}
+      <span className="sr-only" aria-live="polite">
+        {state === "playing" ? "Reading aloud" : state === "paused" ? "Paused" : ""}
+      </span>
     </div>
   );
 }

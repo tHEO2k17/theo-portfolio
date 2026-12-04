@@ -1,27 +1,46 @@
-import { Analytics } from '@vercel/analytics/next';
 import type { Metadata, Viewport } from 'next';
-import { Geist_Mono, Montserrat } from 'next/font/google';
-import { Toaster } from 'sonner';
-import {
-  getPageSocialMetadata,
-  HOME_DESCRIPTION,
-} from '@/lib/seo';
+import { Archivo, Martian_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
+import { SiteFooter } from '@/components/site/site-footer';
+import { SiteHeader } from '@/components/site/site-header';
+import { getPageSocialMetadata, HOME_DESCRIPTION } from '@/lib/seo';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
-import { ScrollToTop } from '@/components/scroll-to-top';
 import './globals.css';
 
-const montserrat = Montserrat({
-  subsets: ['latin'],
-  weight: ['300', '400'],
-  variable: '--font-montserrat',
-});
-const geistMono = Geist_Mono({
-  subsets: ['latin'],
-  variable: '--font-geist-mono',
+const archivo = Archivo({
+  subsets: ['latin', 'latin-ext'],
+  axes: ['wdth'],
+  variable: '--font-archivo',
+  display: 'swap',
 });
 
-const defaultTitle =
-  'Theophilus Paintsil | Senior Software Engineer & Technical Lead';
+/**
+ * Archivo has no open o (ɔ, Ɔ), which Bɔdo needs. This two-glyph font is built
+ * from Archivo's own c and C, mirrored across the full weight and width range,
+ * and limited by unicode-range so it only ever draws those two letters. It sits
+ * first in the font stacks, ahead of Archivo's Arial-based fallback.
+ * Source and licence: app/fonts/README.md.
+ */
+const archivoOpenO = localFont({
+  src: './fonts/archivo-open-o.woff2',
+  variable: '--font-open-o',
+  weight: '100 900',
+  style: 'normal',
+  display: 'swap',
+  adjustFontFallback: false,
+  declarations: [
+    { prop: 'unicode-range', value: 'U+0186, U+0254' },
+    { prop: 'font-stretch', value: '62% 125%' },
+  ],
+});
+
+const martianMono = Martian_Mono({
+  subsets: ['latin'],
+  variable: '--font-martian',
+  display: 'swap',
+});
+
+const defaultTitle = 'Theophilus Paintsil | Software Engineer, Application Security & DevSecOps';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -30,34 +49,13 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description: HOME_DESCRIPTION,
-  generator: 'tp',
-  applicationName: 'Theophilus Paintsil Portfolio',
-  referrer: 'origin-when-cross-origin',
-  keywords: [
-    'Senior Software Engineer',
-    'Technical Leader',
-    'Technical Lead',
-    'Software Architect',
-    'DevOps',
-    'Full-Stack Engineer',
-    'Next.js',
-    'NestJS',
-    'Flutter',
-    'Cloud-Native Systems',
-    'Software Architecture',
-    'Product Development',
-    'Systems Thinking',
-    'Team Leadership',
-    'Cross-Platform Engineering',
-    'Remote Work',
-    'Distributed Teams',
-    'Ghana',
-  ],
-  authors: [{ name: 'Theophilus Paintsil' }],
-  creator: 'Theophilus Paintsil',
-  publisher: 'Theophilus Paintsil',
+  applicationName: SITE_NAME,
+  referrer: 'strict-origin-when-cross-origin',
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
   alternates: {
-    canonical: SITE_URL,
+    canonical: '/',
   },
   formatDetection: {
     email: false,
@@ -75,7 +73,6 @@ export const metadata: Metadata = {
     googleBot: {
       index: true,
       follow: true,
-      'max-video-preview': -1,
       'max-image-preview': 'large',
       'max-snippet': -1,
     },
@@ -85,10 +82,8 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 5,
-  userScalable: true,
-  viewportFit: 'cover',
-  themeColor: '#0f0f0f',
+  themeColor: '#f4f0e8',
+  colorScheme: 'light',
 };
 
 export default function RootLayout({
@@ -97,20 +92,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${montserrat.variable} ${geistMono.variable}`}
-      data-scroll-behavior="smooth"
-      suppressHydrationWarning
-    >
-      <body
-        className="font-sans antialiased bg-background text-foreground"
-        suppressHydrationWarning
-      >
-        <ScrollToTop />
-        {children}
-        {process.env.NODE_ENV === 'production' ? <Analytics /> : null}
-        <Toaster toastOptions={{ style: { borderRadius: 0 } }} />
+    <html lang="en-GB" className={`${archivoOpenO.variable} ${archivo.variable} ${martianMono.variable}`}>
+      <body>
+        <SiteHeader />
+        <main id="main" tabIndex={-1} className="outline-none">
+          {children}
+        </main>
+        <SiteFooter />
       </body>
     </html>
   );

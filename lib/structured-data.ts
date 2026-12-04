@@ -1,14 +1,16 @@
 import { OG_IMAGE_PATH } from "./seo";
+import { profile } from "./content/profile";
 import {
   PERSON_DESCRIPTION,
   PERSON_ID,
+  PERSON_JOB_TITLE,
   PERSON_SAME_AS,
   SITE_ID,
   SITE_NAME,
   SITE_URL,
   WEBSITE_DESCRIPTION,
 } from "./site";
-import { writingHero } from "./writing";
+import { writingIntro } from "./writing";
 
 type BreadcrumbItem = {
   name: string;
@@ -33,11 +35,24 @@ export function getPersonSchema() {
     "@type": "Person",
     "@id": PERSON_ID,
     name: SITE_NAME,
-    jobTitle: "Senior Software Engineer / Technical Lead",
+    jobTitle: PERSON_JOB_TITLE,
     url: SITE_URL,
-    image: `${SITE_URL}${OG_IMAGE_PATH}`,
+    image: `${SITE_URL}/theophilus-portrait.jpg`,
     sameAs: [...PERSON_SAME_AS],
     description: PERSON_DESCRIPTION,
+    homeLocation: {
+      "@type": "Place",
+      name: profile.location,
+    },
+    knowsAbout: [
+      "Software engineering",
+      "Frontend engineering",
+      "Full-stack development",
+      "Cloud infrastructure",
+      "Technical leadership",
+      "Application security",
+      "DevSecOps",
+    ],
   };
 }
 
@@ -162,7 +177,7 @@ export function getArticleStructuredData({
 export function getArticlesIndexStructuredData() {
   return getWebPageSchema({
     title: "Writing",
-    description: writingHero.description,
+    description: writingIntro.description,
     path: "/articles",
     breadcrumbs: [
       { name: "Home", path: "/" },

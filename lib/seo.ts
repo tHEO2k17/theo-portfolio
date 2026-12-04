@@ -1,18 +1,18 @@
-import type { Metadata } from "next";
-import { SITE_NAME, SITE_URL } from "./site";
+import type { Metadata } from 'next';
+import { SITE_NAME, SITE_URL } from './site';
 
-export const OG_IMAGE_PATH = "/og-image.png";
-export const OG_IMAGE_WIDTH = 1024;
-export const OG_IMAGE_HEIGHT = 682;
+export const OG_IMAGE_PATH = '/opengraph-image';
+export const OG_IMAGE_WIDTH = 1200;
+export const OG_IMAGE_HEIGHT = 630;
 export const OG_IMAGE_ALT =
-  "Theophilus Paintsil — Software Engineer, Technical Lead, Builder";
+  'Theophilus Paintsil — Software Engineer, Application Security, DevSecOps';
 
 export const HOME_DESCRIPTION =
-  "Software engineer and technical lead based in Accra, working with teams across Ghana, Europe, and distributed environments. Web, mobile, backend, and cloud.";
+  'Theophilus Paintsil builds web, mobile and cloud software, understands the systems behind it, and focuses on making software delivery more secure. Software engineer, 8+ years, based in Accra.';
 
-export const DEFAULT_OG_IMAGE: NonNullable<
-  NonNullable<Metadata["openGraph"]>["images"]
-> = [
+type OpenGraphImages = NonNullable<NonNullable<Metadata['openGraph']>['images']>;
+
+export const DEFAULT_OG_IMAGE: OpenGraphImages = [
   {
     url: OG_IMAGE_PATH,
     width: OG_IMAGE_WIDTH,
@@ -25,8 +25,8 @@ type PageSocialMetadataOptions = {
   title: string;
   description: string;
   path: string;
-  type?: "website" | "article";
-  images?: NonNullable<Metadata["openGraph"]>["images"];
+  type?: 'website' | 'article';
+  images?: OpenGraphImages;
   publishedTime?: string;
   modifiedTime?: string;
   authors?: string[];
@@ -40,26 +40,24 @@ function formatOpenGraphTitle(title: string) {
   return `${title}${suffix}`;
 }
 
-function getImageUrls(
-  images: NonNullable<Metadata["openGraph"]>["images"] = DEFAULT_OG_IMAGE
-) {
-  if (!images) {
-    return [OG_IMAGE_PATH];
-  }
-
+function getImageUrls(images: OpenGraphImages = DEFAULT_OG_IMAGE) {
   const list = Array.isArray(images) ? images : [images];
 
-  return list.map((image) => (typeof image === "string" ? image : image.url));
+  return list.map((image) => {
+    if (typeof image === 'string') return image;
+    if (image instanceof URL) return image.toString();
+    return image.url.toString();
+  });
 }
 
 export function getPageSocialMetadata(
-  options: PageSocialMetadataOptions
-): Pick<Metadata, "openGraph" | "twitter"> {
+  options: PageSocialMetadataOptions,
+): Pick<Metadata, 'openGraph' | 'twitter'> {
   const {
     title,
     description,
     path,
-    type = "website",
+    type = 'website',
     images = DEFAULT_OG_IMAGE,
     publishedTime,
     modifiedTime,
@@ -67,7 +65,7 @@ export function getPageSocialMetadata(
   } = options;
 
   const openGraphTitle = formatOpenGraphTitle(title);
-  const url = path.startsWith("http") ? path : `${SITE_URL}${path}`;
+  const url = path.startsWith('http') ? path : `${SITE_URL}${path}`;
 
   return {
     openGraph: {
@@ -75,7 +73,7 @@ export function getPageSocialMetadata(
       description,
       url,
       siteName: SITE_NAME,
-      locale: "en_US",
+      locale: 'en_GB',
       type,
       images,
       ...(publishedTime ? { publishedTime } : {}),
@@ -83,10 +81,25 @@ export function getPageSocialMetadata(
       ...(authors ? { authors } : {}),
     },
     twitter: {
-      card: "summary_large_image",
+      card: 'summary_large_image',
       title: openGraphTitle,
       description,
       images: getImageUrls(images),
     },
+  };
+}
+
+/** Title, description, canonical URL and social cards for a page. */
+export function getPageMetadata(options: {
+  title: string;
+  description: string;
+  path: string;
+  images?: OpenGraphImages;
+}): Metadata {
+  return {
+    title: options.title,
+    description: options.description,
+    alternates: { canonical: options.path },
+    ...getPageSocialMetadata(options),
   };
 }

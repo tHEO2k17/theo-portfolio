@@ -2,11 +2,14 @@ type StructuredDataProps = {
   data: Record<string, unknown> | Array<Record<string, unknown>>;
 };
 
+/** JSON-LD script. `<` is escaped so content can never close the script tag. */
 export function StructuredData({ data }: StructuredDataProps) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }}
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(data).replace(/</g, "\\u003c"),
+      }}
     />
   );
 }

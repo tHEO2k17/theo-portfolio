@@ -1,55 +1,53 @@
-import type { Metadata } from "next";
-import { WritingIndex } from "@/components/writing";
-import { SitePageShell } from "@/components/site-page-shell";
+import { PageHeader } from "@/components/site/page-header";
+import { WritingList } from "@/components/writing/writing-list";
 import { StructuredData } from "@/components/structured-data";
-import {
-  PageBackLink,
-  PageHeader,
-  PageLayout,
-} from "@/components/layout";
-import { getArticleSummaries, getFeaturedArticle } from "@/lib/articles";
-import { getPageSocialMetadata } from "@/lib/seo";
+import { formatArticleDate, getArticleSummaries } from "@/lib/articles";
+import { getPageMetadata } from "@/lib/seo";
 import { getArticlesIndexStructuredData } from "@/lib/structured-data";
-import { writingHero } from "@/lib/writing";
+import {
+  getArticleNoteType,
+  writingIntro,
+  writingTopicLabels,
+  writingTopics,
+} from "@/lib/writing";
 
-export const metadata: Metadata = {
-  title: "Engineering Articles & Technical Notes",
-  description: writingHero.description,
-  alternates: {
-    canonical: "https://theopaintsil.online/articles",
-  },
-  ...getPageSocialMetadata({
-    title: "Engineering Articles & Technical Notes",
-    description: writingHero.description,
-    path: "/articles",
-  }),
-};
+export const metadata = getPageMetadata({
+  title: "Writing",
+  description: writingIntro.description,
+  path: "/articles",
+});
 
 export default function ArticlesPage() {
   const articles = getArticleSummaries();
-  const featuredArticle = getFeaturedArticle();
+  const items = articles.map((article) => {
+    const topic = getArticleNoteType(article);
+    return {
+      slug: article.slug,
+      title: article.title,
+      excerpt: article.excerpt,
+      date: article.publishedAt,
+      dateLabel: formatArticleDate(article.publishedAt),
+      readingTime: article.readingTime,
+      topic,
+      topicLabel: writingTopicLabels[topic],
+    };
+  });
+
+  const topics = writingTopics
+    .map((id) => ({
+      id,
+      label: writingTopicLabels[id],
+      count: items.filter((item) => item.topic === id).length,
+    }))
+    .filter((topic) => topic.count > 0);
 
   return (
     <>
       <StructuredData data={getArticlesIndexStructuredData()} />
-      <SitePageShell>
-        <PageLayout>
-          <div className="col-span-content hidden md:block">
-            <PageHeader
-              eyebrow={writingHero.eyebrow}
-              title={writingHero.title}
-              description={writingHero.description}
-            />
-          </div>
-
-          <WritingIndex
-            articles={articles}
-            featuredSlug={featuredArticle.slug}
-          />
-
-          <PageBackLink />
-        </PageLayout>
-      </SitePageShell>
+      <PageHeader title="Writing" intro={<p>{writingIntro.description}</p>} />
+      <section aria-label="Articles" className="container-x pb-24 md:pb-32">
+        <WritingList items={items} topics={topics} />
+      </section>
     </>
   );
 }

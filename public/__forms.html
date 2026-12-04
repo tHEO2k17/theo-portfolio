@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Forms</title>
+  </head>
+  <body>
+    <!--
+      Netlify Forms detection file. Netlify reads this static form at deploy
+      time; the React form on /contact posts to this path with the same fields.
+      Keep field names in sync with components/contact/contact-form.tsx.
+    -->
+    <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="contact" />
+      <input name="bot-field" />
+      <input name="name" />
+      <input name="email" type="email" />
+      <input name="organisation" />
+      <select name="enquiry">
+        <option value="Full-time role">Full-time role</option>
+      </select>
+      <textarea name="message"></textarea>
+    </form>
+  </body>
+</html>
