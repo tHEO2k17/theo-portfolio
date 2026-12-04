@@ -16,3 +16,12 @@ describe("header", () => {
     expect(link).not.toMatch(/className="[^"]*\bhidden\b/);
   });
 });
+
+describe("article code blocks", () => {
+  it("can be focused, so a block that scrolls sideways can be scrolled by keyboard", () => {
+    const page = read("app/articles/[slug]/page.tsx");
+    const pres = page.match(/<pre\b[^>]*>/g) ?? [];
+    expect(pres.length).toBeGreaterThan(0);
+    for (const tag of pres) expect(tag).toContain("tabIndex={0}");
+  });
+});

@@ -104,7 +104,10 @@ function ContentBlock({ block }: { block: ArticleContentBlock }) {
       return (
         <figure>
           {block.label ? <figcaption>{block.label}</figcaption> : null}
-          <pre>
+          {/* Long lines scroll sideways on phones. tabIndex lets keyboard
+              users focus the block and scroll it with the arrow keys
+              (WCAG 2.1.1); the global :focus-visible ring shows where they are. */}
+          <pre tabIndex={0}>
             <code>{block.code}</code>
           </pre>
         </figure>
