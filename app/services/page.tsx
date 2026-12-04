@@ -6,14 +6,13 @@ import { PageHeader } from "@/components/site/page-header";
 import { SectionHeader } from "@/components/site/section-header";
 import { Stamp } from "@/components/site/stamp";
 import { StructuredData } from "@/components/structured-data";
+import { WritingLinks } from "@/components/writing/writing-links";
 import {
   engagementSteps,
-  getExperienceById,
-  getProjectBySlug,
+  getRecordLink,
   profile,
   services,
   servicesIntro,
-  type ServiceEvidence,
 } from "@/lib/content";
 import { getPageMetadata } from "@/lib/seo";
 import { getServicesStructuredData } from "@/lib/structured-data";
@@ -28,27 +27,6 @@ export const metadata = getPageMetadata({
   path: "/services",
 });
 
-/** Where a piece of evidence lives on the site, and what to call the link. */
-function evidenceLink(evidence: ServiceEvidence) {
-  if (evidence.projectSlug) {
-    const project = getProjectBySlug(evidence.projectSlug);
-    if (!project) return null;
-    return {
-      href: project.caseStudy
-        ? `/work/${project.slug}`
-        : `/work#${project.slug}`,
-      label: project.caseStudy
-        ? `${project.title} case study`
-        : project.title,
-    };
-  }
-  if (evidence.experienceId) {
-    const entry = getExperienceById(evidence.experienceId);
-    if (!entry) return null;
-    return { href: `/experience#${entry.id}`, label: `${entry.company} role` };
-  }
-  return null;
-}
 
 export default function ServicesPage() {
   return (
@@ -139,7 +117,7 @@ export default function ServicesPage() {
               </h3>
               <ul className="ruled mt-3">
                 {service.evidence.map((evidence) => {
-                  const link = evidenceLink(evidence);
+                  const link = getRecordLink(evidence);
                   return (
                     <li
                       key={evidence.text}
@@ -155,6 +133,15 @@ export default function ServicesPage() {
                   );
                 })}
               </ul>
+
+              {service.writing?.length ? (
+                <>
+                  <h3 className="mt-10 font-[750] uppercase font-stretch-115%">
+                    How I approach it
+                  </h3>
+                  <WritingLinks slugs={service.writing} className="mt-3" />
+                </>
+              ) : null}
 
               {service.exclusions ? (
                 <p className="mt-8 border-3 border-dashed border-ink p-4 font-[650] measure md:p-5">

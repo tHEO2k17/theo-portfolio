@@ -595,14 +595,23 @@
     color: var(--color-cream);
   }
 
+  /* Two ruled columns from 640px: four roles do not fit on one line beside
+     the portrait, and a 2 x 2 grid keeps every cell ruled on all sides. */
   @media (min-width: 640px) {
     .role-strip {
-      grid-template-columns: repeat(3, auto);
+      grid-template-columns: repeat(2, auto);
     }
 
     .role-strip > li + li {
       border-top: 0;
+    }
+
+    .role-strip > li:nth-child(even) {
       border-left: var(--rule) solid var(--color-ink);
+    }
+
+    .role-strip > li:nth-child(n + 3) {
+      border-top: var(--rule) solid var(--color-ink);
     }
   }
 
@@ -617,6 +626,10 @@
 
     .role-strip > li:nth-child(3) {
       animation-delay: 220ms;
+    }
+
+    .role-strip > li:nth-child(4) {
+      animation-delay: 330ms;
     }
   }
 

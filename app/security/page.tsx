@@ -4,6 +4,7 @@ import { PageHeader } from "@/components/site/page-header";
 import { SectionHeader } from "@/components/site/section-header";
 import { Stamp, type StampTone } from "@/components/site/stamp";
 import { StructuredData } from "@/components/structured-data";
+import { WritingLinks } from "@/components/writing/writing-links";
 import {
   getExperienceById,
   publishedSecurityEntries,
@@ -12,8 +13,10 @@ import {
   securityInPractice,
   type SecurityEntry,
 } from "@/lib/content";
+import { getArticles } from "@/lib/articles";
 import { getPageMetadata } from "@/lib/seo";
 import { getWebPageSchema } from "@/lib/structured-data";
+import { getArticleNoteType } from "@/lib/writing";
 
 const description =
   "Where security has been part of professional delivery, kept separate from current learning, authorised labs and personal DevSecOps practice.";
@@ -42,6 +45,11 @@ const legend: { label: string; tone: StampTone; detail: string }[] = [
 function categoryTitle(id: SecurityEntry["category"]) {
   return securityCategories.find((category) => category.id === id)?.title ?? id;
 }
+
+/** Every Security Notes article, newest first. */
+const securityArticleSlugs = getArticles()
+  .filter((article) => getArticleNoteType(article) === "Security Notes")
+  .map((article) => article.slug);
 
 export default function SecurityPage() {
   return (
@@ -227,6 +235,24 @@ export default function SecurityPage() {
             ))}
           </ol>
         </div>
+      </section>
+
+      <section
+        aria-labelledby="security-writing-title"
+        className="section container-x"
+      >
+        <SectionHeader
+          id="security-writing-title"
+          title="Security writing"
+          aside={
+            <p className="t-lead">
+              What the study and practice above look like applied to
+              engineering work: threat modelling, API authorisation and the
+              delivery pipeline.
+            </p>
+          }
+        />
+        <WritingLinks slugs={securityArticleSlugs} />
       </section>
 
       <section

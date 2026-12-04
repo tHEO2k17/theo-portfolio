@@ -3,7 +3,7 @@ import { Archivo, Martian_Mono } from 'next/font/google';
 import localFont from 'next/font/local';
 import { SiteFooter } from '@/components/site/site-footer';
 import { SiteHeader } from '@/components/site/site-header';
-import { getPageSocialMetadata, HOME_DESCRIPTION } from '@/lib/seo';
+import { getPageSocialMetadata, HOME_DESCRIPTION, HOME_TITLE } from '@/lib/seo';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 import './globals.css';
 
@@ -43,7 +43,7 @@ const martianMono = Martian_Mono({
   display: 'swap',
 });
 
-const defaultTitle = 'Theophilus Paintsil | Software Engineer, Application Security & DevSecOps';
+const defaultTitle = HOME_TITLE;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),

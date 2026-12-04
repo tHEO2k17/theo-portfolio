@@ -7,6 +7,7 @@ import { ArrowLeft, ArrowRight } from "@/components/site/icons";
 import { Manifest } from "@/components/site/manifest";
 import { ProjectKindStamp, ProjectStatusStamp } from "@/components/site/stamp";
 import { StructuredData } from "@/components/structured-data";
+import { WritingLinks } from "@/components/writing/writing-links";
 import {
   engagementLabels,
   getCaseStudyProjects,
@@ -202,6 +203,16 @@ export default async function CaseStudyPage({ params }: Props) {
               {study.outcomes}
             </p>
           </section>
+
+          {study.writing?.length ? (
+            <CaseSection id="related-writing" title="Related writing">
+              <p>
+                Articles on the practices behind this work. They use
+                illustrative examples, not this project&apos;s internal design.
+              </p>
+              <WritingLinks slugs={study.writing} className="mt-6" />
+            </CaseSection>
+          ) : null}
         </div>
 
         <footer className="container-x pb-24">

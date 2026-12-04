@@ -7,20 +7,75 @@ import type {
 export const profile = {
   name: "Theophilus Paintsil",
   shortName: "Theo",
-  roles: ["Software Engineer", "Application Security", "DevSecOps"],
+  roles: [
+    "Senior Software Engineer",
+    "Technical Delivery",
+    "Application Security",
+    "DevSecOps",
+  ],
   /** Display statement on the home page and the Open Graph card. */
   statement:
     "Building software. Securing systems. Improving how technology ships.",
   intro:
-    "I build web, mobile and cloud software, understand the systems behind it, and focus on making software delivery more secure.",
+    "I build web, mobile and cloud software and lead the teams and pipelines that ship it. Application security and DevSecOps are my developing specialisations, built on that engineering background.",
   location: "Accra, Ghana",
   workingWith: "Teams in Ghana, Europe and the United States",
   availability:
-    "Open to senior engineering, application security and DevSecOps opportunities, remote or hybrid, as well as consulting engagements.",
+    "Open to senior engineering and technical delivery roles, remote, hybrid or with international teams, and to consulting and contract engagements. In security, to application security and DevSecOps roles that build on an engineering background.",
   /** The availability sentence condensed for at-a-glance rows. */
   openTo:
-    "Senior engineering, application security and DevSecOps roles, remote or hybrid. Consulting.",
+    "Senior engineering and delivery roles: remote, hybrid or international. Consulting and contract work. Engineering-led AppSec and DevSecOps roles.",
 } as const;
+
+export type ProfileOutcome = {
+  organisation: string;
+  /** One verified result, in the words of the record it comes from. */
+  result: string;
+  /** The role the result belongs to (links to /experience#id). */
+  experienceId?: string;
+  /** The project it belongs to: its case study, or /work#slug. */
+  projectSlug?: string;
+};
+
+/**
+ * Verified outcomes shown under the home hero. Each figure is taken from the
+ * role or project it links to, and tests check that it appears there. Do not
+ * add a figure that is not already in the record.
+ */
+export const outcomes: ProfileOutcome[] = [
+  {
+    organisation: "Grundfos",
+    result:
+      "Cut release cycle time by about 40% with a CI/CD pipeline on Azure DevOps, Docker and Kubernetes.",
+    experienceId: "grundfos",
+    projectSlug: "grundfos-flow",
+  },
+  {
+    organisation: "Juduh",
+    result:
+      "Reduced manual deployment effort by over 60% with automated GitHub Actions CI/CD.",
+    experienceId: "juduh",
+    projectSlug: "mirrored-defense",
+  },
+  {
+    organisation: "Nsano Ghana",
+    result:
+      "Improved page load speed by 35% on progressive web apps built for low-bandwidth connections.",
+    experienceId: "nsano",
+  },
+  {
+    organisation: "Code Raccoon",
+    result:
+      "Led a team of 11 engineers as Head of Technical Delivery, across client work and internal products.",
+    experienceId: "code-raccoon",
+  },
+  {
+    organisation: "Borga Money",
+    result:
+      "Owned the production Flutter app end to end. It had more than 20,000 users before I left.",
+    projectSlug: "borga-money",
+  },
+];
 
 export const aboutStory = [
   "I started in 2016 installing PBX telephony, CCTV networks and servers for commercial clients in Accra, and building small web tools for them on the side. Learning the environment software runs in before writing the software has stayed with me since.",

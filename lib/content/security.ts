@@ -127,7 +127,7 @@ export const securityEntries: SecurityEntry[] = [
     context: "personal",
     date: "Dec 2026",
     summary:
-      "Applied to this site while rebuilding it: runtime dependencies cut from 52 to 6, strict TypeScript with the build-error bypass removed, a Content Security Policy and security headers, a honeypot and input validation on the contact form, and one script that runs typecheck, lint, tests and the build. There is no CI pipeline yet, and the live headers are still to be checked in production.",
+      "Applied to this site while rebuilding it: runtime dependencies cut from 52 to 6, strict TypeScript with the build-error bypass removed, a Content Security Policy and security headers, a honeypot and input validation on the contact form, and one script that runs typecheck, lint, tests and the build. The security headers, including the Content Security Policy and HSTS, are confirmed on the live site. There is no CI pipeline yet.",
     tools: ["Next.js", "TypeScript", "ESLint", "Vitest", "Netlify"],
   },
 ];
