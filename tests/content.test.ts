@@ -413,4 +413,10 @@ describe("portfolio hardening entry", () => {
     const entry = securityEntries.find((item) => item.slug === "portfolio-hardening");
     expect(entry?.summary).not.toMatch(/still to be checked/);
   });
+
+  it("describes the CI pipeline that exists, not one still to come", () => {
+    const entry = securityEntries.find((item) => item.slug === "portfolio-hardening");
+    expect(entry?.summary).not.toMatch(/no CI pipeline/i);
+    expect(entry?.summary).toMatch(/GitHub Actions/);
+  });
 });
