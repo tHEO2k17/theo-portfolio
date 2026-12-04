@@ -24,7 +24,7 @@ const description =
   "From installing infrastructure in Accra to leading delivery for teams in Europe and the US, and why application security and DevSecOps come next.";
 
 export const metadata = getPageMetadata({
-  title: "About Theophilus Paintsil, Software Engineer in Accra",
+  title: "About Theophilus Paintsil, Senior Software Engineer in Accra",
   description,
   path: "/about",
 });

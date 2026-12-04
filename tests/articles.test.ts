@@ -224,8 +224,6 @@ describe("article search and sharing", () => {
       title: article.title,
       description: article.excerpt,
       slug: article.slug,
-      author: article.author,
-      authorRole: article.authorRole,
       publishedAt: article.publishedAt,
       updatedAt: article.updatedAt,
       tags: article.tags,
