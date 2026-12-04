@@ -239,7 +239,8 @@ export function ContactForm({ fallbackEmail }: { fallbackEmail: string }) {
           {status === "submitting" ? null : <ArrowRight size={18} />}
         </button>
         <p id="form-note" className="t-small t-muted">
-          Your details are used only to reply to you.
+          Your details are used only to reply to you. The form is processed
+          by Netlify, which hosts this site.
         </p>
       </div>
     </form>
