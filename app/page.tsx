@@ -330,6 +330,9 @@ export default function HomePage() {
                 Start a conversation
                 <ArrowRight size={18} />
               </Link>
+              <ArrowLink href="/services" className="self-center">
+                Freelance and consulting services
+              </ArrowLink>
             </div>
           </div>
         </div>

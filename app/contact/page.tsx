@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ContactForm } from "@/components/contact/contact-form";
 import { PageHeader } from "@/components/site/page-header";
 import { StructuredData } from "@/components/structured-data";
@@ -37,7 +38,12 @@ export default function ContactPage() {
             <p>{profile.availability}</p>
             <p className="mt-4">
               Hiring, looking for a consultant, or want to build something
-              together? Send a message or reach me directly.
+              together? Send a message or reach me directly. For contract and
+              consulting work, the{" "}
+              <Link href="/services" className="link font-bold">
+                services page
+              </Link>{" "}
+              sets out what I take on and the work behind each offer.
             </p>
           </>
         }

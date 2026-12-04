@@ -56,7 +56,7 @@ export function SiteHeader() {
           >
             TP
           </span>
-          <span className="hidden text-[1.0625rem] leading-none font-[850] tracking-tight uppercase font-stretch-120% sm:block">
+          <span className="hidden text-[1.0625rem] leading-none font-[850] tracking-tight uppercase font-stretch-120% sm:block lg:hidden xl:block">
             Theophilus Paintsil
           </span>
         </Link>

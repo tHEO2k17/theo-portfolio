@@ -10,6 +10,7 @@ export const STATIC_ROUTES = [
   { path: "/about", priority: 0.8, lastModified: "2026-12-04" },
   { path: "/experience", priority: 0.9, lastModified: "2026-12-04" },
   { path: "/work", priority: 0.9, lastModified: "2026-12-04" },
+  { path: "/services", priority: 0.9, lastModified: "2026-12-04" },
   { path: "/security", priority: 0.9, lastModified: "2026-12-04" },
   { path: "/engineering", priority: 0.8, lastModified: "2026-12-04" },
   { path: "/articles", priority: 0.8, lastModified: "2026-12-04" },

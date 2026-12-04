@@ -197,6 +197,23 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <nav
+        aria-label="Next steps"
+        className="container-x pb-24 md:pb-32"
+      >
+        <ul className="flex flex-wrap gap-x-10 gap-y-4 border-t-3 border-ink pt-10">
+          <li>
+            <ArrowLink href="/experience">Full career history</ArrowLink>
+          </li>
+          <li>
+            <ArrowLink href="/services">Freelance and consulting services</ArrowLink>
+          </li>
+          <li>
+            <ArrowLink href="/contact">Get in touch</ArrowLink>
+          </li>
+        </ul>
+      </nav>
     </>
   );
 }
