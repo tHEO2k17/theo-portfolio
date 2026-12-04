@@ -1,6 +1,6 @@
 import { articles } from "@/content/articles";
 import { SITE_URL } from "@/lib/site";
-import { truncateWords } from "@/lib/text";
+import { stripInlineMarks, truncateWords } from "@/lib/text";
 import type {
   Article,
   ArticleContentBlock,
@@ -11,8 +11,8 @@ import type {
 
 const WORDS_PER_MINUTE = 180;
 
-function countWords(text: string) {
-  return text.trim().split(/\s+/).filter(Boolean).length;
+function countWords(text: string | undefined) {
+  return stripInlineMarks(text ?? "").trim().split(/\s+/).filter(Boolean).length;
 }
 
 function blockWordCount(block: ArticleContentBlock) {
@@ -32,8 +32,13 @@ function blockWordCount(block: ArticleContentBlock) {
     return countWords(block.text);
   }
 
+  if (block.type === "note") {
+    return countWords(block.label) + countWords(block.text);
+  }
+
+  // Diagrams count their caption only: the node list repeats the drawing.
   if (block.type === "diagram") {
-    return block.nodes.reduce((total, node) => total + countWords(node), 0);
+    return countWords(block.label) + countWords(block.description);
   }
 
   return 0;
@@ -145,10 +150,29 @@ export function getArticleSummaries() {
   return getArticles().map(getArticleSummary);
 }
 
+/**
+ * The article's own `related` list first, then articles sharing the most
+ * tags or the same topic, newest first. Never the article itself.
+ */
 export function getRelatedArticles(currentSlug: string, limit = 3) {
-  return getArticleSummaries()
-    .filter((article) => article.slug !== currentSlug)
-    .slice(0, limit);
+  const all = getArticleSummaries();
+  const current = all.find((article) => article.slug === currentSlug);
+  if (!current) return [];
+  const others = all.filter((article) => article.slug !== currentSlug);
+  const chosen = (current.related ?? [])
+    .map((slug) => others.find((article) => article.slug === slug))
+    .filter((article): article is ArticleSummary => Boolean(article));
+  const tags = new Set(current.tags);
+  const score = (article: ArticleSummary) =>
+    article.tags.filter((tag) => tags.has(tag)).length * 2 +
+    (article.noteType === current.noteType ? 1 : 0);
+  const rest = others
+    .filter((article) => !chosen.includes(article))
+    .map((article) => ({ article, score: score(article) }))
+    .filter(({ score }) => score > 0)
+    .sort((a, b) => b.score - a.score)
+    .map(({ article }) => article);
+  return [...chosen, ...rest].slice(0, limit);
 }
 
 export function getAdjacentArticles(slug: string) {
@@ -190,7 +214,11 @@ function blockPlainText(block: ArticleContentBlock) {
   }
 
   if (block.type === "diagram") {
-    return block.label ?? "";
+    return `Diagram: ${block.label}. ${block.description}`;
+  }
+
+  if (block.type === "note") {
+    return `${block.label}. ${block.text}`;
   }
 
   if (
@@ -217,6 +245,7 @@ function sectionPlainText(section: ArticleSection) {
   return parts.join("\n\n");
 }
 
+/** The article as plain text, inline marks removed: for the Listen control. */
 export function getArticlePlainText(article: Article) {
   const parts = [
     article.title,
@@ -224,5 +253,5 @@ export function getArticlePlainText(article: Article) {
     ...article.sections.map(sectionPlainText),
   ].filter(Boolean);
 
-  return parts.join("\n\n");
+  return stripInlineMarks(parts.join("\n\n"));
 }

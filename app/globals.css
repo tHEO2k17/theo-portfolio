@@ -787,12 +787,53 @@
   .diagram {
     border: var(--rule-thin) solid var(--color-ink);
     padding: 1.25rem;
-    overflow-x: auto;
   }
 
-  .diagram svg {
-    max-width: 100%;
-    height: auto;
+  /* The drawing scrolls sideways when it is wider than the column; the
+     caption and description stay put. */
+  .diagram-canvas {
+    overflow-x: auto;
+    scrollbar-color: var(--color-grey) var(--color-cream);
+  }
+
+  .diagram-canvas[data-scrollable] {
+    padding-bottom: 0.5rem;
+  }
+
+  .prose .diagram-description {
+    margin-top: 0.75rem;
+    font-size: var(--text-small);
+    line-height: 1.55;
+  }
+
+  /* Hypothetical and worked examples: the dashed frame marks content that
+     is not a record of real work, as the "Developing" stamps do. */
+  .prose .article-note {
+    margin-block: 1.75rem;
+    padding: 1rem 1.25rem;
+    border: var(--rule-thin) dashed var(--color-ink);
+  }
+
+  .prose .article-note-label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+
+  .prose :not(pre) > code {
+    font-family: var(--font-mono);
+    font-size: 0.84em;
+    padding: 0.05em 0.3em;
+    border: 1px solid var(--color-ink);
+    overflow-wrap: anywhere;
+  }
+
+  .prose ol,
+  .prose ul {
+    margin-block: 1rem;
   }
 }
 

@@ -7,6 +7,7 @@ import { Stamp } from "@/components/site/stamp";
 import { StructuredData } from "@/components/structured-data";
 import { ArticleDiagram } from "@/components/writing/article-diagram";
 import { ArticleListen } from "@/components/writing/article-listen";
+import { InlineText } from "@/components/writing/inline-text";
 import {
   formatArticleDate,
   getAdjacentArticles,
@@ -15,8 +16,10 @@ import {
   getArticleSlugs,
   getArticleWordCount,
   getReadingTime,
+  getRelatedArticles,
   getTableOfContents,
 } from "@/lib/articles";
+import { profile } from "@/lib/content";
 import { getPageSocialMetadata } from "@/lib/seo";
 import { getArticleStructuredData } from "@/lib/structured-data";
 import { getArticleNoteType, writingTopicLabels } from "@/lib/writing";
@@ -66,12 +69,31 @@ export async function generateMetadata({
   };
 }
 
+/** Display names for code block languages; plain text shows none. */
+const LANGUAGE_NAMES: Record<string, string> = {
+  bash: "Shell",
+  dart: "Dart",
+  http: "HTTP",
+  js: "JavaScript",
+  json: "JSON",
+  markdown: "Markdown",
+  sql: "SQL",
+  ts: "TypeScript",
+  tsx: "TSX",
+  typescript: "TypeScript",
+  yaml: "YAML",
+};
+
 function ContentBlock({ block }: { block: ArticleContentBlock }) {
   switch (block.type) {
     case "heading":
       return <h3>{block.text}</h3>;
     case "paragraph":
-      return <p>{block.text}</p>;
+      return (
+        <p>
+          <InlineText text={block.text} />
+        </p>
+      );
     case "list": {
       const Tag = block.style === "numbered" ? "ol" : "ul";
       return (
@@ -83,27 +105,49 @@ function ContentBlock({ block }: { block: ArticleContentBlock }) {
           }
         >
           {block.items.map((item) => (
-            <li key={item}>{item}</li>
+            <li key={item}>
+              <InlineText text={item} />
+            </li>
           ))}
         </Tag>
       );
     }
     case "callout":
-      return <blockquote>{block.text}</blockquote>;
+      return (
+        <blockquote>
+          <InlineText text={block.text} />
+        </blockquote>
+      );
+    case "note":
+      return (
+        <aside className="article-note" aria-label={block.label}>
+          <span className="article-note-label">{block.label}</span>
+          <InlineText text={block.text} />
+        </aside>
+      );
     case "diagram":
       return (
         <ArticleDiagram
-          variant={block.variant}
-          nodes={block.nodes}
           label={block.label}
+          description={block.description}
+          nodes={block.nodes}
           mermaid={block.mermaid}
           className="my-8"
         />
       );
-    case "code":
+    case "code": {
+      const language = block.language
+        ? LANGUAGE_NAMES[block.language]
+        : undefined;
       return (
         <figure>
-          {block.label ? <figcaption>{block.label}</figcaption> : null}
+          {block.label || language ? (
+            <figcaption>
+              {block.label}
+              {block.label && language ? " · " : null}
+              {language}
+            </figcaption>
+          ) : null}
           {/* Long lines scroll sideways on phones. tabIndex lets keyboard
               users focus the block and scroll it with the arrow keys
               (WCAG 2.1.1); the global :focus-visible ring shows where they are. */}
@@ -112,6 +156,7 @@ function ContentBlock({ block }: { block: ArticleContentBlock }) {
           </pre>
         </figure>
       );
+    }
     default:
       return null;
   }
@@ -126,6 +171,11 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
   const readingTime = getReadingTime(article);
   const wordCount = getArticleWordCount(article);
   const { previous, next } = getAdjacentArticles(slug);
+  const related = getRelatedArticles(slug);
+  const updated =
+    article.updatedAt && article.updatedAt !== article.publishedAt
+      ? article.updatedAt
+      : null;
   const topic = writingTopicLabels[getArticleNoteType(article)];
 
   const structuredData = getArticleStructuredData({
@@ -173,6 +223,18 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                     </time>
                   ),
                 },
+                ...(updated
+                  ? [
+                      {
+                        label: "Updated",
+                        value: (
+                          <time dateTime={updated}>
+                            {formatArticleDate(updated)}
+                          </time>
+                        ),
+                      },
+                    ]
+                  : []),
                 { label: "Topic", value: <Stamp tone="solid">{topic}</Stamp> },
                 { label: "Reading", value: readingTime },
                 { label: "Tags", value: article.tags.join(", ") },
@@ -239,12 +301,16 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 <section key={section.id} id={section.id} className="measure">
                   <h2>{section.heading}</h2>
                   {section.paragraphs.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
+                    <p key={paragraph}>
+                      <InlineText text={paragraph} />
+                    </p>
                   ))}
                   {section.bullets ? (
                     <ul className="list-square mt-4">
                       {section.bullets.map((bullet) => (
-                        <li key={bullet}>{bullet}</li>
+                        <li key={bullet}>
+                          <InlineText text={bullet} />
+                        </li>
                       ))}
                     </ul>
                   ) : null}
@@ -285,9 +351,63 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                   </ul>
                 </section>
               ) : null}
+
+              <section aria-labelledby="author" className="measure">
+                <h2 id="author" className="sr-only">
+                  About the author
+                </h2>
+                <div className="border-t-3 border-ink pt-6">
+                  <p className="t-small">
+                    <span className="font-bold">{article.author}</span> is a
+                    software engineer in {profile.location}, working across
+                    web, mobile, cloud and delivery, and now focused on
+                    application security and DevSecOps. Examples marked as
+                    illustrative are hypothetical. Statements about his own
+                    work match{" "}
+                    <Link href="/experience" className="link">
+                      his professional record
+                    </Link>
+                    . More{" "}
+                    <Link href="/about" className="link">
+                      about Theophilus
+                    </Link>
+                    .
+                  </p>
+                </div>
+              </section>
             </div>
           </div>
         </div>
+
+        {related.length > 0 ? (
+          <section
+            aria-labelledby="related-title"
+            className="no-print container-x pb-16"
+          >
+            <h2 id="related-title" className="t-h2 border-t-3 border-ink pt-10">
+              Related writing
+            </h2>
+            <ul className="ruled mt-6">
+              {related.map((item) => (
+                <li key={item.slug}>
+                  <Link
+                    href={`/articles/${item.slug}`}
+                    className="grid-12 gap-y-2 py-6 no-underline transition-colors duration-150 hover:bg-ink hover:text-cream"
+                  >
+                    <span className="col-span-4 md:col-span-8 md:pl-3">
+                      <span className="t-h3 block">{item.title}</span>
+                      <span className="mt-2 block measure">{item.excerpt}</span>
+                    </span>
+                    <span className="t-data col-span-4 md:col-span-4 md:pr-3 md:text-right">
+                      {writingTopicLabels[getArticleNoteType(item)]} ·{" "}
+                      {item.readingTime}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
 
         <nav
           aria-label="More writing"
