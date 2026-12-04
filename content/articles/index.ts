@@ -224,8 +224,8 @@ const readMoreLinks: Record<string, NonNullable<Article['readMore']>> = {
       url: 'https://martinfowler.com/bliki/MonolithFirst.html',
     },
     {
-      label: 'Martin Fowler on evolutionary architecture',
-      url: 'https://martinfowler.com/articles/evolutionary-architecture/',
+      label: 'Martin Fowler on evolutionary design',
+      url: 'https://martinfowler.com/tags/evolutionary%20design.html',
     },
   ],
   'how-to-set-up-a-practical-ci-pipeline-that-catches-regressions-early': [
