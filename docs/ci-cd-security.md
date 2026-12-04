@@ -59,15 +59,20 @@ pipeline:
    - `Dependency review`
    - `CodeQL (javascript-typescript)`
    - `CodeQL (actions)`
-2. **Dependabot security updates.** Currently disabled. Enable them under
-   Settings > Advanced Security.
+2. **Dependency graph, Dependabot alerts and Dependabot security updates.**
+   All three are currently disabled. Enable them under Settings > Advanced
+   Security. The **Dependency review** job needs the dependency graph: until
+   it is enabled, the job fails with `403 Forbidden` from the dependency
+   review API. After enabling it, check that the job lists changes to
+   `pnpm-lock.yaml` on a pull request that touches dependencies.
 3. **Private vulnerability reporting.** Optional. Lets people report issues
    privately.
 4. **Netlify.** Keep production deploys limited to `master`. Leave the deploy
    previews on.
 
 Status checked on 4 December 2026: secret scanning and push protection were
-enabled; Dependabot security updates were disabled; `master` had no branch
+enabled; the dependency graph, Dependabot alerts and Dependabot security
+updates were disabled; `master` had no branch
 protection or ruleset; CodeQL default setup was not configured (this workflow
 is the advanced setup, so default setup should stay off).
 
