@@ -42,7 +42,7 @@ export const apiEndpoints: ArticleSource = {
       "one-sentence",
       "The one-sentence test",
       p(
-        "Most of the APIs I have worked on, from NestJS and Laravel services at Code Raccoon to payment back ends behind mobile apps, started clean and grew messy in the same place: a handful of endpoints that accreted every new requirement because they were the quickest place to put it.",
+        "Most of the APIs I have worked on, from NestJS and Laravel services at Code Raccoon to the payment flows behind mobile apps, started clean and grew messy in the same place: a handful of endpoints that accreted every new requirement because they were the quickest place to put it.",
       ),
       note(
         "Illustrative example",

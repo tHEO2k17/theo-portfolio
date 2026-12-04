@@ -12,7 +12,7 @@ import { STATIC_ROUTES } from "@/lib/routes";
 import { MAX_DESCRIPTION_LENGTH } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 import { getArticleStructuredData } from "@/lib/structured-data";
-import { stripInlineMarks, tokenizeInline } from "@/lib/text";
+import { linkTarget, stripInlineMarks, tokenizeInline } from "@/lib/text";
 import { MIN_SCALE, sizeSvg } from "@/lib/writing/diagram-svg";
 import type { Article, ArticleContentBlock } from "@/types/article";
 
@@ -312,12 +312,42 @@ describe("inline marks", () => {
       .toBe("Run git bisect or see Pro Git.");
   });
 
+  it("only links to site paths, anchors and https URLs", () => {
+    expect(linkTarget("/articles/x")).toBe("internal");
+    expect(linkTarget("#section")).toBe("internal");
+    expect(linkTarget("https://owasp.org/")).toBe("external");
+    for (const unsafe of [
+      "javascript:alert(1)",
+      "JAVASCRIPT:alert(1)",
+      "data:text/html,x",
+      "//evil.example",
+      "http://example.com",
+      "vbscript:x",
+      "https://",
+    ]) {
+      expect(linkTarget(unsafe), unsafe).toBeNull();
+    }
+    const component = readFileSync(
+      join(__dirname, "..", "components/writing/inline-text.tsx"),
+      "utf8",
+    );
+    expect(component).toContain("linkTarget(token.href)");
+  });
+
   it("never renders article text as HTML", () => {
     const component = readFileSync(
       join(__dirname, "..", "components/writing/inline-text.tsx"),
       "utf8",
     );
     expect(component).not.toContain("dangerouslySetInnerHTML");
+  });
+});
+
+describe("article page author note", () => {
+  it("describes the author without assuming pronouns", () => {
+    const page = readFileSync(join(__dirname, "..", "app/articles/[slug]/page.tsx"), "utf8");
+    const note = page.slice(page.indexOf('id="author"'), page.indexOf("Related writing"));
+    expect(note).not.toMatch(/\b(he|his|him|she|her|hers)\b/i);
   });
 });
 

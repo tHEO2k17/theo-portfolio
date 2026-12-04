@@ -50,7 +50,7 @@ export const apiAuthorisation: ArticleSource = {
         "The OWASP API Security Top 10 for 2023 puts authorisation failures in three of its top five places: broken object level authorisation (API1), broken object property level authorisation (API3) and broken function level authorisation (API5). They share a property that makes them persistent: an API with these bugs works perfectly in every demo and every test that uses a single user. They only appear when one user asks for another user's data.",
       ),
       p(
-        "I have worked on APIs and apps that handle money and personal data, including JWT-based authentication in fintech work at Nsano, and application security is now my focus. The examples here are illustrative and written in TypeScript, but the patterns apply in any stack.",
+        "I have worked on APIs and apps that handle money and personal data, including fintech products at Nsano where JWTs were part of the stack, and application security is now my focus. The examples here are illustrative and written in TypeScript, but the patterns apply in any stack.",
       ),
     ),
     section(

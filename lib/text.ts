@@ -42,3 +42,15 @@ export function stripInlineMarks(text: string) {
     .map((token) => token.value)
     .join("");
 }
+
+/**
+ * Where an inline link in article prose may point: a path on this site, an
+ * in-page anchor or an https URL. Anything else, such as `javascript:` or a
+ * protocol-relative `//host`, is rendered as plain text instead of a link.
+ */
+export function linkTarget(href: string): "internal" | "external" | null {
+  if (href.startsWith("/") && !href.startsWith("//")) return "internal";
+  if (href.startsWith("#")) return "internal";
+  if (/^https:\/\/[^\s/]/.test(href)) return "external";
+  return null;
+}

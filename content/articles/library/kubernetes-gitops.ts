@@ -240,6 +240,7 @@ sequenceDiagram
       ul(
         "Handle SIGTERM in the application: stop accepting new connections, finish in-flight requests and close database connections, then exit.",
         "Keep the grace period longer than your slowest normal request plus the preStop pause.",
+        "An `exec` preStop hook needs a `sleep` binary in the image, which minimal and distroless images lack. Recent Kubernetes versions also offer a built-in `sleep` lifecycle action; check that your cluster supports it before relying on it.",
         "With `maxUnavailable: 0`, capacity never drops during a rollout, at the cost of needing room for one extra pod.",
         "Watch error rates during the rollout. Argo CD shows sync and health status; your metrics should show whether users noticed.",
       ),

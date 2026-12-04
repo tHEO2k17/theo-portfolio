@@ -362,10 +362,10 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                     software engineer in {profile.location}, working across
                     web, mobile, cloud and delivery, and now focused on
                     application security and DevSecOps. Examples marked as
-                    illustrative are hypothetical. Statements about his own
-                    work match{" "}
+                    illustrative are hypothetical. Statements about the
+                    author&apos;s own work match{" "}
                     <Link href="/experience" className="link">
-                      his professional record
+                      the professional record
                     </Link>
                     . More{" "}
                     <Link href="/about" className="link">

@@ -153,8 +153,10 @@ const visible = orders.filter((o) => o.status === status);`,
       ),
       code(
         "tsx",
-        "Illustrative example: the status filter lives in the URL",
+        "Illustrative example: the status filter lives in the URL (React Router)",
         `
+// React Router's useSearchParams. In Next.js, read with useSearchParams()
+// from next/navigation and update with router.replace().
 const [params, setParams] = useSearchParams();
 const status = params.get("status") ?? "all";
 

@@ -106,7 +106,7 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@<full-commit-sha> # the release tag, for humans
+      - uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5.0.0
       - run: npm ci && npm test
 
   release-notes:
@@ -156,7 +156,18 @@ updates:
       ),
       note(
         "Note",
-        "The examples use `<full-commit-sha>` as a placeholder. Take the 40-character SHA from the action's own release page, check it matches the tag you reviewed, and keep the tag in a comment beside it.",
+        "The SHAs in this article were resolved from the actions' own repositories when it was written, for `actions/checkout` v5.0.0 and `azure/login` v3.1.0. Do not copy them blindly: resolve the release you have reviewed yourself, as below, and let Dependabot propose updates.",
+      ),
+      code(
+        "bash",
+        "Resolving a release tag to the commit SHA to pin",
+        `
+# The commit a tag points to, from GitHub's API
+gh api repos/actions/checkout/commits/v5.0.0 --jq .sha
+
+# Or with git. For an annotated tag, use the line ending in ^{}:
+# that is the commit; the other line is the tag object.
+git ls-remote --tags https://github.com/Azure/login 'v3.1.0*'`,
       ),
     ),
     section(
@@ -228,7 +239,7 @@ jobs:
       id-token: write           # allow the job to request an OIDC token
       contents: read
     steps:
-      - uses: azure/login@<full-commit-sha> # pin as described above
+      - uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
         with:
           client-id: \${{ vars.AZURE_CLIENT_ID }}
           tenant-id: \${{ vars.AZURE_TENANT_ID }}
