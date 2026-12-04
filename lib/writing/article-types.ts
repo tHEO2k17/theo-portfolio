@@ -4,6 +4,7 @@ export const articleNoteTypes = [
   "Leadership Notes",
   "Product Notes",
   "Architecture Notes",
+  "Security Notes",
 ] as const;
 
 export type ArticleNoteType = (typeof articleNoteTypes)[number];
@@ -14,6 +15,7 @@ export const articleNoteTypeLabels: Record<ArticleNoteType, string> = {
   "Leadership Notes": "Team, delivery, and decisions.",
   "Product Notes": "Users, UX, and product thinking.",
   "Architecture Notes": "Systems, boundaries, and tradeoffs.",
+  "Security Notes": "Application security and DevSecOps practice.",
 };
 
 export function isArticleNoteType(value: string): value is ArticleNoteType {

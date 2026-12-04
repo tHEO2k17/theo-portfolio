@@ -1,5 +1,3 @@
-import type { ArticleDiagramVariant } from "@/lib/media";
-import type { ArticleCoverVariant } from "@/lib/media";
 import type { ArticleNoteType } from "@/lib/writing/article-types";
 
 export type ArticleContentBlock =
@@ -27,12 +25,31 @@ export type ArticleContentBlock =
       code: string;
     }
   | {
+      /**
+       * A worked or hypothetical example, set apart so it is never read as a
+       * claim about real work. `label` is shown above it, e.g.
+       * "Illustrative example".
+       */
+      type: "note";
+      label: string;
+      text: string;
+    }
+  | {
       type: "diagram";
-      variant: ArticleDiagramVariant;
-      label?: string;
+      /** Short caption shown above the diagram. */
+      label: string;
+      /**
+       * What the diagram shows, in one or two sentences. Shown under the
+       * diagram and used as its accessible name.
+       */
+      description: string;
+      /** Mermaid source. */
+      mermaid: string;
+      /**
+       * The diagram's content as ordered text, read by screen readers in
+       * place of the drawing.
+       */
       nodes: string[];
-      /** Optional Mermaid source override */
-      mermaid?: string;
     };
 
 export type ArticleReadMoreLink = {
@@ -62,10 +79,11 @@ export type Article = {
   authorRole: string;
   category: string;
   noteType?: ArticleNoteType;
-  coverVariant?: ArticleCoverVariant;
   tags: string[];
   featured?: boolean;
   readMore?: ArticleReadMoreLink[];
+  /** Slugs of articles to suggest after this one, most relevant first. */
+  related?: string[];
   sections: ArticleSection[];
 };
 

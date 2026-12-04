@@ -4,7 +4,7 @@ import { articleNoteTypes, isArticleNoteType } from "./writing/article-types";
 export const writingIntro = {
   title: "Writing",
   description:
-    "Notes on engineering, architecture, delivery and leadership from real product work. Application security and DevSecOps write-ups join as the practice grows.",
+    "Articles on software architecture, delivery, cloud and DevSecOps, with diagrams and code, drawn from product work in fintech, IoT and SaaS.",
 } as const;
 
 /** Short labels for the topic filter. */
@@ -14,6 +14,7 @@ export const writingTopicLabels = {
   "Leadership Notes": "Leadership",
   "Product Notes": "Product",
   "Architecture Notes": "Architecture",
+  "Security Notes": "Security",
 } as const satisfies Record<ArticleNoteType, string>;
 
 export const writingTopics = articleNoteTypes;

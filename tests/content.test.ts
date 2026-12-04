@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
+import { articles } from "@/content/articles";
 import {
   contactChannels,
   experiences,
@@ -301,5 +302,25 @@ describe("contact details", () => {
     const serialised = JSON.stringify({ experiences, projects, contactChannels });
     expect(serialised).not.toMatch(/\+?233[\s\d]{6,}/);
     expect(serialised).not.toMatch(/wa\.me|tel:/);
+  });
+});
+
+describe("article references", () => {
+  const links = articles.flatMap((article) =>
+    (article.readMore ?? []).map((link) => ({ slug: article.slug, ...link })),
+  );
+
+  it("uses absolute https links with a label", () => {
+    expect(links.length).toBeGreaterThan(0);
+    for (const link of links) {
+      expect(link.url, link.slug).toMatch(/^https:\/\/[^/]+\.[a-z]{2,}/);
+      expect(link.label.trim().length, link.url).toBeGreaterThan(3);
+    }
+  });
+
+  it("does not link to pages found missing in a production crawl", () => {
+    // 404 on 4 Dec 2026. Add any external page that is found removed.
+    const removed = ["https://martinfowler.com/articles/evolutionary-architecture/"];
+    for (const link of links) expect(removed, link.slug).not.toContain(link.url);
   });
 });
