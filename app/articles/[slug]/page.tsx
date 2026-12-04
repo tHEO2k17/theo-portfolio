@@ -182,8 +182,6 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     title: article.title,
     description: article.excerpt,
     slug: article.slug,
-    author: article.author,
-    authorRole: article.authorRole,
     publishedAt: article.publishedAt,
     updatedAt: article.updatedAt,
     tags: article.tags,
@@ -359,9 +357,10 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
                 <div className="border-t-3 border-ink pt-6">
                   <p className="t-small">
                     <span className="font-bold">{article.author}</span> is a
-                    software engineer in {profile.location}, working across
-                    web, mobile, cloud and delivery, and now focused on
-                    application security and DevSecOps. Examples marked as
+                    senior software engineer in {profile.location} with 8+
+                    years of experience building web, mobile and cloud
+                    systems, developing deeper expertise in application
+                    security and secure software delivery. Examples marked as
                     illustrative are hypothetical. Statements about the
                     author&apos;s own work match{" "}
                     <Link href="/experience" className="link">

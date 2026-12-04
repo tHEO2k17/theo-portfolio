@@ -5,14 +5,17 @@ export const OG_IMAGE_PATH = '/opengraph-image';
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
 export const OG_IMAGE_ALT =
-  'Theophilus Paintsil — Senior Software Engineer, Technical Delivery, Application Security, DevSecOps';
+  'Theophilus Paintsil, Senior Software Engineer. Technical Delivery, Application Security and DevSecOps.';
 
-/** The home page title: the name, then the role strip in order. */
-export const HOME_TITLE =
-  'Theophilus Paintsil | Senior Software Engineer, Technical Delivery, Application Security & DevSecOps';
+/**
+ * The home page title: the name, then the professional title. Kept under
+ * about 60 characters so search results show it whole; the specialisations
+ * are in the description, the page and the structured data.
+ */
+export const HOME_TITLE = 'Theophilus Paintsil | Senior Software Engineer';
 
 export const HOME_DESCRIPTION =
-  'Senior software engineer and delivery lead in Accra, Ghana, with 8+ years of web, mobile and cloud work, now developing application security and DevSecOps.';
+  'Senior software engineer in Ghana with 8+ years building web, mobile and cloud systems, developing deeper expertise in application security and DevSecOps.';
 
 /** Google shortens descriptions past about this length. Tests enforce it. */
 export const MAX_DESCRIPTION_LENGTH = 160;
@@ -45,13 +48,16 @@ function formatOpenGraphTitle(title: string) {
   return `${title}${suffix}`;
 }
 
-function getImageUrls(images: OpenGraphImages = DEFAULT_OG_IMAGE) {
+/** Twitter/X cards take the same images, keeping each image's alt text. */
+function getTwitterImages(images: OpenGraphImages = DEFAULT_OG_IMAGE) {
   const list = Array.isArray(images) ? images : [images];
 
   return list.map((image) => {
     if (typeof image === 'string') return image;
     if (image instanceof URL) return image.toString();
-    return image.url.toString();
+    return image.alt
+      ? { url: image.url.toString(), alt: image.alt }
+      : image.url.toString();
   });
 }
 
@@ -89,7 +95,7 @@ export function getPageSocialMetadata(
       card: 'summary_large_image',
       title: openGraphTitle,
       description,
-      images: getImageUrls(images),
+      images: getTwitterImages(images),
     },
   };
 }
