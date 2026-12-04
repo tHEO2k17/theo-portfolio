@@ -216,6 +216,8 @@ All h1–h4 default to weight 800, line-height 1.05, letter-spacing -0.015em and
 - 768px (md): 4 to 12 columns; portrait moves from a wide 16:9 crop under the role strip to a 4:5 frame in its own column.
 - 1024px (lg): full horizontal nav replaces the Menu button, and the header wordmark hides until 1280px (xl) to make room for it; display size switches to clamp(4rem, 7.1vw, 6rem); header height grows from 4.25rem to 4.75rem; delivered-roles grid goes to four columns.
 
+**Hero portrait.** Two crops of one photograph (2:1 below 48rem, 4:5 from 48rem), each in its own figure. A `<picture>` source swaps the crop that is hidden at the current width for an inline 1x1 blank, so only one portrait downloads, at `fetchpriority="high"`: it is the mobile LCP element.
+
 **Responsive behaviour.** Mobile keeps the full story in order: name, role strip, cropped portrait, statement, intro, then both actions inside the first screen. Grid rows collapse to stacked cells; ruled list rows keep their rules. Anchored sections scroll with header-height plus 1rem of padding. Horizontal overflow is clipped at the body.
 
 ### Named Rules
@@ -293,7 +295,7 @@ There are no cards in the soft sense; there are frames.
 - **Error:** the border turns dashed and a bold small error line follows, led by a 0.5rem ink square. The send-failure notice is a 3px dashed box with an email fallback.
 
 ### Navigation
-- **Header:** sticky, cream, 3px ink bottom rule, height 4.25rem (4.75rem from lg). Left: a 2.5rem ink square monogram "TP" plus the name in Archivo 850 at wdth 120, uppercase (name from 640px, hidden again from 1024px to 1279px so the seven-item nav and the Contact button fit inside the container; shown from 1280px).
+- **Header:** sticky, cream, 3px ink bottom rule, height 4.25rem (4.75rem from lg). Left: a 2.5rem ink square monogram "TP" plus the name in Archivo 850 at wdth 120, uppercase (name shown from 640px, visually hidden again from 1024px to 1279px so the seven-item nav and the Contact button fit inside the container, and shown from 1280px). The name is screen-reader text when visually hidden, never `display: none`, and the link has no aria-label: its accessible name is its own text, "TP Theophilus Paintsil", so the visible "TP" is always part of it (WCAG 2.5.3).
 - **Desktop (from 1024px):** text links in Archivo bold 0.9375rem at wdth 108, padding 0.5rem 0.75rem; hover and current page (`aria-current="page"`) are an ink block with cream text. Contact sits apart as a compact primary button.
 - **Mobile (below 1024px):** a secondary "Menu" button opens a full-screen modal dialog with an ink scrim; the menu is a ruled list of uppercase links at clamp(1.75rem, 8vw, 2.5rem), wdth 118, with the current page underlined at 3px. It closes on navigation, on backdrop click, on Escape, and when the viewport grows to desktop; focus returns to the Menu button.
 - **Footer:** ink ground, cream text, name at headline size, roles and colophon in grey, link columns using inline links; a 2px charcoal rule above the colophon.
