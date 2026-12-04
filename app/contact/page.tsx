@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ContactForm } from "@/components/contact/contact-form";
 import { PageHeader } from "@/components/site/page-header";
 import { StructuredData } from "@/components/structured-data";
@@ -6,10 +7,10 @@ import { getPageMetadata } from "@/lib/seo";
 import { getWebPageSchema } from "@/lib/structured-data";
 
 const description =
-  "Contact Theophilus Paintsil about software engineering, application security and DevSecOps roles, consulting and collaborations.";
+  "Contact Theophilus Paintsil about software engineering, application security or DevSecOps roles, freelance and consulting work, or a collaboration.";
 
 export const metadata = getPageMetadata({
-  title: "Contact",
+  title: "Contact Theophilus Paintsil",
   description,
   path: "/contact",
 });
@@ -37,7 +38,12 @@ export default function ContactPage() {
             <p>{profile.availability}</p>
             <p className="mt-4">
               Hiring, looking for a consultant, or want to build something
-              together? Send a message or reach me directly.
+              together? Send a message or reach me directly. For contract and
+              consulting work, the{" "}
+              <Link href="/services" className="link font-bold">
+                services page
+              </Link>{" "}
+              sets out what I take on and the work behind each offer.
             </p>
           </>
         }

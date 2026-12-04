@@ -17,16 +17,20 @@ import {
   workingPrinciples,
 } from "@/lib/content";
 import { getPageMetadata } from "@/lib/seo";
-import { getWebPageSchema } from "@/lib/structured-data";
+import { STATIC_ROUTES } from "@/lib/routes";
+import { getProfilePageStructuredData } from "@/lib/structured-data";
 
 const description =
-  "How Theophilus Paintsil went from installing infrastructure in Accra to leading delivery for international teams, and why application security and DevSecOps come next.";
+  "From installing infrastructure in Accra to leading delivery for teams in Europe and the US, and why application security and DevSecOps come next.";
 
 export const metadata = getPageMetadata({
-  title: "About",
+  title: "About Theophilus Paintsil, Software Engineer in Accra",
   description,
   path: "/about",
 });
+
+const ABOUT_LAST_MODIFIED =
+  STATIC_ROUTES.find((route) => route.path === "/about")?.lastModified ?? "";
 
 export default function AboutPage() {
   const companies = new Set(experiences.map((entry) => entry.company)).size;
@@ -34,14 +38,10 @@ export default function AboutPage() {
   return (
     <>
       <StructuredData
-        data={getWebPageSchema({
-          title: "About",
+        data={getProfilePageStructuredData({
           description,
           path: "/about",
-          breadcrumbs: [
-            { name: "Home", path: "/" },
-            { name: "About", path: "/about" },
-          ],
+          dateModified: ABOUT_LAST_MODIFIED,
         })}
       />
       <PageHeader
@@ -173,9 +173,14 @@ export default function AboutPage() {
                 <li key={entry.degree} className="flex justify-between gap-4 py-4">
                   <span>
                     <span className="block font-[750]">{entry.degree}</span>
-                    <span className="t-muted">{entry.institution}</span>
+                    <span className="t-muted block">{entry.institution}</span>
+                    {entry.note ? (
+                      <span className="t-small mt-1 block">{entry.note}</span>
+                    ) : null}
                   </span>
-                  <span className="t-data shrink-0 pt-1">{entry.year}</span>
+                  {entry.year ? (
+                    <span className="t-data shrink-0 pt-1">{entry.year}</span>
+                  ) : null}
                 </li>
               ))}
             </ul>
@@ -192,6 +197,23 @@ export default function AboutPage() {
           </div>
         </div>
       </section>
+
+      <nav
+        aria-label="Next steps"
+        className="container-x pb-24 md:pb-32"
+      >
+        <ul className="flex flex-wrap gap-x-10 gap-y-4 border-t-3 border-ink pt-10">
+          <li>
+            <ArrowLink href="/experience">Full career history</ArrowLink>
+          </li>
+          <li>
+            <ArrowLink href="/services">Freelance and consulting services</ArrowLink>
+          </li>
+          <li>
+            <ArrowLink href="/contact">Get in touch</ArrowLink>
+          </li>
+        </ul>
+      </nav>
     </>
   );
 }

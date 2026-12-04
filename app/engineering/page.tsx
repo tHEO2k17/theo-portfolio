@@ -12,10 +12,10 @@ import { getPageMetadata } from "@/lib/seo";
 import { getWebPageSchema } from "@/lib/structured-data";
 
 const description =
-  "Engineering capabilities of Theophilus Paintsil, grouped by discipline: frontend, backend, mobile, cloud, architecture and delivery, application security and DevSecOps, with where each was used.";
+  "Frontend, backend, mobile, cloud, delivery and security skills, each linked to the roles and projects where it was used professionally.";
 
 export const metadata = getPageMetadata({
-  title: "Engineering",
+  title: "Engineering Skills and Technology Stack",
   description,
   path: "/engineering",
 });
@@ -32,6 +32,7 @@ function splitSkills(skills: Skill[]) {
     unmapped: skills.filter(
       (skill) => skill.level === "professional" && !isMapped(skill),
     ),
+    personal: skills.filter((skill) => skill.level === "personal"),
   };
 }
 
@@ -104,7 +105,7 @@ export default function EngineeringPage() {
 
       <div className="container-x pb-24 md:pb-32">
         {skillGroups.map((group) => {
-          const { rows, unmapped } = splitSkills(group.skills);
+          const { rows, unmapped, personal } = splitSkills(group.skills);
           return (
           <section
             key={group.id}
@@ -178,6 +179,14 @@ export default function EngineeringPage() {
                 <p className="mt-5">
                   <span className="font-bold">Also used professionally: </span>
                   {unmapped.map((skill) => skill.name).join(", ")}
+                </p>
+              ) : null}
+              {personal.length > 0 ? (
+                <p className="mt-3">
+                  <span className="font-bold">
+                    Personal projects and independent learning only:{" "}
+                  </span>
+                  {personal.map((skill) => skill.name).join(", ")}
                 </p>
               ) : null}
             </div>

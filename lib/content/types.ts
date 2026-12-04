@@ -128,7 +128,12 @@ export interface Project {
   caseStudy?: CaseStudy;
 }
 
-export type SkillLevel = "professional" | "developing";
+/**
+ * `professional`: used in paid work. `developing`: an active learning area.
+ * `personal`: used only in personal projects or independent learning, never
+ * presented as professional or production experience.
+ */
+export type SkillLevel = "professional" | "developing" | "personal";
 
 export type Skill = {
   name: string;
@@ -203,7 +208,10 @@ export interface SecurityEntry {
 export interface EducationEntry {
   degree: string;
   institution: string;
-  year: string;
+  /** Year completed. Omitted for study that did not finish. */
+  year?: string;
+  /** Shown under the institution, e.g. progress on a degree not completed. */
+  note?: string;
 }
 
 export interface RecognitionEntry {

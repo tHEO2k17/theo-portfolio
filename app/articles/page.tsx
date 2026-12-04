@@ -12,7 +12,7 @@ import {
 } from "@/lib/writing";
 
 export const metadata = getPageMetadata({
-  title: "Writing",
+  title: "Writing on Software Engineering and Delivery",
   description: writingIntro.description,
   path: "/articles",
 });

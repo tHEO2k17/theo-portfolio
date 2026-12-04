@@ -96,7 +96,7 @@ Fix: validation ran client-side only`,
         id: 'context',
         heading: 'Context',
         paragraphs: [
-          'I have shipped fintech and mobility products in Ghana. Users rely on mobile data, shared devices, and payment rails that can stall without a clear failure signal.',
+          'I have shipped fintech products in Ghana. Users rely on mobile data, shared devices, and payment rails that can stall without a clear failure signal.',
           'Small payloads and fast first paint matter. So do honest transaction states.',
         ],
       },

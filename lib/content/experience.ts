@@ -234,7 +234,7 @@ export const experiences: ExperienceEntry[] = [
       ],
       achievements: [
         "Led frontend and mobile development on fintech products with more than 50,000 active users across West Africa.",
-        "Built PWAs that cut load times by 35% on low-bandwidth connections.",
+        "Built PWAs for low-bandwidth connections, with a 35% page load speed improvement.",
         "Tightened mobile payment flows and data security protocols.",
         "Mentored junior developers and introduced coding standards.",
       ],
@@ -276,7 +276,7 @@ export const experiences: ExperienceEntry[] = [
       ],
       achievements: [
         "Built a mobile payments app with banking API integration.",
-        "Developed a merchant acquisition platform that cut SME onboarding time by 50% by digitising manual processes.",
+        "Developed a merchant acquisition platform that cut SME onboarding time by approximately 50% by digitising manual processes.",
         "Integrated USSD gateways for transaction processing.",
       ],
       results:

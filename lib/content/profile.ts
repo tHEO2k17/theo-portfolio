@@ -65,9 +65,11 @@ export const currentFocus = [
 
 export const education: EducationEntry[] = [
   {
-    degree: "BSc Information Technology",
+    // Not awarded: 106 of 140 credits completed, final requirements outstanding.
+    // Never present it as a completed degree.
+    degree: "BSc Information Technology (not completed)",
     institution: "Ghana Technology University College",
-    year: "2016",
+    note: "106 of 140 credits completed. The final requirements are outstanding.",
   },
   {
     degree: "Professional Diploma in Systems Engineering",

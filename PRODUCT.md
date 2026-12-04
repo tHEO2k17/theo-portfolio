@@ -35,7 +35,9 @@ Confirmed by the owner (2026-12-03) and used verbatim across Home, About, Contac
 
 ## Capabilities and Constraints
 
-- Routes: Home, About, Experience, Work (with case studies), Security, Engineering, Writing (articles), Contact.
+- Routes: Home, About, Experience, Work (with case studies), Services, Security, Engineering, Writing (articles), Contact.
+- Services (`/services`) is the one page for freelance and consulting intent. Every offer cites a role or professional project from the record; security is shown as a developing specialisation and explicitly excludes penetration testing, audits and compliance work. No pricing, testimonials, client logos or per-country landing pages.
+- Education: the BSc Information Technology at Ghana Technology University College was not completed (106 of 140 credits). Never present it as awarded.
 - Each role must state its engagement type: employment, consulting, contract, freelance contract or apprenticeship. Some engagements ran concurrently (Juduh with tech11, then with Grundfos); the overlap is intentional and explained on the Experience page.
 - Each project must state its kind: professional work, client project, consulting, contract, internal product, personal project or experiment. Not every project is a public product, and proposals are never presented as delivered.
 - Security content must separate learning, labs and practice from professional client work.
@@ -54,7 +56,7 @@ Confirmed by the owner (2026-12-03) and used verbatim across Home, About, Contac
 
 - Portrait: `public/theophilus-portrait.jpg` (2048x1805, black background, black t-shirt, round metal glasses).
 - Experience: nine positions at eight organisations, with dates and engagement types confirmed by the owner, in `lib/content/experience.ts`. Code Raccoon (Software Engineer, then Head of Technical Delivery) ended in August 2026.
-- Four metrics from the previously published site, each kept with its own organisation: Nsano (load times cut by 35%), 8D Digital (SME onboarding cut by 50%), Grundfos (release cycle time cut by about 40%), Juduh (manual deployment effort cut by over 60%). They are self-reported, not audited.
+- Four metrics from the previously published site, each kept with its own organisation: Nsano ("35% page load speed improvement", wording kept until the measurement is verified), 8D Digital (SME onboarding cut by approximately 50%), Grundfos (release cycle time cut by about 40%), Juduh (manual deployment effort cut by over 60%). They are self-reported, not audited.
 - Case studies: Grundfos Flow (consulting) and Mirrored Defense (contract).
 - Projects with confirmed detail but no case study: Ambylon and Ambylon Craft (Code Raccoon; team builds, with the owner's leadership role stated separately), Echo (ongoing client project), NOC Power Monitoring and Ticketing (proposal and proof of concept), Bɔdo (personal product). Plus Borga Money, MoveGH, Stride, Banbo, Pamo and Tekora AI (`lib/content/projects.ts`).
 - 15 published articles (`content/articles/`), kept (confirmed 2026-12-03). They use generated Open Graph cards; the stock cover photos were removed.

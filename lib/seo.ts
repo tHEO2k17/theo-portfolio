@@ -8,7 +8,10 @@ export const OG_IMAGE_ALT =
   'Theophilus Paintsil — Software Engineer, Application Security, DevSecOps';
 
 export const HOME_DESCRIPTION =
-  'Theophilus Paintsil builds web, mobile and cloud software, understands the systems behind it, and focuses on making software delivery more secure. Software engineer, 8+ years, based in Accra.';
+  'Software engineer in Accra, Ghana: 8+ years of web, mobile and cloud software, now focused on application security and DevSecOps. Remote roles and consulting.';
+
+/** Google shortens descriptions past about this length. Tests enforce it. */
+export const MAX_DESCRIPTION_LENGTH = 160;
 
 type OpenGraphImages = NonNullable<NonNullable<Metadata['openGraph']>['images']>;
 
@@ -34,9 +37,7 @@ type PageSocialMetadataOptions = {
 
 function formatOpenGraphTitle(title: string) {
   const suffix = ` | ${SITE_NAME}`;
-  if (title.endsWith(suffix) || title.startsWith(`${SITE_NAME} |`)) {
-    return title;
-  }
+  if (title.includes(SITE_NAME)) return title;
   return `${title}${suffix}`;
 }
 
@@ -89,15 +90,22 @@ export function getPageSocialMetadata(
   };
 }
 
-/** Title, description, canonical URL and social cards for a page. */
+/**
+ * Title, description, canonical URL and social cards for a page.
+ *
+ * `title` is completed by the layout template ("About" becomes
+ * "About | Theophilus Paintsil"). A title that already names the site is used
+ * as written, so the name never appears twice.
+ */
 export function getPageMetadata(options: {
   title: string;
   description: string;
   path: string;
   images?: OpenGraphImages;
 }): Metadata {
+  const namesSite = options.title.includes(SITE_NAME);
   return {
-    title: options.title,
+    title: namesSite ? { absolute: options.title } : options.title,
     description: options.description,
     alternates: { canonical: options.path },
     ...getPageSocialMetadata(options),

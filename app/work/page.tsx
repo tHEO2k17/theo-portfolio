@@ -15,10 +15,10 @@ import { getPageMetadata } from "@/lib/seo";
 import { getWebPageSchema } from "@/lib/structured-data";
 
 const description =
-  "Selected work by Theophilus Paintsil: IoT and mobile delivery for Grundfos, a cybersecurity product for Juduh, the Ambylon learning platform, multi-tenant SaaS, fintech apps for Ghana and its diaspora, and personal products.";
+  "Case studies and projects: IoT and mobile software for Grundfos, a cybersecurity product for Juduh, learning platforms, fintech apps and own products.";
 
 export const metadata = getPageMetadata({
-  title: "Work",
+  title: "Projects and Case Studies",
   description,
   path: "/work",
 });

@@ -16,7 +16,7 @@ import { getPageMetadata } from "@/lib/seo";
 import { getWebPageSchema } from "@/lib/structured-data";
 
 const description =
-  "Theophilus Paintsil's application security and DevSecOps practice: security work from professional delivery, plus labs, secure coding and pipeline automation, each clearly labelled.";
+  "Where security has been part of professional delivery, kept separate from current learning, authorised labs and personal DevSecOps practice.";
 
 export const metadata = getPageMetadata({
   title: "Application Security and DevSecOps",

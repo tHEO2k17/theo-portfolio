@@ -10,6 +10,7 @@ import {
   securityCategories,
   securityEntries,
   securityInPractice,
+  services,
   skillGroups,
 } from "@/lib/content";
 
@@ -213,6 +214,18 @@ describe("skills", () => {
         expect(skill.usedOn ?? [], skill.name).toEqual([]);
       }
     }
+  });
+
+  it("keeps personal skills apart from professional evidence", () => {
+    const personal = skillGroups.flatMap((g) => g.skills).filter((s) => s.level === "personal");
+    expect(personal.map((s) => s.name)).toContain("AWS");
+    for (const skill of personal) {
+      expect(skill.usedAt ?? [], skill.name).toEqual([]);
+      expect(skill.usedOn ?? [], skill.name).toEqual([]);
+    }
+    // AWS was personal: it must not appear in roles, services or project stacks.
+    const professional = JSON.stringify({ experiences, services, projects: projects.filter((p) => p.kind !== "personal" && p.kind !== "experiment") });
+    expect(professional).not.toMatch(/\bAWS\b|Amazon Web Services/);
   });
 
   it("uses only professional projects that list the skill as evidence", () => {

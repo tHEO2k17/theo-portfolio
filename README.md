@@ -11,7 +11,7 @@ pnpm install
 pnpm dev          # http://localhost:3000
 pnpm typecheck    # tsc --noEmit
 pnpm lint         # eslint (next core-web-vitals + typescript)
-pnpm test         # vitest: content integrity, contact validation, routes
+pnpm test         # vitest: content integrity, contact validation, routes, SEO and structured data
 pnpm build        # production build, type-checked
 pnpm check        # all of the above, in order
 ```
@@ -25,6 +25,8 @@ pnpm check        # all of the above, in order
 | Projects and case studies | `lib/content/projects.ts` |
 | Skills by discipline | `lib/content/skills.ts` |
 | Security categories and published work | `lib/content/security.ts` |
+| Services and the evidence behind each | `lib/content/services.ts` |
+| Sitemap dates | `lib/routes.ts` (`lastModified`, updated by hand with the content) |
 | Articles | `content/articles/` |
 | Design tokens and primitives | `app/globals.css` (documented in `DESIGN.md`) |
 | Shared components | `components/site/` |
@@ -38,6 +40,8 @@ pnpm check        # all of the above, in order
 - **Project detail without a case study:** fill in `details` (titled lists of confirmed facts) and, where scope could be misread, a one-line `scopeNote`. The project then appears as a full row under "Platforms and client work" or "My own projects" on `/work`, anchored at `/work#<slug>`.
 - **Skill evidence:** a professional skill links to the roles (`usedAt`) or professional projects (`usedOn`) whose records name it. Without either, it appears in the "Also used professionally" line. Personal projects never count as evidence.
 - **A security lab, course or write-up:** add an entry to `securityEntries` with `context: "lab" | "personal" | "professional"`. It appears under "Where I am now" on `/security`, labelled to match the page legend. `draft: true` keeps an entry off the site entirely. The tests reject entries without a valid context or category, and any claim of a certification. Unpublished long-form drafts live in `content/drafts/`, which is git-ignored and kept local.
+- **A service:** add it to `services` in `lib/content/services.ts`. Each one needs evidence: an `experienceId` or professional `projectSlug` plus a sentence taken from that record. The tests reject evidence that does not resolve, personal projects as evidence, and security claims (penetration testing, audits, compliance) outside the `emerging` entry's exclusions.
+- **Search metadata:** each page sets `const description` (70–160 characters, unique; tests enforce both) and a title. A title that already contains the site name is used as written; otherwise the layout adds " | Theophilus Paintsil". When a page's content changes, update its `lastModified` in `lib/routes.ts`.
 - **Missing facts:** leave them out. Nothing on the site flags a gap; record open questions in `CONTENT-REVIEW.md`.
 - **Fonts:** Archivo and Martian Mono come from `next/font/google`. The open o in Bɔdo comes from `app/fonts/archivo-open-o.woff2` (see `app/fonts/README.md`).
 

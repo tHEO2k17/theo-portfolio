@@ -40,20 +40,64 @@ export function getPersonSchema() {
     image: `${SITE_URL}/theophilus-portrait.jpg`,
     sameAs: [...PERSON_SAME_AS],
     description: PERSON_DESCRIPTION,
+    // City and country only: there is no office or business address.
     homeLocation: {
       "@type": "Place",
       name: profile.location,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: "Accra",
+        addressCountry: "GH",
+      },
     },
     knowsAbout: [
       "Software engineering",
       "Frontend engineering",
       "Full-stack development",
+      "Cross-platform mobile development",
       "Cloud infrastructure",
       "Technical leadership",
       "Application security",
       "DevSecOps",
     ],
   };
+}
+
+/** A reference to the one Person node, for authors and providers. */
+export const personRef = { "@id": PERSON_ID, name: SITE_NAME, url: SITE_URL };
+
+/**
+ * About is the profile page: Google reads ProfilePage with the Person as its
+ * main entity. Only the About page carries it, so there is one profile URL.
+ */
+export function getProfilePageStructuredData({
+  description,
+  path,
+  dateModified,
+}: {
+  description: string;
+  path: string;
+  dateModified: string;
+}) {
+  const url = absoluteUrl(path);
+  return [
+    {
+      "@context": "https://schema.org",
+      "@type": "ProfilePage",
+      "@id": `${url}#webpage`,
+      url,
+      name: `About ${SITE_NAME}`,
+      description,
+      dateModified,
+      isPartOf: { "@id": SITE_ID },
+      inLanguage: "en",
+      mainEntity: getPersonSchema(),
+    },
+    getBreadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "About", path },
+    ]),
+  ];
 }
 
 export function getWebSiteSchema() {
@@ -150,12 +194,7 @@ export function getArticleStructuredData({
       "@type": "BlogPosting",
       headline: title,
       description,
-      author: {
-        "@type": "Person",
-        name: author,
-        jobTitle: authorRole,
-        url: SITE_URL,
-      },
+      author: { "@type": "Person", ...personRef, name: author, jobTitle: authorRole },
       datePublished: publishedAt,
       dateModified: updatedAt ?? publishedAt,
       mainEntityOfPage: url,
@@ -163,14 +202,16 @@ export function getArticleStructuredData({
       image,
       keywords: tags,
       wordCount,
-      publisher: {
-        "@type": "Person",
-        name: SITE_NAME,
-        url: SITE_URL,
-      },
+      publisher: { "@type": "Person", ...personRef },
       isPartOf: { "@id": SITE_ID },
+      inLanguage: "en",
     },
     getPersonSchema(),
+    getBreadcrumbSchema([
+      { name: "Home", path: "/" },
+      { name: "Writing", path: "/articles" },
+      { name: title, path: `/articles/${slug}` },
+    ]),
   ];
 }
 
@@ -184,4 +225,52 @@ export function getArticlesIndexStructuredData() {
       { name: "Writing", path: "/articles" },
     ],
   });
+}
+
+/**
+ * Services as schema.org Service items offered by the Person. Not
+ * ProfessionalService: that is a LocalBusiness type and expects a business
+ * address, which does not exist.
+ */
+export function getServicesStructuredData({
+  title,
+  description,
+  path,
+  services,
+}: {
+  title: string;
+  description: string;
+  path: string;
+  services: { id: string; title: string; problem: string; offer: string[] }[];
+}) {
+  const url = absoluteUrl(path);
+  return [
+    ...getWebPageSchema({
+      title,
+      description,
+      path,
+      breadcrumbs: [
+        { name: "Home", path: "/" },
+        { name: "Services", path },
+      ],
+    }),
+    {
+      "@context": "https://schema.org",
+      "@type": "ItemList",
+      "@id": `${url}#services`,
+      name: title,
+      itemListElement: services.map((service, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        item: {
+          "@type": "Service",
+          "@id": `${url}#${service.id}`,
+          name: service.title,
+          description: `${service.problem} ${service.offer.join(". ")}.`,
+          provider: { "@type": "Person", ...personRef },
+          url: `${url}#${service.id}`,
+        },
+      })),
+    },
+  ];
 }
