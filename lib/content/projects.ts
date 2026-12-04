@@ -57,6 +57,12 @@ export const projects: Project[] = [
         "At a high level: ESP32 and Arduino field devices were integrated over MQTT through a Mosquitto broker, and SNMP and MIB readings fed the operations dashboards. Technicians and operations teams worked through Flutter mobile apps and web interfaces. Releases went through Azure DevOps and GitHub Actions pipelines using Docker, Kubernetes, Helm and ArgoCD, with Sentry for error monitoring. Detailed design is not published.",
       outcomes:
         "Helped bring mobile, web and field systems into one operational platform. The new CI/CD pipeline cut release cycle time by about 40% and eliminated environment inconsistencies, and operations teams gained live device and dashboard visibility.",
+      writing: [
+        "kubernetes-deployments-with-helm-and-argo-cd",
+        "how-to-set-up-a-practical-ci-pipeline-that-catches-regressions-early",
+        "structuring-large-flutter-applications-using-clean-architecture",
+        "how-to-build-offline-first-mobile-features-for-unstable-networks",
+      ],
     },
   },
   {
@@ -95,6 +101,11 @@ export const projects: Project[] = [
       ],
       outcomes:
         "Automated GitHub Actions CI/CD workflows reduced manual deployment effort by over 60%, and the review and QA practices increased team velocity without compromising stability.",
+      writing: [
+        "how-to-set-up-a-practical-ci-pipeline-that-catches-regressions-early",
+        "securing-ci-cd-pipelines-and-the-software-supply-chain",
+        "why-technical-leadership-is-more-than-just-writing-code",
+      ],
     },
   },
   {

@@ -40,6 +40,8 @@ export type Service = {
   deliverables: string[];
   /** What this service does not include, where scope could be misread. */
   exclusions?: string;
+  /** Article slugs that show how I approach this work. Tests check each resolves. */
+  writing?: string[];
 };
 
 export const servicesIntro = {
@@ -86,6 +88,10 @@ export const services: Service[] = [
       "A component structure the next developer can follow",
       "Load-time measurements before and after any performance work",
     ],
+    writing: [
+      "how-to-structure-a-react-frontend-so-ui-data-and-state-do-not-collide",
+      "how-to-build-offline-first-mobile-features-for-unstable-networks",
+    ],
   },
   {
     id: "full-stack",
@@ -117,6 +123,11 @@ export const services: Service[] = [
       "A documented API with automated tests",
       "Database schema and migrations",
       "Integration code with its failure cases handled, not just the happy path",
+    ],
+    writing: [
+      "how-to-design-api-endpoints-that-stay-small-predictable-and-easy-to-test",
+      "developing-scalable-solutions-for-ghanaian-users-as-a-secure-software-lifecycle-professional",
+      "tenant-isolation-in-multi-tenant-saas",
     ],
   },
   {
@@ -155,6 +166,11 @@ export const services: Service[] = [
       "A project structure with tests around the business logic",
       "Release notes and a handover of the build and signing setup",
     ],
+    writing: [
+      "structuring-large-flutter-applications-using-clean-architecture",
+      "how-to-build-offline-first-mobile-features-for-unstable-networks",
+      "developing-scalable-solutions-for-ghanaian-users-as-a-secure-software-lifecycle-professional",
+    ],
   },
   {
     id: "cloud-and-devops",
@@ -187,6 +203,11 @@ export const services: Service[] = [
       "Pipeline configuration in your repository, not in a tool only I can reach",
       "A written runbook for releases and rollbacks",
       "Environments built from the same definitions",
+    ],
+    writing: [
+      "how-to-set-up-a-practical-ci-pipeline-that-catches-regressions-early",
+      "kubernetes-deployments-with-helm-and-argo-cd",
+      "how-to-build-a-feature-team-feedback-loop-with-logging-metrics-and-alerts",
     ],
   },
   {
@@ -221,6 +242,11 @@ export const services: Service[] = [
       "Team standards documented, with the reasons behind them",
       "A documented delivery process the team can run without me",
     ],
+    writing: [
+      "why-technical-leadership-is-more-than-just-writing-code",
+      "how-to-document-engineering-decisions-so-the-team-can-move-faster",
+      "how-to-plan-and-run-a-technical-architecture-workshop-that-actually-helps",
+    ],
   },
   {
     id: "secure-engineering",
@@ -249,6 +275,11 @@ export const services: Service[] = [
     ],
     exclusions:
       "Application security and DevSecOps are my developing specialisation. I do not offer penetration testing, formal security audits, vulnerability assessments or compliance certification.",
+    writing: [
+      "threat-modelling-a-web-application-before-it-ships",
+      "authorisation-bugs-that-hide-in-apis",
+      "securing-ci-cd-pipelines-and-the-software-supply-chain",
+    ],
   },
 ];
 

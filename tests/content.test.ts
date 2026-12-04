@@ -6,6 +6,9 @@ import {
   experiences,
   getExperienceById,
   getProjectBySlug,
+  getRecordLink,
+  outcomes,
+  profile,
   projects,
   publishedSecurityEntries,
   securityCategories,
@@ -322,5 +325,92 @@ describe("article references", () => {
     // 404 on 4 Dec 2026. Add any external page that is found removed.
     const removed = ["https://martinfowler.com/articles/evolutionary-architecture/"];
     for (const link of links) expect(removed, link.slug).not.toContain(link.url);
+  });
+});
+
+describe("home outcomes", () => {
+  /** The record a figure must already appear in: the role and the project. */
+  function recordText(outcome: (typeof outcomes)[number]) {
+    return JSON.stringify([
+      outcome.experienceId ? getExperienceById(outcome.experienceId) : null,
+      outcome.projectSlug ? getProjectBySlug(outcome.projectSlug) : null,
+    ]);
+  }
+
+  it("shows only the five verified outcomes", () => {
+    expect(outcomes.map((outcome) => outcome.organisation)).toEqual([
+      "Grundfos",
+      "Juduh",
+      "Nsano Ghana",
+      "Code Raccoon",
+      "Borga Money",
+    ]);
+  });
+
+  it("takes every figure from the record it links to", () => {
+    for (const outcome of outcomes) {
+      const figures = outcome.result.match(/\d[\d,]*%?/g) ?? [];
+      expect(figures.length, outcome.result).toBeGreaterThan(0);
+      for (const figure of figures) {
+        expect(recordText(outcome), `${figure} for ${outcome.organisation}`).toContain(figure);
+      }
+    }
+  });
+
+  it("links every outcome to a role or project that exists", () => {
+    for (const outcome of outcomes) {
+      expect(getRecordLink(outcome), outcome.organisation).not.toBeNull();
+    }
+  });
+});
+
+describe("related writing", () => {
+  const slugs = new Set(articles.map((article) => article.slug));
+
+  it("links case studies only to published articles", () => {
+    for (const project of projects) {
+      for (const slug of project.caseStudy?.writing ?? []) {
+        expect(slugs.has(slug), `${project.slug}: ${slug}`).toBe(true);
+      }
+    }
+  });
+
+  it("links services only to published articles", () => {
+    for (const service of services) {
+      for (const slug of service.writing ?? []) {
+        expect(slugs.has(slug), `${service.id}: ${slug}`).toBe(true);
+      }
+      const list = service.writing ?? [];
+      expect(duplicates([...list]), service.id).toEqual([]);
+    }
+  });
+
+  it("gives every case study and service some related writing", () => {
+    for (const project of projects.filter((entry) => entry.caseStudy)) {
+      expect(project.caseStudy?.writing?.length, project.slug).toBeGreaterThan(0);
+    }
+    for (const service of services) {
+      expect(service.writing?.length, service.id).toBeGreaterThan(0);
+    }
+  });
+});
+
+describe("availability", () => {
+  it("frames security roles as building on engineering, not as established expertise", () => {
+    const text = `${profile.availability} ${profile.openTo} ${profile.intro}`;
+    expect(text).toMatch(/engineering background|Engineering-led/);
+    expect(text.toLowerCase()).not.toMatch(/penetration test|security architect|certified|audit/);
+  });
+
+  it("keeps consulting and contract work open", () => {
+    expect(profile.availability).toMatch(/consulting and contract/);
+    expect(profile.openTo).toMatch(/Consulting and contract/);
+  });
+});
+
+describe("portfolio hardening entry", () => {
+  it("no longer says the live headers are unchecked", () => {
+    const entry = securityEntries.find((item) => item.slug === "portfolio-hardening");
+    expect(entry?.summary).not.toMatch(/still to be checked/);
   });
 });

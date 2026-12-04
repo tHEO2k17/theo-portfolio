@@ -4,6 +4,7 @@ import { ArrowLink } from "@/components/site/arrow-link";
 import { ArrowRight } from "@/components/site/icons";
 import { LegacyHashRedirect } from "@/components/site/legacy-hash-redirect";
 import { Manifest } from "@/components/site/manifest";
+import { OutcomeList } from "@/components/site/outcome-list";
 import { ProjectEntry } from "@/components/site/project-entry";
 import { SectionHeader } from "@/components/site/section-header";
 import { EngagementStamp, Stamp } from "@/components/site/stamp";
@@ -19,7 +20,11 @@ import {
   skillGroups,
 } from "@/lib/content";
 import { getHomeStructuredData } from "@/lib/structured-data";
-import { getArticleNoteType, writingTopicLabels } from "@/lib/writing";
+import {
+  getArticleNoteType,
+  writingIntro,
+  writingTopicLabels,
+} from "@/lib/writing";
 import portrait from "@/public/theophilus-portrait.jpg";
 
 const PORTRAIT_ALT =
@@ -137,11 +142,11 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Verified results, each linked to its record */}
+      <OutcomeList />
+
       {/* 2. What I build */}
-      <section
-        aria-labelledby="build-title"
-        className="section section--ruled container-x"
-      >
+      <section aria-labelledby="build-title" className="section container-x">
         <SectionHeader
           id="build-title"
           title="What I build"
@@ -317,10 +322,7 @@ export default function HomePage() {
           id="writing-title"
           title="Writing"
           aside={
-            <p className="t-lead">
-              Field notes on architecture, delivery and leadership from real
-              product work.
-            </p>
+            <p className="t-lead">{writingIntro.description}</p>
           }
         />
         <ul className="ruled">

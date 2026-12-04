@@ -96,6 +96,8 @@ export type CaseStudy = {
   decisions?: string[];
   challenges?: string[];
   outcomes: string;
+  /** Article slugs on the practices behind this work. Tests check each resolves. */
+  writing?: string[];
 };
 
 export interface Project {
