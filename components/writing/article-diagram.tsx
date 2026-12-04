@@ -24,23 +24,24 @@ async function renderMermaid(source: string, elementId: string) {
       securityLevel: "strict",
       theme: "base",
       themeVariables: {
-        darkMode: true,
-        background: "transparent",
-        mainBkg: "transparent",
-        nodeBorder: "#555555",
-        nodeTextColor: "#bfbfbf",
-        clusterBkg: "transparent",
-        titleColor: "#bfbfbf",
-        edgeLabelBackground: "transparent",
-        fontFamily: "var(--font-montserrat, Montserrat, ui-sans-serif, sans-serif)",
-        fontSize: "13px",
-        lineColor: "#555555",
-        primaryColor: "transparent",
-        primaryTextColor: "#bfbfbf",
-        primaryBorderColor: "#555555",
-        secondaryColor: "transparent",
-        tertiaryColor: "transparent",
-        textColor: "#bfbfbf",
+        darkMode: false,
+        background: "#f4f0e8",
+        mainBkg: "#f4f0e8",
+        nodeBorder: "#090909",
+        nodeTextColor: "#090909",
+        clusterBkg: "#f4f0e8",
+        clusterBorder: "#090909",
+        titleColor: "#090909",
+        edgeLabelBackground: "#f4f0e8",
+        fontFamily: "Archivo, ui-sans-serif, system-ui, sans-serif",
+        fontSize: "14px",
+        lineColor: "#090909",
+        primaryColor: "#f4f0e8",
+        primaryTextColor: "#090909",
+        primaryBorderColor: "#090909",
+        secondaryColor: "#f4f0e8",
+        tertiaryColor: "#f4f0e8",
+        textColor: "#090909",
       },
       flowchart: {
         htmlLabels: false,
@@ -100,6 +101,7 @@ export function ArticleDiagram({
   className,
 }: ArticleDiagramProps) {
   const reactId = useId().replace(/:/g, "");
+  const stepsId = `diagram-steps-${reactId}`;
   const [svgMarkup, setSvgMarkup] = useState<string | null>(null);
   const [renderError, setRenderError] = useState(false);
 
@@ -108,11 +110,7 @@ export function ArticleDiagram({
   const layout = getDiagramLayout(variant, mermaidOverride);
 
   useEffect(() => {
-    if (!source) {
-      setSvgMarkup(null);
-      setRenderError(false);
-      return;
-    }
+    if (!source) return;
 
     let cancelled = false;
     const elementId = `article-mermaid-${reactId}`;
@@ -141,28 +139,29 @@ export function ArticleDiagram({
   }
 
   return (
-    <figure className={cn("article-diagram", className)}>
-      {label ? (
-        <figcaption className="article-figure__label">{label}</figcaption>
-      ) : null}
+    <figure className={cn("diagram", className)}>
+      {label ? <figcaption>{label}</figcaption> : null}
       <div
-        className={cn(
-          "article-diagram__mermaid",
-          layout === "wide"
-            ? "article-diagram__mermaid--wide"
-            : "article-diagram__mermaid--compact",
-        )}
+        className={layout === "wide" ? "w-full" : "mx-auto w-fit"}
         role="img"
-        aria-label={label ?? "Diagram"}
+        aria-label={label ? `Diagram: ${label}` : "Diagram"}
+        aria-describedby={nodes.length > 0 ? stepsId : undefined}
       >
         {svgMarkup ? (
           <div dangerouslySetInnerHTML={{ __html: svgMarkup }} />
         ) : renderError ? (
-          <pre className="article-diagram__source">{source}</pre>
+          <pre>{source}</pre>
         ) : (
-          <div className="article-diagram__placeholder" aria-hidden="true" />
+          <div className="h-20" aria-hidden="true" />
         )}
       </div>
+      {nodes.length > 0 ? (
+        <ol id={stepsId} className="sr-only">
+          {nodes.map((node, index) => (
+            <li key={`${index}-${node}`}>{node}</li>
+          ))}
+        </ol>
+      ) : null}
     </figure>
   );
 }

@@ -1,4 +1,5 @@
 import { articles } from "@/content/articles";
+import { SITE_URL } from "@/lib/site";
 import { truncateWords } from "@/lib/text";
 import type {
   Article,
@@ -134,7 +135,7 @@ export function getReadingTime(article: Article) {
 export function getArticleSummary(article: Article): ArticleSummary {
   return {
     ...article,
-    url: `https://theopaintsil.online/articles/${article.slug}`,
+    url: `${SITE_URL}/articles/${article.slug}`,
     wordCount: getArticleWordCount(article),
     readingTime: getReadingTime(article),
   };

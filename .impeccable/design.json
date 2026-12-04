@@ -1,0 +1,344 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T19:11:29+00:00",
+  "title": "Design System: Theophilus Paintsil",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "primary",
+        "displayName": "Portrait Ink",
+        "canonical": "#090909",
+        "tonalRamp": [
+          "#090909",
+          "#1a1a1a",
+          "#2e2e2e",
+          "#474747",
+          "#666666",
+          "#8c8c8c",
+          "#b8b8b8",
+          "#e6e6e6"
+        ]
+      },
+      "charcoal": {
+        "role": "neutral",
+        "displayName": "Charcoal Band",
+        "canonical": "#242424",
+        "tonalRamp": [
+          "#121212",
+          "#1b1b1b",
+          "#242424",
+          "#3a3a3a",
+          "#595959",
+          "#808080",
+          "#adadad",
+          "#e0e0e0"
+        ]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Warm Paper Cream",
+        "canonical": "#f4f0e8",
+        "tonalRamp": [
+          "#2b2925",
+          "#4a4740",
+          "#6e6a61",
+          "#958f84",
+          "#bab4a8",
+          "#d9d4c9",
+          "#ece7dd",
+          "#f4f0e8"
+        ]
+      },
+      "grey": {
+        "role": "neutral",
+        "displayName": "Shadow Grey",
+        "canonical": "#a6a6a6",
+        "tonalRamp": [
+          "#262626",
+          "#3b3b3b",
+          "#555555",
+          "#737373",
+          "#8f8f8f",
+          "#a6a6a6",
+          "#c9c9c9",
+          "#ebebeb"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The owner's name on the home hero only; uppercase, wdth 125."
+      },
+      "headline-lg": {
+        "displayName": "Headline Large",
+        "purpose": "Inner page titles and the home closing heading; uppercase."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings, large project titles, the home statement line."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Ruled-row titles, project titles, sub-section headings."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Intros and section asides."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text at a 66ch measure; prose steps to 1.125rem / 1.7."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Hints, captions, secondary facts."
+      },
+      "label": {
+        "displayName": "Data Label",
+        "purpose": "Martian Mono uppercase for facts only: dates, types, stacks, counts, manifest keys."
+      }
+    },
+    "shadows": [
+      {
+        "name": "offset",
+        "value": "6px 6px 0 0 #090909",
+        "purpose": "Resting depth for buttons, frames, project entries, the contact form."
+      },
+      {
+        "name": "offset-sm",
+        "value": "4px 4px 0 0 #090909",
+        "purpose": "Input focus and prose blockquotes."
+      },
+      {
+        "name": "offset-hollow",
+        "value": "6px 6px 0 -3px #f4f0e8, 6px 6px 0 0 #090909",
+        "purpose": "Ink-filled elements (primary button, portrait frame)."
+      },
+      {
+        "name": "offset-grey",
+        "value": "6px 6px 0 0 #a6a6a6",
+        "purpose": "Inverse button on charcoal."
+      },
+      {
+        "name": "lift-button",
+        "value": "8px 8px 0 0 #090909",
+        "purpose": "Button hover, paired with translate(-2px,-2px)."
+      },
+      {
+        "name": "lift-frame",
+        "value": "9px 9px 0 0 #090909",
+        "purpose": "Frame-link hover, paired with translate(-3px,-3px)."
+      },
+      {
+        "name": "pressed",
+        "value": "0 0 0 0 #090909",
+        "purpose": "Active state, paired with translate(6px,6px)."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "System ease for press, lift and wipe."
+      },
+      {
+        "name": "press",
+        "value": "160ms",
+        "purpose": "Button and frame transform/shadow transitions; link fills."
+      },
+      {
+        "name": "row-fill",
+        "value": "150ms",
+        "purpose": "Nav, filter chip and ruled-row colour fills."
+      },
+      {
+        "name": "role-strip-wipe",
+        "value": "clip-path inset(0 100% 0 0) to inset(0) over 720ms, stagger 0/110/220ms",
+        "purpose": "The one authored load moment; disabled under reduced motion."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "animation-duration and transition-duration 1ms, iteration 1",
+        "purpose": "Global override under prefers-reduced-motion: reduce; smooth scroll only with no preference."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink block on a hollow offset shadow; the one main action per view. Lifts on hover, presses into the shadow on active.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">View my work <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.75\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\"><path d=\"M3 12h16M13 5l7 7-7 7\"/></svg></button>",
+      "css": ".ds-btn{font-family:var(--font-archivo),Archivo,ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:.625rem;min-height:3.25rem;padding:.75rem 1.375rem;border:3px solid #090909;border-radius:0;font-weight:800;font-stretch:112%;font-size:1rem;line-height:1;letter-spacing:.01em;text-decoration:none;cursor:pointer;box-shadow:var(--btn-shadow);transition:transform 160ms cubic-bezier(0.16,1,0.3,1),box-shadow 160ms cubic-bezier(0.16,1,0.3,1),background-color 160ms ease-out,color 160ms ease-out}.ds-btn:hover{transform:translate(-2px,-2px)}.ds-btn:active{transform:translate(6px,6px)}.ds-btn:focus-visible{outline:3px solid #090909;outline-offset:3px}.ds-btn-primary{background:#090909;color:#f4f0e8;--btn-shadow:6px 6px 0 -3px #f4f0e8,6px 6px 0 0 #090909}.ds-btn-primary:hover{--btn-shadow:8px 8px 0 -3px #f4f0e8,8px 8px 0 0 #090909}.ds-btn-primary:active{--btn-shadow:0 0 0 0 #f4f0e8,0 0 0 0 #090909}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Cream fill on a solid ink offset; the second action and header controls.",
+      "html": "<button class=\"ds-btn ds-btn-secondary\">Get in touch</button>",
+      "css": ".ds-btn{font-family:var(--font-archivo),Archivo,ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:.625rem;min-height:3.25rem;padding:.75rem 1.375rem;border:3px solid #090909;border-radius:0;font-weight:800;font-stretch:112%;font-size:1rem;line-height:1;letter-spacing:.01em;text-decoration:none;cursor:pointer;box-shadow:var(--btn-shadow);transition:transform 160ms cubic-bezier(0.16,1,0.3,1),box-shadow 160ms cubic-bezier(0.16,1,0.3,1),background-color 160ms ease-out,color 160ms ease-out}.ds-btn:hover{transform:translate(-2px,-2px)}.ds-btn:active{transform:translate(6px,6px)}.ds-btn:focus-visible{outline:3px solid #090909;outline-offset:3px}.ds-btn-secondary{background:#f4f0e8;color:#090909;--btn-shadow:6px 6px 0 0 #090909}.ds-btn-secondary:hover{--btn-shadow:8px 8px 0 0 #090909}.ds-btn-secondary:active{--btn-shadow:0 0 0 0 #090909}"
+    },
+    {
+      "name": "Inverse Button",
+      "kind": "button",
+      "refersTo": "button-inverse",
+      "description": "Cream button with a grey offset; the only button inside charcoal bands.",
+      "html": "<div class=\"ds-dark\"><button class=\"ds-btn ds-btn-inverse\">Security practice <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.75\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\"><path d=\"M3 12h16M13 5l7 7-7 7\"/></svg></button></div>",
+      "css": ".ds-btn{font-family:var(--font-archivo),Archivo,ui-sans-serif,system-ui,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:.625rem;min-height:3.25rem;padding:.75rem 1.375rem;border:3px solid #090909;border-radius:0;font-weight:800;font-stretch:112%;font-size:1rem;line-height:1;letter-spacing:.01em;text-decoration:none;cursor:pointer;box-shadow:var(--btn-shadow);transition:transform 160ms cubic-bezier(0.16,1,0.3,1),box-shadow 160ms cubic-bezier(0.16,1,0.3,1),background-color 160ms ease-out,color 160ms ease-out}.ds-btn:hover{transform:translate(-2px,-2px)}.ds-btn:active{transform:translate(6px,6px)}.ds-btn:focus-visible{outline:3px solid #090909;outline-offset:3px}.ds-dark{background:#242424;padding:2rem}.ds-btn-inverse{background:#f4f0e8;color:#090909;border-color:#f4f0e8;--btn-shadow:6px 6px 0 0 #a6a6a6}.ds-btn-inverse:hover{--btn-shadow:8px 8px 0 0 #a6a6a6}.ds-btn-inverse:active{--btn-shadow:0 0 0 0 #a6a6a6}.ds-dark .ds-btn:focus-visible{outline-color:#f4f0e8}"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Square 3px ink field; focus swaps the outline for a 4px offset shadow; invalid turns the border dashed.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-label\">Email</span><input class=\"ds-input\" type=\"email\" placeholder=\"you@company.com\"></label>",
+      "css": ".ds-field{display:grid;gap:.5rem;font-family:var(--font-archivo),Archivo,ui-sans-serif,system-ui,sans-serif;color:#090909}.ds-label{font-weight:750;font-stretch:108%}.ds-input{min-height:3.25rem;padding:.75rem .875rem;border:3px solid #090909;border-radius:0;background:#f4f0e8;color:#090909;font:inherit;font-size:1rem;caret-color:#090909;transition:box-shadow 160ms cubic-bezier(0.16,1,0.3,1)}.ds-input::placeholder{color:#242424;opacity:1}.ds-input:focus-visible{outline:none;box-shadow:4px 4px 0 0 #090909}.ds-input[aria-invalid=true]{border-style:dashed}"
+    },
+    {
+      "name": "Stamps",
+      "kind": "chip",
+      "refersTo": "stamp-solid",
+      "description": "Honesty tags: solid for professional, client, consulting and contract work and every engagement type; outline for personal work, learning, labs and known status; dashed only for developing skills. A status that is not on record gets no stamp.",
+      "html": "<div class=\"ds-stamps\"><span class=\"ds-stamp ds-stamp-solid\">Consulting</span><span class=\"ds-stamp\">Personal project</span><span class=\"ds-stamp ds-stamp-dashed\">Developing</span></div>",
+      "css": ".ds-stamps{display:flex;gap:.5rem;flex-wrap:wrap;color:#090909}.ds-stamp{font-family:var(--font-martian),'Martian Mono',ui-monospace,Menlo,monospace;display:inline-flex;align-items:center;padding:.3rem .5rem .25rem;border:2px solid currentColor;font-size:.6875rem;font-weight:600;line-height:1.2;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}.ds-stamp-solid{background:#090909;color:#f4f0e8;border-color:#090909}.ds-stamp-dashed{border-style:dashed}"
+    },
+    {
+      "name": "Primary Navigation",
+      "kind": "nav",
+      "refersTo": "nav-link-active",
+      "description": "Sticky cream header on a 3px rule; current page and hover are ink blocks; Contact is a compact primary button.",
+      "html": "<header class=\"ds-nav\"><a class=\"ds-mark\" href=\"#\">TP</a><nav><a href=\"#\" class=\"ds-navlink\">About</a><a href=\"#\" class=\"ds-navlink\" aria-current=\"page\">Work</a><a href=\"#\" class=\"ds-navlink\">Writing</a><a href=\"#\" class=\"ds-navcta\">Contact</a></nav></header>",
+      "css": ".ds-nav{font-family:var(--font-archivo),Archivo,ui-sans-serif,system-ui,sans-serif;display:flex;align-items:center;justify-content:space-between;gap:1.5rem;height:4.75rem;padding:0 1.5rem;background:#f4f0e8;color:#090909;border-bottom:3px solid #090909}.ds-nav nav{display:flex;align-items:center;gap:.25rem}.ds-mark{display:grid;place-items:center;width:2.5rem;height:2.5rem;background:#090909;color:#f4f0e8;font-weight:850;font-stretch:125%;text-decoration:none}.ds-navlink{display:block;padding:.5rem .75rem;font-size:.9375rem;font-weight:700;font-stretch:108%;color:inherit;text-decoration:none;transition:background-color 150ms,color 150ms}.ds-navlink:hover,.ds-navlink[aria-current=page]{background:#090909;color:#f4f0e8}.ds-navlink:focus-visible,.ds-navcta:focus-visible{outline:3px solid #090909;outline-offset:3px}.ds-navcta{margin-left:.75rem;display:inline-flex;align-items:center;min-height:2.75rem;padding:.5rem 1rem;border:3px solid #090909;background:#090909;color:#f4f0e8;font-weight:800;font-stretch:112%;font-size:.9375rem;text-decoration:none;box-shadow:6px 6px 0 -3px #f4f0e8,6px 6px 0 0 #090909;transition:transform 160ms cubic-bezier(0.16,1,0.3,1),box-shadow 160ms cubic-bezier(0.16,1,0.3,1)}.ds-navcta:active{transform:translate(6px,6px);box-shadow:none}"
+    },
+    {
+      "name": "Project Entry",
+      "kind": "card",
+      "refersTo": "card-frame",
+      "description": "A framed manifest entry: stamp bar, title, role, summary, stack tags, arrow link. Case-study entries lift and press as a whole.",
+      "html": "<article class=\"ds-entry\"><div class=\"ds-entry-bar\"><span class=\"ds-stamp ds-stamp-solid\">Consulting</span><span class=\"ds-stamp\">Delivered</span><span class=\"ds-data\">Feb 2024 – Dec 2024</span></div><div class=\"ds-entry-body\"><h3>Grundfos Flow</h3><p><b>Senior Cross-Platform Engineer</b></p><ul class=\"ds-tags\"><li>Flutter</li><li>Go</li><li>Azure</li></ul><a href=\"#\" class=\"ds-arrow\">Read the case study <svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.75\" stroke-linecap=\"square\" stroke-linejoin=\"miter\" aria-hidden=\"true\"><path d=\"M3 12h16M13 5l7 7-7 7\"/></svg></a></div></article>",
+      "css": ".ds-entry{font-family:var(--font-archivo),Archivo,ui-sans-serif,system-ui,sans-serif;max-width:26rem;border:3px solid #090909;background:#f4f0e8;color:#090909;box-shadow:6px 6px 0 0 #090909;transition:transform 160ms cubic-bezier(0.16,1,0.3,1),box-shadow 160ms cubic-bezier(0.16,1,0.3,1)}.ds-entry:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 0 #090909}.ds-entry:active{transform:translate(6px,6px);box-shadow:none}.ds-entry-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.5rem;padding:1rem;border-bottom:3px solid #090909}.ds-entry-body{padding:1.25rem}.ds-entry h3{margin:0;font-size:1.75rem;font-weight:850;font-stretch:118%;line-height:1.15;text-transform:uppercase}.ds-data,.ds-tags{font-family:var(--font-martian),'Martian Mono',ui-monospace,Menlo,monospace;font-size:.75rem;letter-spacing:.02em;text-transform:uppercase}.ds-data{margin-left:auto}.ds-stamp{font-family:var(--font-martian),'Martian Mono',ui-monospace,Menlo,monospace;padding:.3rem .5rem .25rem;border:2px solid currentColor;font-size:.6875rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase}.ds-stamp-solid{background:#090909;color:#f4f0e8}.ds-tags{display:flex;flex-wrap:wrap;gap:.375rem 1.125rem;list-style:none;padding:0}.ds-tags li{display:inline-flex;align-items:center;gap:.5rem}.ds-tags li::before{content:'';width:5px;height:5px;background:currentColor}.ds-arrow{display:inline-flex;align-items:center;gap:.5rem;margin-top:1rem;font-weight:750;font-stretch:110%;color:inherit;text-decoration:none;border-bottom:3px solid currentColor}.ds-arrow svg{transition:transform 160ms cubic-bezier(0.16,1,0.3,1)}.ds-arrow:hover svg{transform:translateX(4px)}"
+    },
+    {
+      "name": "Project Dossier",
+      "kind": "custom",
+      "refersTo": "ruled-list",
+      "description": "Ruled row for a project with confirmed detail but no case study: title and stamps left; summary, optional scope note, titled lists in a two-column grid and tags right. Anchored by slug.",
+      "html": "<ul class=\"ds-dossier\"><li id=\"noc-power-monitoring\"><div><h3>NOC Power Monitoring and Ticketing</h3><div class=\"ds-stamps\"><span class=\"ds-stamp ds-stamp-solid\">Client project</span><span class=\"ds-stamp\">Proposal and proof of concept</span></div></div><div><p class=\"ds-lead\">Proposed platform for monitoring power infrastructure across many sites, with a proof of concept built on simulated telemetry.</p><p class=\"ds-note\">The first list is the proposed platform. The second is what the proof of concept demonstrated.</p><div class=\"ds-lists\"><div><h4>Proposed platform</h4><ul><li>Threshold-based alerts</li><li>Automatic ticket creation and tracking</li></ul></div><div><h4>Proof of concept</h4><ul><li>Simulated SNMP telemetry</li><li>Automatic ticketing</li></ul></div></div></div></li></ul>",
+      "css": ".ds-dossier{font-family:var(--font-archivo),Archivo,ui-sans-serif,system-ui,sans-serif;list-style:none;margin:0;padding:0;color:#090909;border-top:3px solid #090909}.ds-dossier>li{display:grid;gap:1.5rem;padding-block:2.5rem;border-bottom:2px solid #090909}@media(min-width:768px){.ds-dossier>li{grid-template-columns:4fr 1fr 7fr}.ds-dossier>li>div:last-child{grid-column:3}}.ds-dossier h3{margin:0 0 1.25rem;font-size:2rem;font-weight:800;font-stretch:115%;line-height:1}.ds-dossier .ds-stamps{display:flex;gap:.5rem;flex-wrap:wrap}.ds-dossier .ds-stamp{font-family:var(--font-martian),'Martian Mono',ui-monospace,Menlo,monospace;padding:.3rem .5rem .25rem;border:2px solid #090909;font-size:.6875rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}.ds-dossier .ds-stamp-solid{background:#090909;color:#f4f0e8}.ds-lead{margin:0;font-size:1.25rem;line-height:1.5}.ds-note{margin:1.5rem 0 0;padding:1rem;border:3px solid #090909;font-weight:650}.ds-lists{display:grid;gap:2rem;margin-top:2rem}@media(min-width:640px){.ds-lists{grid-template-columns:1fr 1fr}}.ds-lists h4{margin:0;font-weight:750;font-stretch:115%;text-transform:uppercase}.ds-lists ul{margin:.75rem 0 0;padding-left:1.1rem;list-style:square}"
+    },
+    {
+      "name": "Role Strip",
+      "kind": "custom",
+      "description": "Signature: three ruled cells, first in ink, wiping in from the left on load (720ms, 110ms stagger); off under reduced motion.",
+      "html": "<ul class=\"ds-roles\"><li>Software Engineer</li><li>Application Security</li><li>DevSecOps</li></ul>",
+      "css": ".ds-roles{font-family:var(--font-archivo),Archivo,ui-sans-serif,system-ui,sans-serif;display:grid;grid-template-columns:repeat(3,auto);width:fit-content;list-style:none;margin:0;padding:0;border:3px solid #090909;color:#090909;background:#f4f0e8}.ds-roles li{padding:.75rem 1rem;font-weight:800;font-stretch:115%;font-size:1.1875rem;line-height:1.15;animation:ds-wipe 720ms cubic-bezier(0.16,1,0.3,1) both}.ds-roles li+li{border-left:3px solid #090909}.ds-roles li:first-child{background:#090909;color:#f4f0e8}.ds-roles li:nth-child(2){animation-delay:110ms}.ds-roles li:nth-child(3){animation-delay:220ms}@keyframes ds-wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}@media (prefers-reduced-motion:reduce){.ds-roles li{animation:none}}"
+    },
+    {
+      "name": "Manifest",
+      "kind": "custom",
+      "description": "Ruled definition list of facts: mono keys, Archivo 600 values, 3px top rule, 2px row rules.",
+      "html": "<dl class=\"ds-manifest\"><div><dt>Based in</dt><dd>Accra, Ghana</dd></div><div><dt>Open to</dt><dd>Senior engineering, application security and DevSecOps roles.</dd></div></dl>",
+      "css": ".ds-manifest{font-family:var(--font-archivo),Archivo,ui-sans-serif,system-ui,sans-serif;display:grid;max-width:26rem;margin:0;border-top:3px solid #090909;color:#090909}.ds-manifest>div{display:grid;grid-template-columns:minmax(6.5rem,34%) 1fr;gap:1rem;padding-block:.75rem;border-bottom:2px solid #090909}.ds-manifest dt{font-family:var(--font-martian),'Martian Mono',ui-monospace,Menlo,monospace;font-size:.75rem;letter-spacing:.02em;text-transform:uppercase;padding-top:.2rem}.ds-manifest dd{margin:0;font-weight:600;line-height:1.4}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Engineering Manifest",
+    "overview": "The site reads as a declared record, not a pitch. Every piece of work is stated the way a shipping manifest states cargo: what it was, the engagement, the role, the dates, the stack and the status, each in a hard-ruled entry. The world is minimal neobrutalism on warm paper. Cream ground, near-black ink set at 3px rules, hard offset shadows that collapse when pressed, square corners everywhere, and wide, heavy Archivo set large enough to carry the page without imagery. The only photograph is the owner's portrait, and the palette is sampled from it.\n\nDensity is editorial, not dashboard. Sections breathe on a fluid section rhythm, content sits on a 12-column grid with deliberate asymmetry (headings left, supporting copy dropped to the right, the portrait pushed below the name's baseline), and every list is ruled rather than carded. Charcoal bands invert the page for the security direction and the closing call to action; ink is kept for type, rules, shadows and the footer.\n\nHonesty is a visual system here, not just copy. Stamps declare the kind of every project and the level of every skill, solid for professional work, outline for personal work, learning and labs, dashed for skills still developing. Facts that are not on record are left out of the page entirely: there are no placeholders, in development or in production.",
+    "keyCharacteristics": [
+      "Four colours, no tints, no gradients, no blur.",
+      "Square corners on every surface (radius 0).",
+      "3px ink rules for structure; 2px for secondary dividers and stamps.",
+      "Hard 6px ink offset shadow as the only depth; interactive elements press into it.",
+      "Archivo variable with the width axis: wide and heavy for headings, normal width for reading.",
+      "Martian Mono for data only: dates, types, stacks, counts, labels of facts.",
+      "One authored load moment (the role strip wipe); nothing animates on scroll."
+    ],
+    "rules": [
+      {
+        "name": "The Grey Stays Dark Rule",
+        "body": "Grey appears only on charcoal or ink. On cream it measures 2.14:1, so muted text on light ground is charcoal, never grey.",
+        "section": "colors"
+      },
+      {
+        "name": "The Four Colours Rule",
+        "body": "The palette is ink, charcoal, cream and grey, used flat. No tints, no opacity ramps, no gradients, no accent colour. The one translucency in the build is the modal menu's ink scrim behind a full-screen dialog.",
+        "section": "colors"
+      },
+      {
+        "name": "The Charcoal Band Rule",
+        "body": "Inverted sections are charcoal so the ink footer and ink type still read as the darkest thing on the page. Add the `on-dark` context to any inverted region so focus rings, selection, links, stamps and muted text flip with it.",
+        "section": "colors"
+      },
+      {
+        "name": "The Mono Is Data Rule",
+        "body": "Martian Mono sets facts, never voice: dates, types, stacks, counts, keys. Headings, buttons, links and prose are Archivo.",
+        "section": "typography"
+      },
+      {
+        "name": "The Width Carries Rank Rule",
+        "body": "Hierarchy is set by width and weight together. The higher the rank, the wider the cut (125 display, 118 page title, 115 section, 108 title, 100 body). Do not fake emphasis with colour.",
+        "section": "typography"
+      },
+      {
+        "name": "The Asymmetry Rule",
+        "body": "Headings sit left, support drops right, and at least one element per opening breaks the grid line. Equal-width rows of identical cards are not a layout here.",
+        "section": "layout"
+      },
+      {
+        "name": "The Press Rule",
+        "body": "Anything that sits on a shadow and is clickable presses into it: translate by the full offset, shadow to zero, in 160ms on the system ease. Static frames never lift.",
+        "section": "elevation"
+      },
+      {
+        "name": "The No Soft Shadow Rule",
+        "body": "No blur radius, no spread glow, no ambient elevation. If it is not a hard 6px or 4px offset, it is not depth. Print removes all shadows.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Dashed Means Not There Yet Rule",
+        "body": "A dashed border is a status, not a style. Use it only for a skill still developing, an invalid field, a disabled control or a failed send. Never use it to stand in for missing content.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do build every surface from the four colours, flat, with ink at 3px for structure and 2px for dividers.",
+      "Do keep muted text charcoal on cream and grey only on charcoal or ink.",
+      "Do put every clickable framed element on the 6px hard ink shadow and make it press into it (translate 6px, shadow to 0, 160ms).",
+      "Do use the hollow offset (cream inner, ink outer) when the element itself is ink.",
+      "Do declare every project, role and skill with a stamp: solid for professional, outline for personal, experimental, learning or lab work, dashed only for developing skills.",
+      "Do set facts (dates, types, stacks, counts) in Martian Mono uppercase, and everything else in Archivo.",
+      "Do compose asymmetrically on the 12-column grid: heading left, support right, one element breaking the line.",
+      "Do use ruled lists and whole-row hover fills instead of grids of cards.",
+      "Do wrap every inverted region in the dark context so focus rings, selection, links and stamps flip.",
+      "Do honour reduced motion and keep the role strip as the only authored animation."
+    ],
+    "donts": [
+      "Don't use rounded corners anywhere; the radius scale is empty on purpose.",
+      "Don't use gradients, blur, glassmorphism, soft or ambient shadows.",
+      "Don't put grey text on cream (2.14:1).",
+      "Don't add decorative icons. Drawn arrows on links and buttons and the menu/close glyphs are the whole icon set.",
+      "Don't put kicker or eyebrow labels above headings; a heading starts its block.",
+      "Don't add logo walls, stock photography or AI-looking illustration. The portrait is the only photograph.",
+      "Don't add scroll-triggered or floating animation, parallax or entrance effects beyond the role strip.",
+      "Don't render placeholders, empty sections, empty stack lists or \"coming soon\" copy. Omit what is not on record and log it in CONTENT-REVIEW.md.",
+      "Don't introduce an accent colour or tint ramp."
+    ]
+  }
+}

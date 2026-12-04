@@ -1,32 +1,31 @@
-import { MetadataRoute } from "next";
+import type { MetadataRoute } from "next";
 import { getArticleSummaries } from "@/lib/articles";
+import { getCaseStudyProjects } from "@/lib/content";
+import { STATIC_ROUTES } from "@/lib/routes";
 import { SITE_URL } from "@/lib/site";
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  const articles = getArticleSummaries();
 
-  const staticRoutes = [
-    { path: "/", priority: 1 },
-    { path: "/work", priority: 0.85 },
-    { path: "/practice", priority: 0.85 },
-    { path: "/process", priority: 0.85 },
-    { path: "/experience", priority: 0.85 },
-    { path: "/contact", priority: 0.85 },
-    { path: "/articles", priority: 0.9 },
-  ] as const;
+export default function sitemap(): MetadataRoute.Sitemap {
+  const now = new Date();
 
   return [
-    ...staticRoutes.map((route) => ({
-      url: `${SITE_URL}${route.path}`,
-      lastModified: new Date(),
-      changeFrequency: "weekly" as const,
+    ...STATIC_ROUTES.map((route) => ({
+      url: `${SITE_URL}${route.path === "/" ? "" : route.path}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
       priority: route.priority,
     })),
-    ...articles.map((article) => ({
-      url: article.url,
-      lastModified: new Date(article.updatedAt ?? article.publishedAt),
-      changeFrequency: "monthly" as const,
+    ...getCaseStudyProjects().map((project) => ({
+      url: `${SITE_URL}/work/${project.slug}`,
+      lastModified: now,
+      changeFrequency: "yearly" as const,
       priority: 0.7,
+    })),
+    ...getArticleSummaries().map((article) => ({
+      url: `${SITE_URL}/articles/${article.slug}`,
+      lastModified: new Date(article.updatedAt ?? article.publishedAt),
+      changeFrequency: "yearly" as const,
+      priority: 0.6,
     })),
   ];
 }

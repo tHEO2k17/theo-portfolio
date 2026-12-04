@@ -1,5 +1,4 @@
 import { articleBodies } from '@/content/articles/bodies';
-import { getArticleCoverImage } from '@/lib/writing/article-covers';
 import { getArticleContentPlan } from '@/lib/writing/content-plan';
 import { applyNarrativeHeadings } from '@/lib/writing/section-headings';
 import type { Article } from '@/types/article';
@@ -275,7 +274,6 @@ export const articles: Article[] = articleMeta.map((meta) => {
     category: contentPlan?.noteType ?? meta.category,
     noteType: contentPlan?.noteType,
     coverVariant: contentPlan?.coverVariant,
-    coverImage: getArticleCoverImage(meta.slug),
     sections: applyNarrativeHeadings(meta.slug, body.sections),
     readMore: readMoreLinks[meta.slug],
   };

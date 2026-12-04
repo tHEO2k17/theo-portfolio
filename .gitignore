@@ -28,3 +28,11 @@ yarn-error.log*
 # Typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Netlify local
+.netlify
+
+# Owner-only working files, kept local because this repository is public:
+# the content review checklist and unpublished security write-up drafts.
+CONTENT-REVIEW.md
+content/drafts/

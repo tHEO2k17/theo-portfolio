@@ -1,32 +1,39 @@
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
-export const size = {
-  width: 180,
-  height: 180,
-};
+export const size = { width: 180, height: 180 };
 export const contentType = "image/png";
 
-export default function Icon() {
+export default function AppleIcon() {
   return new ImageResponse(
-    <div
-      style={{
-        fontSize: 100,
-        background: "#0f0f0f",
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        color: "#e5e5e5",
-        borderRadius: "24px",
-        fontWeight: 800,
-      }}
-    >
-      TP
-    </div>,
-    {
-      ...size,
-    },
+    (
+      <div
+        style={{
+          width: "100%",
+          height: "100%",
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "center",
+          background: "#F4F0E8",
+        }}
+      >
+        <div
+          style={{
+            width: 132,
+            height: 132,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            background: "#090909",
+            color: "#F4F0E8",
+            fontSize: 64,
+            fontWeight: 800,
+            letterSpacing: -2,
+          }}
+        >
+          TP
+        </div>
+      </div>
+    ),
+    size,
   );
 }

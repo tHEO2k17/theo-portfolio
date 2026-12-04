@@ -1,37 +1,34 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArticleLayout } from "@/components/article-layout";
-import { SitePageShell } from "@/components/site-page-shell";
+import { ArrowLeft, ArrowRight } from "@/components/site/icons";
+import { Manifest } from "@/components/site/manifest";
+import { Stamp } from "@/components/site/stamp";
 import { StructuredData } from "@/components/structured-data";
+import { ArticleDiagram } from "@/components/writing/article-diagram";
+import { ArticleListen } from "@/components/writing/article-listen";
 import {
-  ArticleAdjacentNav,
-} from "@/components/writing";
-import {
+  formatArticleDate,
   getAdjacentArticles,
   getArticleBySlug,
   getArticlePlainText,
   getArticleSlugs,
   getArticleWordCount,
-  getTableOfContents,
   getReadingTime,
+  getTableOfContents,
 } from "@/lib/articles";
+import { getPageSocialMetadata } from "@/lib/seo";
 import { getArticleStructuredData } from "@/lib/structured-data";
-import { DEFAULT_OG_IMAGE, getPageSocialMetadata } from "@/lib/seo";
-import { SITE_URL } from "@/lib/site";
-import { typography } from "@/lib/typography";
-import { cn } from "@/lib/utils";
-import { ArticleDiagram } from "@/components/writing/article-diagram";
+import { getArticleNoteType, writingTopicLabels } from "@/lib/writing";
 import type { ArticleContentBlock } from "@/types/article";
 
 type ArticlePageProps = {
-  params: Promise<{
-    slug: string;
-  }>;
+  params: Promise<{ slug: string }>;
 };
 
 export const dynamicParams = false;
 
-export async function generateStaticParams() {
+export function generateStaticParams() {
   return getArticleSlugs().map((slug) => ({ slug }));
 }
 
@@ -40,39 +37,28 @@ export async function generateMetadata({
 }: ArticlePageProps): Promise<Metadata> {
   const { slug } = await params;
   const article = getArticleBySlug(slug);
+  if (!article) return {};
 
-  if (!article) {
-    return {};
-  }
-
-  const url = `${SITE_URL}/articles/${article.slug}`;
-
-  const ogImages = article.coverImage
-    ? [
-        {
-          url: article.coverImage,
-          width: 1200,
-          height: 630,
-          alt: article.title,
-        },
-      ]
-    : DEFAULT_OG_IMAGE.map((image) => ({
-        ...image,
-        alt: article.title,
-      }));
+  const path = `/articles/${article.slug}`;
 
   return {
     title: article.title,
     description: article.excerpt,
-    alternates: {
-      canonical: url,
-    },
+    keywords: article.tags,
+    alternates: { canonical: path },
     ...getPageSocialMetadata({
       title: article.title,
       description: article.excerpt,
-      path: `/articles/${article.slug}`,
+      path,
       type: "article",
-      images: ogImages,
+      images: [
+        {
+          url: `${path}/opengraph-image`,
+          width: 1200,
+          height: 630,
+          alt: article.title,
+        },
+      ],
       publishedTime: article.publishedAt,
       modifiedTime: article.updatedAt ?? article.publishedAt,
       authors: [article.author],
@@ -80,100 +66,65 @@ export async function generateMetadata({
   };
 }
 
-function renderContentBlock(block: ArticleContentBlock) {
-  if (block.type === "heading") {
-    return (
-      <h3 className={cn(typography.h4, "article-block__title text-foreground")}>
-        {block.text}
-      </h3>
-    );
-  }
-
-  if (block.type === "paragraph") {
-    return (
-      <p className={cn(typography.body, "text-text-secondary")}>{block.text}</p>
-    );
-  }
-
-  if (block.type === "list") {
-    const listClassName = cn(
-      typography.body,
-      "space-y-layout-2 pl-5 text-text-secondary",
-    );
-
-    if (block.style === "numbered") {
+function ContentBlock({ block }: { block: ArticleContentBlock }) {
+  switch (block.type) {
+    case "heading":
+      return <h3>{block.text}</h3>;
+    case "paragraph":
+      return <p>{block.text}</p>;
+    case "list": {
+      const Tag = block.style === "numbered" ? "ol" : "ul";
       return (
-        <ol className={listClassName}>
+        <Tag
+          className={
+            block.style === "numbered"
+              ? "grid list-decimal gap-2 pl-6"
+              : "list-square"
+          }
+        >
           {block.items.map((item) => (
-            <li key={item} className="list-decimal">
-              {item}
-            </li>
+            <li key={item}>{item}</li>
           ))}
-        </ol>
+        </Tag>
       );
     }
-
-    return (
-      <ul className={listClassName}>
-        {block.items.map((item) => (
-          <li key={item} className="list-disc">
-            {item}
-          </li>
-        ))}
-      </ul>
-    );
-  }
-
-  if (block.type === "callout") {
-    return (
-      <blockquote className="article-pull-quote article-pull-quote--inline">
-        {block.text}
-      </blockquote>
-    );
-  }
-
-  if (block.type === "diagram") {
-    return (
-      <div className="article-figure">
+    case "callout":
+      return <blockquote>{block.text}</blockquote>;
+    case "diagram":
+      return (
         <ArticleDiagram
           variant={block.variant}
           nodes={block.nodes}
           label={block.label}
           mermaid={block.mermaid}
+          className="my-8"
         />
-      </div>
-    );
+      );
+    case "code":
+      return (
+        <figure>
+          {block.label ? <figcaption>{block.label}</figcaption> : null}
+          <pre>
+            <code>{block.code}</code>
+          </pre>
+        </figure>
+      );
+    default:
+      return null;
   }
-
-  if (block.type === "code") {
-    return (
-      <figure className="article-figure article-code">
-        {block.label ? (
-          <figcaption className="article-figure__label">{block.label}</figcaption>
-        ) : null}
-        <pre className="article-code__pre overflow-x-auto">
-          <code className="article-code__body font-mono">{block.code}</code>
-        </pre>
-      </figure>
-    );
-  }
-
-  return null;
 }
 
 export default async function ArticlePage({ params }: ArticlePageProps) {
   const { slug } = await params;
   const article = getArticleBySlug(slug);
+  if (!article) notFound();
 
-  if (!article) {
-    notFound();
-  }
-
-  const tableOfContents = getTableOfContents(article);
+  const toc = getTableOfContents(article);
   const readingTime = getReadingTime(article);
-  const plainText = getArticlePlainText(article);
-  const { previous, next } = getAdjacentArticles(slug);
   const wordCount = getArticleWordCount(article);
+  const { previous, next } = getAdjacentArticles(slug);
+  const topic = writingTopicLabels[getArticleNoteType(article)];
+
   const structuredData = getArticleStructuredData({
     title: article.title,
     description: article.excerpt,
@@ -184,117 +135,193 @@ export default async function ArticlePage({ params }: ArticlePageProps) {
     updatedAt: article.updatedAt,
     tags: article.tags,
     wordCount,
-    coverImage: article.coverImage,
+    coverImage: `/articles/${article.slug}/opengraph-image`,
   });
 
-  const showTableOfContents = wordCount >= 550;
-
   return (
-    <SitePageShell>
+    <>
       <StructuredData data={structuredData} />
-      <ArticleLayout
-        article={article}
-        plainText={plainText}
-        tableOfContents={tableOfContents}
-        readingTime={readingTime}
-        showTableOfContents={showTableOfContents}
-        footer={<ArticleAdjacentNav previous={previous} next={next} />}
-      >
-        {article.sections.map((section, index) => (
-          <section
-            key={section.id}
-            id={section.id}
-            className="article-section scroll-mt-nav"
+      <article>
+        <header className="container-x pt-10 pb-12 md:pt-14 md:pb-16">
+          <Link
+            href="/articles"
+            className="inline-flex items-center gap-2 font-bold no-underline hover:underline"
           >
-            {index > 0 ? <hr className="article-section-rule" /> : null}
+            <ArrowLeft size={16} />
+            All writing
+          </Link>
 
-            <header className="article-section__header">
-              <h2 className="article-section__title">{section.heading}</h2>
-            </header>
+          <div className="grid-12 mt-10 gap-y-8">
+            <div className="col-span-4 md:col-span-9">
+              <h1 className="t-h1">{article.title}</h1>
+              <p className="t-lead mt-6 measure">{article.subtitle}</p>
+            </div>
+          </div>
 
-            {(section.paragraphs?.length ?? 0) > 0 || section.bullets ? (
-              <div className="article-section__lead">
-                {(section.paragraphs ?? []).map((paragraph) => (
-                  <p
-                    key={paragraph}
-                    className={cn(typography.body, "text-text-secondary")}
-                  >
-                    {paragraph}
-                  </p>
-                ))}
-                {section.bullets ? (
-                  <ul
-                    className={cn(
-                      typography.body,
-                      "space-y-layout-2 pl-5 text-text-secondary",
-                    )}
-                  >
-                    {section.bullets.map((bullet) => (
-                      <li key={bullet} className="list-disc">
-                        {bullet}
+          <div className="grid-12 mt-10 gap-y-6">
+            <Manifest
+              className="col-span-4 md:col-span-6"
+              rows={[
+                {
+                  label: "Published",
+                  value: (
+                    <time dateTime={article.publishedAt}>
+                      {formatArticleDate(article.publishedAt)}
+                    </time>
+                  ),
+                },
+                { label: "Topic", value: <Stamp tone="solid">{topic}</Stamp> },
+                { label: "Reading", value: readingTime },
+                { label: "Tags", value: article.tags.join(", ") },
+              ]}
+            />
+            <div className="col-span-4 self-end md:col-span-5 md:col-start-8 md:justify-self-end">
+              <ArticleListen plainText={getArticlePlainText(article)} />
+            </div>
+          </div>
+        </header>
+
+        <div className="container-x pb-20">
+          <div className="grid-12 gap-y-10 border-t-3 border-ink pt-12 md:pt-16">
+            {toc.length > 2 ? (
+              <nav
+                aria-label="Contents"
+                className="no-print col-span-4 md:col-span-3"
+              >
+                <div className="md:sticky md:top-[calc(var(--header-h)+2rem)]">
+                  <details className="group md:hidden">
+                    <summary className="cursor-pointer border-3 border-ink px-4 py-3 font-[750]">
+                      Contents
+                    </summary>
+                    <ol className="grid gap-1 border-x-3 border-b-3 border-ink p-4 t-small">
+                      {toc.map((item) => (
+                        <li key={item.id}>
+                          <a
+                            href={`#${item.id}`}
+                            className="link inline-block py-1"
+                          >
+                            {item.title}
+                          </a>
+                        </li>
+                      ))}
+                    </ol>
+                  </details>
+                  <div className="hidden md:block">
+                    <p className="t-data font-bold">Contents</p>
+                    <ol className="ruled mt-3 t-small">
+                      {toc.map((item) => (
+                        <li key={item.id}>
+                          <a
+                            href={`#${item.id}`}
+                            className="block py-2 no-underline transition-colors duration-150 hover:bg-ink hover:px-2 hover:text-cream"
+                          >
+                            {item.title}
+                          </a>
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                </div>
+              </nav>
+            ) : null}
+
+            <div
+              className={
+                toc.length > 2
+                  ? "prose col-span-4 md:col-span-8 md:col-start-5 lg:col-span-7 lg:col-start-5"
+                  : "prose col-span-4 md:col-span-8 md:col-start-3"
+              }
+            >
+              {article.sections.map((section) => (
+                <section key={section.id} id={section.id} className="measure">
+                  <h2>{section.heading}</h2>
+                  {section.paragraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
+                  {section.bullets ? (
+                    <ul className="list-square mt-4">
+                      {section.bullets.map((bullet) => (
+                        <li key={bullet}>{bullet}</li>
+                      ))}
+                    </ul>
+                  ) : null}
+                  {section.blocks?.map((block, index) => (
+                    <ContentBlock
+                      key={`${section.id}-${index}`}
+                      block={block}
+                    />
+                  ))}
+                  {section.closingParagraphs?.map((paragraph) => (
+                    <p key={paragraph} className="font-semibold">
+                      {paragraph}
+                    </p>
+                  ))}
+                  {section.callout ? (
+                    <blockquote>{section.callout}</blockquote>
+                  ) : null}
+                </section>
+              ))}
+
+              {article.readMore?.length ? (
+                <section aria-labelledby="references" className="measure">
+                  <h2 id="references">References</h2>
+                  <ul className="list-square">
+                    {article.readMore.map((link) => (
+                      <li key={link.url}>
+                        <a
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="link"
+                        >
+                          {link.label}
+                          <span className="sr-only"> (opens in a new tab)</span>
+                        </a>
                       </li>
                     ))}
                   </ul>
-                ) : null}
-              </div>
-            ) : null}
+                </section>
+              ) : null}
+            </div>
+          </div>
+        </div>
 
-            {section.blocks?.length ? (
-              <div className="article-section__examples">
-                {section.blocks.map((block, blockIndex) => (
-                  <div key={`${section.id}-block-${blockIndex}`}>
-                    {renderContentBlock(block)}
-                  </div>
-                ))}
-              </div>
-            ) : null}
-
-            {section.closingParagraphs?.length || section.callout ? (
-              <div className="article-section__takeaway">
-                {section.closingParagraphs?.map((paragraph) => (
-                  <p
-                    key={paragraph}
-                    className={cn(typography.bodyLg, "text-foreground/90")}
-                  >
-                    {paragraph}
-                  </p>
-                ))}
-                {section.callout ? (
-                  <blockquote className="article-pull-quote">
-                    {section.callout}
-                  </blockquote>
-                ) : null}
-              </div>
-            ) : null}
-          </section>
-        ))}
-
-        {article.readMore?.length ? (
-          <section className="mt-layout-12">
-            <hr className="article-section-rule" />
-            <h2 className={cn(typography.label, "text-text-tertiary mb-layout-4")}>
-              References
-            </h2>
-            <ul className="space-y-layout-3">
-              {article.readMore.map((link) => (
-                <li key={link.url}>
-                  <a
-                    href={link.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={cn(
-                      typography.link,
-                      "motion-link text-text-secondary hover:text-accent-warm",
-                    )}
-                  >
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
-        ) : null}
-      </ArticleLayout>
-    </SitePageShell>
+        <nav
+          aria-label="More writing"
+          className="no-print container-x grid gap-6 pb-24 md:grid-cols-2"
+        >
+          {previous ? (
+            <Link
+              href={`/articles/${previous.slug}`}
+              className="frame frame-link p-5 md:p-6"
+            >
+              <span className="t-h3 flex items-start gap-3">
+                <ArrowLeft size={22} className="mt-1 flex-none" />
+                <span>
+                  <span className="sr-only">Older article: </span>
+                  {previous.title}
+                </span>
+              </span>
+            </Link>
+          ) : (
+            <span className="hidden md:block" />
+          )}
+          {next ? (
+            <Link
+              href={`/articles/${next.slug}`}
+              className="frame frame-link p-5 text-right md:p-6"
+            >
+              <span className="t-h3 flex items-start justify-end gap-3">
+                <span>
+                  <span className="sr-only">Newer article: </span>
+                  {next.title}
+                </span>
+                <ArrowRight size={22} className="mt-1 flex-none" />
+              </span>
+            </Link>
+          ) : null}
+        </nav>
+      </article>
+    </>
   );
 }

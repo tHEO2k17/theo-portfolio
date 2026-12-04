@@ -1,15 +1,15 @@
+/** Hash links from the original single-page site, mapped to current routes. */
 export const LEGACY_HASH_REDIRECTS: Record<string, string> = {
-  hero: "/",
-  about: "/practice",
+  about: "/about",
   experience: "/experience",
-  skills: "/practice#capabilities",
+  skills: "/engineering",
   projects: "/work",
-  leadership: "/practice#leadership",
+  leadership: "/about",
   contact: "/contact",
   articles: "/articles",
   writing: "/articles",
-  metrics: "/practice#proof",
-  education: "/practice#credentials",
+  metrics: "/about",
+  education: "/about#education",
 };
 
 export function resolveLegacyHashRedirect(hash: string): string | null {

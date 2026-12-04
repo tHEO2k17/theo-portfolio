@@ -63,7 +63,6 @@ export type Article = {
   category: string;
   noteType?: ArticleNoteType;
   coverVariant?: ArticleCoverVariant;
-  coverImage?: string;
   tags: string[];
   featured?: boolean;
   readMore?: ArticleReadMoreLink[];
