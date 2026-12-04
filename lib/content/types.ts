@@ -128,7 +128,12 @@ export interface Project {
   caseStudy?: CaseStudy;
 }
 
-export type SkillLevel = "professional" | "developing";
+/**
+ * `professional`: used in paid work. `developing`: an active learning area.
+ * `personal`: used only in personal projects or independent learning, never
+ * presented as professional or production experience.
+ */
+export type SkillLevel = "professional" | "developing" | "personal";
 
 export type Skill = {
   name: string;

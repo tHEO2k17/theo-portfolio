@@ -7,7 +7,9 @@ import type { SkillGroup } from "./types";
  * where that role or project record names the technology. A professional skill
  * with neither is shown as "also used professionally" without attribution.
  * `developing` = an active learning area, never presented as professional
- * experience. Personal projects never count as evidence here.
+ * experience. `personal` = personal projects or independent learning only:
+ * listed separately, never with an employer or project, and kept off the home
+ * page. Personal projects never count as evidence here.
  */
 export const skillGroups: SkillGroup[] = [
   {
@@ -74,7 +76,7 @@ export const skillGroups: SkillGroup[] = [
       { name: "Azure", level: "professional", usedAt: ["grundfos"] },
       { name: "Docker", level: "professional", usedAt: ["code-raccoon", "grundfos"] },
       { name: "Google Cloud (Cloud Run, Cloud SQL, Secret Manager)", level: "professional", usedOn: ["echo"] },
-      { name: "AWS", level: "professional" },
+      { name: "AWS", level: "personal" },
       { name: "Kubernetes", level: "professional", usedAt: ["grundfos"] },
       { name: "Helm", level: "professional", usedAt: ["grundfos"] },
       { name: "Prometheus and Grafana", level: "professional" },

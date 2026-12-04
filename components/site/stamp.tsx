@@ -57,9 +57,7 @@ export function ProjectStatusStamp({ status }: { status: ProjectStatus }) {
 }
 
 export function SkillLevelStamp({ level }: { level: SkillLevel }) {
-  return level === "professional" ? (
-    <Stamp tone="solid">Professional</Stamp>
-  ) : (
-    <Stamp tone="dashed">Developing</Stamp>
-  );
+  if (level === "professional") return <Stamp tone="solid">Professional</Stamp>;
+  if (level === "personal") return <Stamp tone="dashed">Personal</Stamp>;
+  return <Stamp tone="dashed">Developing</Stamp>;
 }
