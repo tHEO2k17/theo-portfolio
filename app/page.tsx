@@ -43,7 +43,7 @@ export default function HomePage() {
         <div className="grid-12 gap-y-10">
           <div className="col-span-4 md:col-span-8">
             <h1 id="hero-title" className="t-display">
-              Theophilus
+              Theophilus{" "}
               <br />
               Paintsil
             </h1>

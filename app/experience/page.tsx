@@ -13,10 +13,10 @@ import { getPageMetadata } from "@/lib/seo";
 import { getWebPageSchema } from "@/lib/structured-data";
 
 const description =
-  "Professional timeline of Theophilus Paintsil: technical delivery leadership, consulting for Grundfos, contract technical lead for Juduh, and frontend, fintech and full-stack roles since 2016.";
+  "Career history since 2016: head of technical delivery, consultant for Grundfos, technical lead for Juduh, and fintech and frontend roles in Ghana.";
 
 export const metadata = getPageMetadata({
-  title: "Experience",
+  title: "Experience and Career History",
   description,
   path: "/experience",
 });

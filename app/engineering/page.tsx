@@ -12,10 +12,10 @@ import { getPageMetadata } from "@/lib/seo";
 import { getWebPageSchema } from "@/lib/structured-data";
 
 const description =
-  "Engineering capabilities of Theophilus Paintsil, grouped by discipline: frontend, backend, mobile, cloud, architecture and delivery, application security and DevSecOps, with where each was used.";
+  "Frontend, backend, mobile, cloud, delivery and security skills, each linked to the roles and projects where it was used professionally.";
 
 export const metadata = getPageMetadata({
-  title: "Engineering",
+  title: "Engineering Skills and Technology Stack",
   description,
   path: "/engineering",
 });

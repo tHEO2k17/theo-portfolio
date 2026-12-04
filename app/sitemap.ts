@@ -1,29 +1,27 @@
 import type { MetadataRoute } from "next";
 import { getArticleSummaries } from "@/lib/articles";
 import { getCaseStudyProjects } from "@/lib/content";
-import { STATIC_ROUTES } from "@/lib/routes";
+import { CASE_STUDIES_LAST_MODIFIED, STATIC_ROUTES } from "@/lib/routes";
 import { SITE_URL } from "@/lib/site";
 
-
+/** Canonical, indexable URLs only, each with the date its content changed. */
 export default function sitemap(): MetadataRoute.Sitemap {
-  const now = new Date();
-
   return [
     ...STATIC_ROUTES.map((route) => ({
       url: `${SITE_URL}${route.path === "/" ? "" : route.path}`,
-      lastModified: now,
+      lastModified: route.lastModified,
       changeFrequency: "monthly" as const,
       priority: route.priority,
     })),
     ...getCaseStudyProjects().map((project) => ({
       url: `${SITE_URL}/work/${project.slug}`,
-      lastModified: now,
+      lastModified: CASE_STUDIES_LAST_MODIFIED,
       changeFrequency: "yearly" as const,
       priority: 0.7,
     })),
     ...getArticleSummaries().map((article) => ({
       url: `${SITE_URL}/articles/${article.slug}`,
-      lastModified: new Date(article.updatedAt ?? article.publishedAt),
+      lastModified: article.updatedAt ?? article.publishedAt,
       changeFrequency: "yearly" as const,
       priority: 0.6,
     })),

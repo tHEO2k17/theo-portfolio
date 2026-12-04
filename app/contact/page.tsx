@@ -6,10 +6,10 @@ import { getPageMetadata } from "@/lib/seo";
 import { getWebPageSchema } from "@/lib/structured-data";
 
 const description =
-  "Contact Theophilus Paintsil about software engineering, application security and DevSecOps roles, consulting and collaborations.";
+  "Contact Theophilus Paintsil about software engineering, application security or DevSecOps roles, freelance and consulting work, or a collaboration.";
 
 export const metadata = getPageMetadata({
-  title: "Contact",
+  title: "Contact Theophilus Paintsil",
   description,
   path: "/contact",
 });
