@@ -38,26 +38,40 @@ async function loadAssets() {
   };
 }
 
-const ROLES = ["Software Engineer", "Application Security", "DevSecOps"];
-
+/** The home role strip as a ruled 2 x 2 grid: four roles do not fit in one row beside the portrait. */
 function RoleStrip() {
+  const rows = [profile.roles.slice(0, 2), profile.roles.slice(2, 4)];
   return (
-    <div style={{ display: "flex", border: `5px solid ${INK}` }}>
-      {ROLES.map((role, index) => (
+    <div style={{ display: "flex", flexDirection: "column", border: `5px solid ${INK}`, width: 620 }}>
+      {rows.map((row, rowIndex) => (
         <div
-          key={role}
+          key={row.join()}
           style={{
             display: "flex",
-            alignItems: "center",
-            padding: "12px 16px",
-            fontSize: 23,
-            fontWeight: 800,
-            background: index === 0 ? INK : CREAM,
-            color: index === 0 ? CREAM : INK,
-            borderLeft: index === 0 ? "none" : `5px solid ${INK}`,
+            borderTop: rowIndex === 0 ? "none" : `5px solid ${INK}`,
           }}
         >
-          {role}
+          {row.map((role, index) => {
+            const first = rowIndex === 0 && index === 0;
+            return (
+              <div
+                key={role}
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  width: index === 0 ? 345 : 265,
+                  padding: "10px 16px",
+                  fontSize: 23,
+                  fontWeight: 800,
+                  background: first ? INK : CREAM,
+                  color: first ? CREAM : INK,
+                  borderLeft: index === 0 ? "none" : `5px solid ${INK}`,
+                }}
+              >
+                {role}
+              </div>
+            );
+          })}
         </div>
       ))}
     </div>
@@ -226,7 +240,7 @@ export async function renderTitleCard(options: {
           <div style={{ display: "flex", flexDirection: "column" }}>
             <span style={{ fontSize: 30, fontWeight: 800 }}>Theophilus Paintsil</span>
             <span style={{ fontSize: 22, fontWeight: 500, color: "#242424" }}>
-              {options.detail ?? "Software Engineer · Application Security · DevSecOps"}
+              {options.detail ?? "Senior Software Engineer · Technical Delivery · AppSec · DevSecOps"}
             </span>
           </div>
           <span style={{ fontFamily: "Martian Mono", fontSize: 18, color: INK }}>

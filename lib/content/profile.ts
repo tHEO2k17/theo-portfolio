@@ -7,12 +7,17 @@ import type {
 export const profile = {
   name: "Theophilus Paintsil",
   shortName: "Theo",
-  roles: ["Software Engineer", "Application Security", "DevSecOps"],
+  roles: [
+    "Senior Software Engineer",
+    "Technical Delivery",
+    "Application Security",
+    "DevSecOps",
+  ],
   /** Display statement on the home page and the Open Graph card. */
   statement:
     "Building software. Securing systems. Improving how technology ships.",
   intro:
-    "I build web, mobile and cloud software, lead the teams and pipelines that ship it, and am now building depth in application security and DevSecOps.",
+    "I build web, mobile and cloud software and lead the teams and pipelines that ship it. Application security and DevSecOps are my developing specialisations, built on that engineering background.",
   location: "Accra, Ghana",
   workingWith: "Teams in Ghana, Europe and the United States",
   availability:

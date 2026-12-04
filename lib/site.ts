@@ -4,7 +4,7 @@ export const SITE_ID = `${SITE_URL}/#website`;
 export const PERSON_ID = `${SITE_URL}/#person`;
 
 export const PERSON_JOB_TITLE =
-  "Software Engineer | Application Security | DevSecOps";
+  "Senior Software Engineer | Technical Delivery | Application Security | DevSecOps";
 
 export const PERSON_SAME_AS = [
   "https://linkedin.com/in/theopaintsil",
@@ -12,7 +12,7 @@ export const PERSON_SAME_AS = [
 ] as const;
 
 export const PERSON_DESCRIPTION =
-  "Software engineer who builds web, mobile and cloud software, understands the systems behind it, and focuses on making software delivery more secure. More than eight years of delivery, including technical leadership on distributed teams. Based in Accra, Ghana.";
+  "Senior software engineer who builds web, mobile and cloud software and leads technical delivery, including distributed teams. More than eight years of delivery. Application security and DevSecOps are developing specialisations built on that engineering background. Based in Accra, Ghana.";
 
 export const WEBSITE_DESCRIPTION =
-  "Work, experience, security practice and writing by Theophilus Paintsil, software engineer moving into application security and DevSecOps.";
+  "Work, experience, security practice and writing by Theophilus Paintsil, senior software engineer and technical delivery lead developing application security and DevSecOps.";

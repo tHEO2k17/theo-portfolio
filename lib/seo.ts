@@ -5,10 +5,14 @@ export const OG_IMAGE_PATH = '/opengraph-image';
 export const OG_IMAGE_WIDTH = 1200;
 export const OG_IMAGE_HEIGHT = 630;
 export const OG_IMAGE_ALT =
-  'Theophilus Paintsil — Software Engineer, Application Security, DevSecOps';
+  'Theophilus Paintsil — Senior Software Engineer, Technical Delivery, Application Security, DevSecOps';
+
+/** The home page title: the name, then the role strip in order. */
+export const HOME_TITLE =
+  'Theophilus Paintsil | Senior Software Engineer, Technical Delivery, Application Security & DevSecOps';
 
 export const HOME_DESCRIPTION =
-  'Software engineer in Accra, Ghana: 8+ years of web, mobile and cloud software, now focused on application security and DevSecOps. Remote roles and consulting.';
+  'Senior software engineer and delivery lead in Accra, Ghana, with 8+ years of web, mobile and cloud work, now developing application security and DevSecOps.';
 
 /** Google shortens descriptions past about this length. Tests enforce it. */
 export const MAX_DESCRIPTION_LENGTH = 160;

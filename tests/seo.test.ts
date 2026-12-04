@@ -8,12 +8,19 @@ import {
   engagementSteps,
   getExperienceById,
   getProjectBySlug,
+  profile,
   services,
   servicesIntro,
 } from "@/lib/content";
 import { CASE_STUDIES_LAST_MODIFIED, STATIC_ROUTES } from "@/lib/routes";
-import { HOME_DESCRIPTION, MAX_DESCRIPTION_LENGTH } from "@/lib/seo";
-import { PERSON_ID, SITE_URL } from "@/lib/site";
+import { HOME_DESCRIPTION, HOME_TITLE, MAX_DESCRIPTION_LENGTH, OG_IMAGE_ALT } from "@/lib/seo";
+import {
+  PERSON_DESCRIPTION,
+  PERSON_ID,
+  PERSON_JOB_TITLE,
+  SITE_URL,
+  WEBSITE_DESCRIPTION,
+} from "@/lib/site";
 import {
   getArticleStructuredData,
   getPersonSchema,
@@ -242,6 +249,44 @@ describe("education", () => {
         expect(entry.year, entry.degree).toBeUndefined();
         expect(entry.note, entry.degree).toMatch(/106 of 140 credits/);
       }
+    }
+  });
+});
+
+describe("positioning", () => {
+  const roles = [
+    "Senior Software Engineer",
+    "Technical Delivery",
+    "Application Security",
+    "DevSecOps",
+  ];
+
+  it("shows the four roles in order on the home strip", () => {
+    expect([...profile.roles]).toEqual(roles);
+  });
+
+  it("uses the same roles in the home title, job title and share image text", () => {
+    expect(HOME_TITLE.startsWith("Theophilus Paintsil | ")).toBe(true);
+    expect(PERSON_JOB_TITLE).toBe(roles.join(" | "));
+    for (const role of roles) {
+      expect(HOME_TITLE, role).toContain(role);
+      expect(OG_IMAGE_ALT, role).toContain(role);
+    }
+  });
+
+  it("describes AppSec and DevSecOps as developing, on an engineering base", () => {
+    for (const text of [HOME_DESCRIPTION, PERSON_DESCRIPTION, WEBSITE_DESCRIPTION, profile.intro]) {
+      expect(text, text).toMatch(/developing/);
+      expect(text, text).toMatch(/software engineer|engineering/i);
+    }
+  });
+
+  it("claims no security credential or service that is not on record", () => {
+    const text = [HOME_TITLE, HOME_DESCRIPTION, PERSON_DESCRIPTION, WEBSITE_DESCRIPTION, profile.intro]
+      .join(" ")
+      .toLowerCase();
+    for (const phrase of ["penetration test", "pentest", "certified", "security architect", "security expert", "audit"]) {
+      expect(text, phrase).not.toContain(phrase);
     }
   });
 });
