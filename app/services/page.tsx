@@ -180,11 +180,7 @@ export default function ServicesPage() {
         aria-labelledby="engagement-title"
         className="section section--ruled container-x"
       >
-        <SectionHeader
-          id="engagement-title"
-          title="How an engagement works"
-          aside={<p className="t-lead">{servicesIntro.engagements}</p>}
-        />
+        <SectionHeader id="engagement-title" title="How an engagement works" />
         <ol className="grid grid-cols-1 border-t-3 border-l-3 border-ink sm:grid-cols-2 lg:grid-cols-4">
           {engagementSteps.map((step, index) => (
             <li

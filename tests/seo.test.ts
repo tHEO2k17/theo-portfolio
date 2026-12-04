@@ -5,9 +5,11 @@ import { describe, expect, it } from "vitest";
 import sitemap from "@/app/sitemap";
 import {
   education,
+  engagementSteps,
   getExperienceById,
   getProjectBySlug,
   services,
+  servicesIntro,
 } from "@/lib/content";
 import { CASE_STUDIES_LAST_MODIFIED, STATIC_ROUTES } from "@/lib/routes";
 import { HOME_DESCRIPTION, MAX_DESCRIPTION_LENGTH } from "@/lib/seo";
@@ -187,6 +189,30 @@ describe("services", () => {
     const phrases = [...words, ...words.slice(1).map((word, i) => `${words[i]} ${word}`)];
     const hashes = new Set(phrases.map((phrase) => createHash("sha256").update(phrase).digest("hex")));
     for (const hash of confidential) expect(hashes.has(hash)).toBe(false);
+  });
+
+  it("attaches each metric to the engagement it came from", () => {
+    const owners: Record<string, string> = {
+      "35%": "nsano",
+      "50%": "8d-digital",
+      "40%": "grundfos",
+      "60%": "juduh",
+    };
+    for (const service of services) {
+      for (const evidence of service.evidence) {
+        for (const metric of evidence.text.match(/\d+%/g) ?? []) {
+          expect(owners[metric], `${metric} in "${evidence.text}"`).toBeDefined();
+          expect(evidence.experienceId, evidence.text).toBe(owners[metric]);
+        }
+      }
+    }
+  });
+
+  it("promises no availability or cadence that is not on record", () => {
+    const text = JSON.stringify({ servicesIntro, engagementSteps }).toLowerCase();
+    for (const phrase of ["part-time", "full-time", "every week", "weekly", "fixed-scope"]) {
+      expect(text, phrase).not.toContain(phrase);
+    }
   });
 
   it("has unique anchor ids", () => {

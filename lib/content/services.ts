@@ -6,6 +6,11 @@
  *   sentence taken from that record. Tests check every reference resolves.
  * - Echo is not cited: no personal ownership of its backend, frontend or
  *   infrastructure is on record yet.
+ * - Borga Money, Banbo and Stride are cited with their published project
+ *   wording only. Their organisation, dates and personal scope are still open
+ *   questions in CONTENT-REVIEW.md: do not add detail until confirmed.
+ * - No availability (part-time, full-time, fixed scope) is stated beyond the
+ *   published profile: contract and consulting work, remote.
  * - Security is an emerging specialisation. It is offered only as security
  *   built into engineering work, never as penetration testing, audits or
  *   compliance work.
@@ -36,14 +41,14 @@ export type Service = {
 };
 
 export const servicesIntro = {
-  lead: "I work with product teams as a freelance software engineer and consultant, remotely from Accra, Ghana.",
+  lead: "Freelance and consulting software engineering for product teams, delivered remotely from Accra, Ghana.",
   detail:
     "More than eight years of delivery across fintech, IoT, enterprise portals, learning platforms and security products, for teams in Ghana, Europe and the United States. Every offer below links to the work that supports it.",
   /** Ghana keeps GMT all year: no daylight saving. */
   timezone:
     "GMT (UTC+0) all year, which covers the European working day and US East Coast mornings.",
-  engagements:
-    "Fixed-scope projects, ongoing contracts and consulting, part-time or full-time for a set period.",
+  // Part-time, full-time and fixed-scope availability is not on record yet.
+  engagements: "Contract and consulting engagements, delivered remotely.",
 } as const;
 
 export const services: Service[] = [
@@ -54,16 +59,16 @@ export const services: Service[] = [
     problem:
       "Interfaces that are slow on real networks, hard to change, or built differently in every product.",
     offer: [
-      "React, Next.js and TypeScript applications",
+      "React and TypeScript applications",
       "Frontend architecture and component systems",
       "Framework-agnostic Web Components for portals that embed into other systems",
       "Performance work for users on slow or unstable connections",
     ],
-    technologies: ["React", "Next.js", "TypeScript", "Vue", "Angular", "Web Components", "PWAs"],
+    technologies: ["React", "TypeScript", "Vue", "Angular", "Web Components", "PWAs"],
     evidence: [
       {
         experienceId: "tech11",
-        text: "Built modular insurance and enterprise web portals with Web Components for tech11 GmbH in Germany, on a freelance contract.",
+        text: "Built modular web portals with JavaScript Web Components for tech11 GmbH of Würzburg, Germany, on a remote freelance contract.",
       },
       {
         experienceId: "nsano",
@@ -75,7 +80,7 @@ export const services: Service[] = [
       },
     ],
     deliverables: [
-      "Working code in your repository, through reviewable pull requests",
+      "Code delivered through reviewable pull requests",
       "A component structure the next developer can follow",
       "Load-time measurements before and after any performance work",
     ],
@@ -90,13 +95,12 @@ export const services: Service[] = [
       "Web applications from database to interface",
       "APIs in NestJS, Node.js, Laravel or .NET",
       "Payment, banking and third-party integrations",
-      "Authentication and authorisation",
     ],
     technologies: ["Node.js", "NestJS", "Laravel", "C# and .NET", "PostgreSQL", "MongoDB", "REST APIs"],
     evidence: [
       {
         experienceId: "8d-digital",
-        text: "Built a merchant acquisition platform at 8D Digital that cut SME onboarding time by 50%, with banking API and USSD gateway integrations.",
+        text: "At 8D Digital, developed a merchant acquisition platform that cut SME onboarding time by about 50% by digitising manual processes, built a mobile payments app with banking API integration, and integrated USSD gateways for transaction processing.",
       },
       {
         projectSlug: "stride",
@@ -125,8 +129,8 @@ export const services: Service[] = [
       "One mobile app for iOS and Android that has to handle money, field work or bad connectivity.",
     offer: [
       "Flutter apps for iOS and Android from one codebase",
-      "Mobile app architecture that stays readable as screens multiply",
-      "API, payment and device integrations",
+      "Mobile app architecture and project structure",
+      "API and payment integrations",
       "Offline handling for unstable networks",
     ],
     technologies: ["Flutter", "Dart", "Firebase", "REST APIs"],
@@ -141,7 +145,7 @@ export const services: Service[] = [
       },
       {
         projectSlug: "banbo",
-        text: "Delivered the Banbo insurance app and web platform from zero to launch.",
+        text: "Delivered the Banbo mobile app and web platform, for comparing and buying vehicle and personal insurance, from zero to launch.",
       },
       {
         experienceId: "nsano",
@@ -149,7 +153,7 @@ export const services: Service[] = [
       },
     ],
     deliverables: [
-      "App store ready builds for iOS and Android",
+      "Release builds for iOS and Android, ready for store submission",
       "A project structure with tests around the business logic",
       "Release notes and a handover of the build and signing setup",
     ],
@@ -195,7 +199,7 @@ export const services: Service[] = [
       "A team that ships, but without clear ownership, standards or a release rhythm.",
     offer: [
       "Interim technical lead or head of delivery",
-      "Architecture and technology decisions, written down",
+      "Architecture and technology decisions",
       "Engineering standards: branching, code review and QA gates",
       "Hiring, onboarding and mentoring engineers",
     ],
@@ -203,11 +207,11 @@ export const services: Service[] = [
     evidence: [
       {
         experienceId: "code-raccoon",
-        text: "Head of Technical Delivery at Code Raccoon: led a team of 11 engineers across client work and internal products, and hired and onboarded engineers.",
+        text: "Head of Technical Delivery at Code Raccoon: led delivery across client work and internal products with a team of 11 engineers, and hired, onboarded and mentored engineers.",
       },
       {
         experienceId: "juduh",
-        text: "Technical lead at Juduh: led five engineers across Accra and Minnesota, and introduced QA gates, code review and branching standards.",
+        text: "Technical lead at Juduh: managed five engineers across Accra and Minnesota, introduced QA gates, code review and automated testing, and set branching standards.",
       },
       {
         experienceId: "grundfos",
@@ -216,8 +220,8 @@ export const services: Service[] = [
     ],
     deliverables: [
       "Decision records for the architecture choices made",
-      "Team standards written down, with the reasons behind them",
-      "A delivery process the team keeps running after the engagement",
+      "Team standards documented, with the reasons behind them",
+      "A documented delivery process the team can run without me",
     ],
   },
   {
@@ -228,8 +232,8 @@ export const services: Service[] = [
       "Software that should be secure by default, without a separate security project.",
     offer: [
       "OWASP practices applied while building, not after",
-      "Token-based authentication and careful payment flows",
-      "Pipelines ready to carry security checks",
+      "Token-based authentication (JWT) and secure payment flows",
+      "CI/CD pipelines structured so security checks can be added",
     ],
     technologies: ["OWASP practices", "JWT", "GitHub Actions"],
     evidence: [
@@ -243,7 +247,7 @@ export const services: Service[] = [
       },
     ],
     deliverables: [
-      "Security considered in every change I deliver, as part of the engineering above",
+      "Security treated as part of the engineering work above, not as a separate project",
     ],
     exclusions:
       "Application security and DevSecOps are my developing specialisation. I do not offer penetration testing, formal security audits, vulnerability assessments or compliance certification.",
@@ -263,9 +267,9 @@ export const engagementSteps = [
       "What I will do, what I will not, and how we will both know it is done.",
   },
   {
-    title: "Delivery in small steps",
+    title: "Delivery in agreed milestones",
     detail:
-      "Working in your repository and tools, with something reviewable every week.",
+      "Working in your repository and tools, with progress updates and reviewable deliverables at agreed intervals.",
   },
   {
     title: "A clean handover",
