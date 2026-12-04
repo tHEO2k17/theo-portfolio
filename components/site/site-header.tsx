@@ -45,18 +45,15 @@ export function SiteHeader() {
         Skip to content
       </a>
       <div className="container-x flex h-(--header-h) items-center justify-between gap-6">
-        <Link
-          href="/"
-          className="flex items-center gap-3 no-underline"
-          aria-label="Theophilus Paintsil, home"
-        >
-          <span
-            aria-hidden="true"
-            className="grid size-10 place-items-center bg-ink text-[0.9375rem] font-[850] text-cream font-stretch-125%"
-          >
+        {/* The link is named by its own text, "TP Theophilus Paintsil", so the
+            visible "TP" is part of the name (WCAG 2.5.3, label in name). The
+            full name is visually hidden below 640px and from 1024px to
+            1279px, where the nav needs the room, but screen readers keep it. */}
+        <Link href="/" className="flex items-center gap-3 no-underline">
+          <span className="grid size-10 place-items-center bg-ink text-[0.9375rem] font-[850] text-cream font-stretch-125%">
             TP
           </span>
-          <span className="hidden text-[1.0625rem] leading-none font-[850] tracking-tight uppercase font-stretch-120% sm:block lg:hidden xl:block">
+          <span className="sr-only text-[1.0625rem] leading-none font-[850] tracking-tight uppercase font-stretch-120% sm:not-sr-only lg:sr-only xl:not-sr-only">
             Theophilus Paintsil
           </span>
         </Link>
