@@ -7,8 +7,11 @@ import { getPageSocialMetadata, HOME_DESCRIPTION } from '@/lib/seo';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 import './globals.css';
 
+// `subsets` only decides what is preloaded: the latin-ext face is still
+// declared and loads on demand. No page text needs it today (ɔ comes from the
+// open-o font below), so preloading its 86 KB on every page only delayed LCP.
 const archivo = Archivo({
-  subsets: ['latin', 'latin-ext'],
+  subsets: ['latin'],
   axes: ['wdth'],
   variable: '--font-archivo',
   display: 'swap',

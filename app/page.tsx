@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import Link from "next/link";
 import { ArrowLink } from "@/components/site/arrow-link";
 import { ArrowRight } from "@/components/site/icons";
@@ -21,6 +21,52 @@ import {
 import { getHomeStructuredData } from "@/lib/structured-data";
 import { getArticleNoteType, writingTopicLabels } from "@/lib/writing";
 import portrait from "@/public/theophilus-portrait.jpg";
+
+const PORTRAIT_ALT =
+  "Portrait of Theophilus Paintsil in round metal glasses and a black t-shirt.";
+
+/** A 1x1 transparent GIF: what the hidden portrait resolves to. */
+const BLANK_IMAGE =
+  "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+
+const portraitVariants = {
+  mobile: {
+    // Shown below 48rem (md). At md and up it resolves to BLANK_IMAGE.
+    hiddenMedia: "(min-width: 48rem)",
+    sizes: "92vw",
+    className: "aspect-[2/1] h-auto w-full object-cover object-[50%_36%]",
+  },
+  desktop: {
+    hiddenMedia: "(max-width: 47.99rem)",
+    sizes: "(min-width: 1360px) 400px, 30vw",
+    className: "aspect-[4/5] h-auto w-full object-cover object-[50%_35%]",
+  },
+} as const;
+
+/**
+ * The hero portrait is the mobile LCP element. Each crop lives in its own
+ * figure, and a <picture> source swaps the hidden one for an inline blank, so
+ * each viewport downloads one portrait, at high fetch priority. (next/image
+ * preloads every `priority` image at every width, so both downloaded before.)
+ */
+function Portrait({ variant }: { variant: keyof typeof portraitVariants }) {
+  const config = portraitVariants[variant];
+  const { props } = getImageProps({
+    src: portrait,
+    alt: PORTRAIT_ALT,
+    sizes: config.sizes,
+    placeholder: "blur",
+    loading: "eager",
+    fetchPriority: "high",
+    className: config.className,
+  });
+  return (
+    <picture className="block">
+      <source media={config.hiddenMedia} srcSet={BLANK_IMAGE} />
+      <img {...props} alt={PORTRAIT_ALT} />
+    </picture>
+  );
+}
 
 export default function HomePage() {
   const featured = getFeaturedProjects();
@@ -55,14 +101,7 @@ export default function HomePage() {
             </ul>
 
             <figure className="portrait-frame mt-6 mr-[var(--offset)] md:hidden">
-              <Image
-                src={portrait}
-                alt="Portrait of Theophilus Paintsil in round metal glasses and a black t-shirt."
-                priority
-                placeholder="blur"
-                sizes="92vw"
-                className="aspect-[2/1] h-auto w-full object-cover object-[50%_36%]"
-              />
+              <Portrait variant="mobile" />
             </figure>
 
             <p className="t-h2 mt-5 max-w-[19ch] text-[1.625rem] md:mt-12 md:text-[length:var(--text-h2)]">
@@ -84,14 +123,7 @@ export default function HomePage() {
 
           <div className="col-span-4 md:col-span-4 md:pt-28 lg:pt-44">
             <figure className="portrait-frame hidden md:block">
-              <Image
-                src={portrait}
-                alt="Portrait of Theophilus Paintsil in round metal glasses and a black t-shirt."
-                priority
-                placeholder="blur"
-                sizes="(min-width: 1360px) 400px, 30vw"
-                className="aspect-[4/5] h-auto w-full object-cover object-[50%_35%]"
-              />
+              <Portrait variant="desktop" />
             </figure>
             <Manifest
               className="mt-8"
