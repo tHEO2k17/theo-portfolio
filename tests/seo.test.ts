@@ -215,6 +215,20 @@ describe("services", () => {
     }
   });
 
+  it("cites no project scope, title or stack that is not on record", () => {
+    const text = JSON.stringify(services);
+    expect(text).not.toContain('"projectSlug":"stride"');
+    expect(text).not.toContain("Next.js");
+    expect(text.toLowerCase()).not.toContain("lead mobile developer");
+    for (const service of services) {
+      for (const evidence of service.evidence) {
+        if (evidence.projectSlug === "borga-money") {
+          expect(evidence.text, "Borga feature attribution").not.toMatch(/\bFX\b|KYC|wallet/);
+        }
+      }
+    }
+  });
+
   it("has unique anchor ids", () => {
     const ids = services.map((service) => service.id);
     expect(new Set(ids).size).toBe(ids.length);

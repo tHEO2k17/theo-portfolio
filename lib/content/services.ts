@@ -6,9 +6,11 @@
  *   sentence taken from that record. Tests check every reference resolves.
  * - Echo is not cited: no personal ownership of its backend, frontend or
  *   infrastructure is on record yet.
- * - Borga Money, Banbo and Stride are cited with their published project
- *   wording only. Their organisation, dates and personal scope are still open
- *   questions in CONTENT-REVIEW.md: do not add detail until confirmed.
+ * - Borga Money and Banbo are cited only with the scope the owner confirmed
+ *   (Borga: end-to-end ownership of the Flutter app; Banbo: the development
+ *   lifecycle). No title, client, dates or team attribution is on record.
+ * - Stride is not cited: no component ownership is on record.
+ * - Next.js is not cited until a professional role or project names it.
  * - No availability (part-time, full-time, fixed scope) is stated beyond the
  *   published profile: contract and consulting work, remote.
  * - Security is an emerging specialisation. It is offered only as security
@@ -72,7 +74,7 @@ export const services: Service[] = [
       },
       {
         experienceId: "nsano",
-        text: "Built progressive web apps at Nsano that cut load times by 35% on low-bandwidth connections.",
+        text: "Built progressive web apps at Nsano for low-bandwidth connections, with a 35% page load speed improvement.",
       },
       {
         experienceId: "code-raccoon",
@@ -100,11 +102,7 @@ export const services: Service[] = [
     evidence: [
       {
         experienceId: "8d-digital",
-        text: "At 8D Digital, developed a merchant acquisition platform that cut SME onboarding time by about 50% by digitising manual processes, built a mobile payments app with banking API integration, and integrated USSD gateways for transaction processing.",
-      },
-      {
-        projectSlug: "stride",
-        text: "Built across the stack for Stride: the Node.js API, React frontend and PostgreSQL data layer, with CI/CD and cloud deployment.",
+        text: "At 8D Digital, developed a merchant acquisition platform that cut SME onboarding time by approximately 50% by digitising manual processes, built a mobile payments app with banking API integration, and integrated USSD gateways for transaction processing.",
       },
       {
         experienceId: "juduh",
@@ -141,11 +139,11 @@ export const services: Service[] = [
       },
       {
         projectSlug: "borga-money",
-        text: "Lead mobile developer on Borga Money: cross-border remittance with real-time FX, KYC and multi-currency wallets.",
+        text: "Owned the production Flutter app for Borga Money end to end: architecture, features, APIs, state management and deployment workflows, including transaction reliability on unstable networks. It reached production and the app stores, with more than 20,000 users before I left.",
       },
       {
         projectSlug: "banbo",
-        text: "Delivered the Banbo mobile app and web platform, for comparing and buying vehicle and personal insurance, from zero to launch.",
+        text: "Handled the development lifecycle of Banbo, a platform for comparing and buying vehicle and personal insurance, through to production and the app stores.",
       },
       {
         experienceId: "nsano",

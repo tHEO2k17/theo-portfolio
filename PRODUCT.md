@@ -56,7 +56,7 @@ Confirmed by the owner (2026-12-03) and used verbatim across Home, About, Contac
 
 - Portrait: `public/theophilus-portrait.jpg` (2048x1805, black background, black t-shirt, round metal glasses).
 - Experience: nine positions at eight organisations, with dates and engagement types confirmed by the owner, in `lib/content/experience.ts`. Code Raccoon (Software Engineer, then Head of Technical Delivery) ended in August 2026.
-- Four metrics from the previously published site, each kept with its own organisation: Nsano (load times cut by 35%), 8D Digital (SME onboarding cut by 50%), Grundfos (release cycle time cut by about 40%), Juduh (manual deployment effort cut by over 60%). They are self-reported, not audited.
+- Four metrics from the previously published site, each kept with its own organisation: Nsano ("35% page load speed improvement", wording kept until the measurement is verified), 8D Digital (SME onboarding cut by approximately 50%), Grundfos (release cycle time cut by about 40%), Juduh (manual deployment effort cut by over 60%). They are self-reported, not audited.
 - Case studies: Grundfos Flow (consulting) and Mirrored Defense (contract).
 - Projects with confirmed detail but no case study: Ambylon and Ambylon Craft (Code Raccoon; team builds, with the owner's leadership role stated separately), Echo (ongoing client project), NOC Power Monitoring and Ticketing (proposal and proof of concept), Bɔdo (personal product). Plus Borga Money, MoveGH, Stride, Banbo, Pamo and Tekora AI (`lib/content/projects.ts`).
 - 15 published articles (`content/articles/`), kept (confirmed 2026-12-03). They use generated Open Graph cards; the stock cover photos were removed.
