@@ -1,6 +1,6 @@
 # theopaintsil.online
 
-Personal site of Theophilus Paintsil: Software Engineer, Application Security, DevSecOps.
+Personal site of Theophilus Paintsil, Senior Software Engineer: Technical Delivery, Application Security and DevSecOps.
 
 Next.js 16 (App Router, fully static), React 19, TypeScript (strict), Tailwind CSS 4. Deployed on Netlify.
 

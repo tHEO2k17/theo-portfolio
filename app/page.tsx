@@ -99,11 +99,16 @@ export default function HomePage() {
               Paintsil
             </h1>
 
-            <ul className="role-strip mt-5 md:mt-7" aria-label="Focus">
-              {profile.roles.map((role) => (
-                <li key={role}>{role}</li>
-              ))}
-            </ul>
+            {/* Title first, specialisations under it: the order the
+                name, title and focus should be read in. */}
+            <div className="role-strip mt-5 md:mt-7">
+              <p className="role-strip-title">{profile.title}</p>
+              <ul className="role-strip-list" aria-label="Specialisations">
+                {profile.specialisations.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </div>
 
             <figure className="portrait-frame mt-6 mr-[var(--offset)] md:hidden">
               <Portrait variant="mobile" />

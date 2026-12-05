@@ -41,7 +41,7 @@ export const offlineFirst: ArticleSource = {
       "silent-loss",
       "The worst outcome is silent loss",
       p(
-        "Two kinds of work shaped how I think about connectivity. One was transaction reliability in the production Flutter app at Borga Money, where requests had to survive unstable mobile networks. The other was building Flutter apps for field operations as a consultant on Grundfos's Flow platform, used by technicians who do not get to choose where the signal is good. The detailed designs of those apps are not mine to publish; the patterns below are general, and the code is illustrative.",
+        "Two kinds of work shaped how I think about connectivity. One was transaction reliability in the production Flutter app at Borga Money, where requests had to survive unstable mobile networks. The other was building Flutter apps for field operations as a consultant on [Grundfos's Flow platform](/work/grundfos-flow), used by technicians who do not get to choose where the signal is good. The detailed designs of those apps are not mine to publish; the patterns below are general, and the code is illustrative.",
       ),
       note(
         "Illustrative example",
