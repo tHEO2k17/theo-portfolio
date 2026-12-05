@@ -859,13 +859,18 @@
 
 /* ---------- Reduced motion and print ----------------------------------- */
 
+/* Transitions are switched off, not shortened. transition-property defaults
+   to "all", so a non-zero duration on every element would start a transition
+   on every property change. Mermaid measures its labels as soon as it styles
+   them, mid-transition, and laid diagrams out on a canvas about three times
+   too large for readers who reduce motion. */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 1ms !important;
     animation-iteration-count: 1 !important;
-    transition-duration: 1ms !important;
+    transition-duration: 0s !important;
   }
 }
 
