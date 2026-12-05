@@ -8,6 +8,7 @@ import {
   getArticleWordCount,
   getRelatedArticles,
 } from "@/lib/articles";
+import { getCaseStudyProjects } from "@/lib/content";
 import { STATIC_ROUTES } from "@/lib/routes";
 import { MAX_DESCRIPTION_LENGTH } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
@@ -159,7 +160,10 @@ describe("article diagrams", () => {
 });
 
 describe("article links", () => {
-  const routes = new Set<string>(STATIC_ROUTES.map((route) => route.path));
+  const routes = new Set<string>([
+    ...STATIC_ROUTES.map((route) => route.path),
+    ...getCaseStudyProjects().map((project) => `/work/${project.slug}`),
+  ]);
 
   it.each(articles.map((a) => [a.slug, a] as const))(
     "%s links only to pages that exist",
@@ -180,6 +184,23 @@ describe("article links", () => {
       }
     },
   );
+
+  it("links a named client to its case study, once, at the first mention", () => {
+    const caseStudies = [
+      { name: "Grundfos", href: "/work/grundfos-flow" },
+      { name: "Juduh", href: "/work/mirrored-defense" },
+    ];
+    for (const article of articles) {
+      const tokens = proseOf(article).flatMap(tokenizeInline);
+      for (const { name, href } of caseStudies) {
+        const first = tokens.findIndex((token) => token.value.includes(name));
+        if (first === -1) continue;
+        expect(tokens[first], `${article.slug}: first ${name}`).toMatchObject({ kind: "link", href });
+        const count = tokens.filter((token) => token.kind === "link" && token.href === href).length;
+        expect(count, `${article.slug}: ${href}`).toBe(1);
+      }
+    }
+  });
 
   it("links every article to at least one other article in its text", () => {
     for (const article of articles) {
@@ -224,8 +245,6 @@ describe("article search and sharing", () => {
       title: article.title,
       description: article.excerpt,
       slug: article.slug,
-      author: article.author,
-      authorRole: article.authorRole,
       publishedAt: article.publishedAt,
       updatedAt: article.updatedAt,
       tags: article.tags,

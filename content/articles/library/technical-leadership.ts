@@ -42,7 +42,7 @@ export const technicalLeadership: ArticleSource = {
       "green-but-late",
       "Green builds, merged pull requests, missed goal",
       p(
-        "I have led engineering teams in a few shapes: as technical lead for five engineers split between Accra and Minnesota at Juduh, as Head of Technical Delivery for eleven engineers at Code Raccoon, and earlier as the developer who mentored juniors and introduced coding standards at Nsano. The most useful thing those roles taught me is that a team's output is rarely limited by how well individuals write code.",
+        "I have led engineering teams in a few shapes: as technical lead for five engineers split between Accra and Minnesota at [Juduh](/work/mirrored-defense), as Head of Technical Delivery for eleven engineers at Code Raccoon, and earlier as the developer who mentored juniors and introduced coding standards at Nsano. The most useful thing those roles taught me is that a team's output is rarely limited by how well individuals write code.",
       ),
       note(
         "Illustrative example",

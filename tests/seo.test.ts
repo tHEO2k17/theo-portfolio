@@ -13,7 +13,13 @@ import {
   servicesIntro,
 } from "@/lib/content";
 import { CASE_STUDIES_LAST_MODIFIED, STATIC_ROUTES } from "@/lib/routes";
-import { HOME_DESCRIPTION, HOME_TITLE, MAX_DESCRIPTION_LENGTH, OG_IMAGE_ALT } from "@/lib/seo";
+import {
+  getPageMetadata,
+  HOME_DESCRIPTION,
+  HOME_TITLE,
+  MAX_DESCRIPTION_LENGTH,
+  OG_IMAGE_ALT,
+} from "@/lib/seo";
 import {
   PERSON_DESCRIPTION,
   PERSON_ID,
@@ -26,6 +32,7 @@ import {
   getPersonSchema,
   getProfilePageStructuredData,
   getServicesStructuredData,
+  getWebSiteSchema,
 } from "@/lib/structured-data";
 
 type Node = Record<string, unknown>;
@@ -129,8 +136,6 @@ describe("structured data", () => {
       title: "t",
       description: "d",
       slug: "s",
-      author: "Theophilus Paintsil",
-      authorRole: "Software Engineer",
       publishedAt: "2026-01-01",
       tags: [],
       wordCount: 1,
@@ -254,24 +259,31 @@ describe("education", () => {
 });
 
 describe("positioning", () => {
-  const roles = [
-    "Senior Software Engineer",
-    "Technical Delivery",
-    "Application Security",
-    "DevSecOps",
-  ];
+  const title = "Senior Software Engineer";
+  const specialisations = ["Technical Delivery", "Application Security", "DevSecOps"];
 
-  it("shows the four roles in order on the home strip", () => {
-    expect([...profile.roles]).toEqual(roles);
+  it("leads with the name, then the title, then the specialisations", () => {
+    expect(profile.name).toBe("Theophilus Paintsil");
+    expect(profile.displayName).toBe(profile.name.toUpperCase());
+    expect(profile.title).toBe(title);
+    expect([...profile.specialisations]).toEqual(specialisations);
   });
 
-  it("uses the same roles in the home title, job title and share image text", () => {
-    expect(HOME_TITLE.startsWith("Theophilus Paintsil | ")).toBe(true);
-    expect(PERSON_JOB_TITLE).toBe(roles.join(" | "));
-    for (const role of roles) {
-      expect(HOME_TITLE, role).toContain(role);
-      expect(OG_IMAGE_ALT, role).toContain(role);
-    }
+  it("keeps the home title short enough to show whole in search results", () => {
+    expect(HOME_TITLE).toBe(`Theophilus Paintsil | ${title}`);
+    expect(HOME_TITLE.length).toBeLessThanOrEqual(60);
+  });
+
+  it("gives one job title, and names the specialisations in the share image text", () => {
+    expect(PERSON_JOB_TITLE).toBe(title);
+    expect(OG_IMAGE_ALT.startsWith(`Theophilus Paintsil, ${title}`)).toBe(true);
+    for (const item of specialisations) expect(OG_IMAGE_ALT, item).toContain(item);
+  });
+
+  it("uses the definitive professional description for the Person", () => {
+    expect(PERSON_DESCRIPTION).toBe(
+      "Software engineer with 8+ years of experience building web, mobile and cloud systems, developing deeper expertise in application security and secure software delivery.",
+    );
   });
 
   it("describes AppSec and DevSecOps as developing, on an engineering base", () => {
@@ -281,12 +293,63 @@ describe("positioning", () => {
     }
   });
 
-  it("claims no security credential or service that is not on record", () => {
-    const text = [HOME_TITLE, HOME_DESCRIPTION, PERSON_DESCRIPTION, WEBSITE_DESCRIPTION, profile.intro]
+  it("claims no security credential, service or years of security work that are not on record", () => {
+    const text = [HOME_TITLE, HOME_DESCRIPTION, PERSON_DESCRIPTION, WEBSITE_DESCRIPTION, OG_IMAGE_ALT, profile.intro]
       .join(" ")
       .toLowerCase();
     for (const phrase of ["penetration test", "pentest", "certified", "security architect", "security expert", "audit"]) {
       expect(text, phrase).not.toContain(phrase);
     }
+    expect(text).not.toMatch(/years?\b[^.]{0,30}\b(security|cybersecurity|appsec|devsecops)\b[^.]{0,10}experience/);
+    expect(text).not.toMatch(/\d+\+? years? (of |in )?(cyber|application |app)?sec/);
+  });
+});
+
+describe("identity in structured data", () => {
+  const home = `${SITE_URL}/`;
+
+  it("names the Person and the WebSite the same way, at the home URL", () => {
+    const person = getPersonSchema();
+    expect(person.name).toBe("Theophilus Paintsil");
+    expect(person.url).toBe(home);
+    expect(person.jobTitle).toBe(PERSON_JOB_TITLE);
+    const site = getWebSiteSchema();
+    expect(site.name).toBe("Theophilus Paintsil");
+    expect(site.url).toBe(home);
+  });
+
+  it("gives every Person node on an article page the same name and URL, and one job title", () => {
+    const graph = (getArticleStructuredData as (input: object) => Node[])({
+      title: "t",
+      description: "d",
+      slug: "s",
+      publishedAt: "2026-01-01",
+      tags: [],
+      wordCount: 1,
+    });
+    const people: Node[] = [];
+    const walk = (value: unknown) => {
+      if (Array.isArray(value)) return value.forEach(walk);
+      if (value && typeof value === "object") {
+        const node = value as Node;
+        if (node["@id"] === PERSON_ID) people.push(node);
+        Object.values(node).forEach(walk);
+      }
+    };
+    walk(graph);
+    expect(people.length).toBeGreaterThan(1);
+    for (const person of people) {
+      expect(person.name).toBe("Theophilus Paintsil");
+      expect(person.url).toBe(home);
+    }
+    const titles = new Set(people.map((person) => person.jobTitle).filter(Boolean));
+    expect([...titles]).toEqual([PERSON_JOB_TITLE]);
+  });
+
+  it("gives Twitter/X cards the same image alt text as Open Graph", () => {
+    const meta = getPageMetadata({ title: "About", description: "d", path: "/about" });
+    const images = meta.twitter?.images;
+    const list = (Array.isArray(images) ? images : [images]) as { alt?: string }[];
+    expect(list[0]?.alt).toBe(OG_IMAGE_ALT);
   });
 });
