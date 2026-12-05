@@ -24,6 +24,11 @@ async function renderMermaid(source: string, elementId: string) {
       startOnLoad: false,
       securityLevel: "strict",
       theme: "base",
+      // Mermaid 12 defaults to the ELK layout and a new look, which re-lay
+      // out and recolour existing diagrams. Keep the layout and look the
+      // diagrams were drawn for.
+      layout: "dagre",
+      look: "classic",
       themeVariables: {
         darkMode: false,
         background: cream,
