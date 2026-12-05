@@ -201,7 +201,7 @@ flowchart TB
         ],
       }),
       p(
-        "In operational software, such as the field and device dashboards I worked on at Grundfos, the same loop applies to operators rather than customers: are the people relying on the system getting what they need from it, and how would we know if they were not?",
+        "In operational software, such as the field and device dashboards I worked on at [Grundfos](/work/grundfos-flow), the same loop applies to operators rather than customers: are the people relying on the system getting what they need from it, and how would we know if they were not?",
       ),
     ),
     section(

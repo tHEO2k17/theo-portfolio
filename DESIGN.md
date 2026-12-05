@@ -160,7 +160,7 @@ A four-colour palette taken from the portrait: black ink on warm cream paper, wi
 ### Neutral
 - **Warm Paper Cream** (`cream`): the page ground, button and input fills, frame interiors, and all type on charcoal or ink. Also the `theme-color` for browser chrome.
 - **Charcoal Band** (`charcoal`): inverted section bands (home Security, Security focus areas, About direction) and the home closing frame. On cream it is the muted text colour (`.t-muted`, field hints, placeholders, disabled button text). Ink is never used for a full band except the footer.
-- **Shadow Grey** (`grey`): secondary text on dark ground only (muted copy in charcoal bands, footer roles and colophon, security topic tags), the inverse button's offset shadow, and the code-block scrollbar.
+- **Shadow Grey** (`grey`): secondary text on dark ground only (muted copy in charcoal bands, footer specialisations and colophon, security topic tags), the inverse button's offset shadow, and the code-block scrollbar.
 
 ### Contrast pairs (WCAG 2.2 AA, measured)
 - Ink on cream: 17.52:1.
@@ -212,7 +212,7 @@ All h1–h4 default to weight 800, line-height 1.05, letter-spacing -0.015em and
 **Rhythm.** Sections are separated by clamp(4.5rem, 9vw, 8.5rem) of block padding. A ruled section draws a 3px rule inside the content box, aligned to the grid, then the same section space below it. Section header to content is 2.5rem (3.5rem from md). Page headers use 3.5rem top and bottom (5rem from md).
 
 **Breakpoints.**
-- 640px (sm): role strip goes from stacked to three cells in a row; header wordmark appears; contact form fields pair up; footer colophon goes horizontal.
+- 640px (sm): the role strip's specialisations go from stacked to three cells in a row; header wordmark appears; contact form fields pair up; footer colophon goes horizontal.
 - 768px (md): 4 to 12 columns; portrait moves from a wide 16:9 crop under the role strip to a 4:5 frame in its own column.
 - 1024px (lg): full horizontal nav replaces the Menu button, and the header wordmark hides until 1280px (xl) to make room for it; display size switches to clamp(4rem, 7.1vw, 6rem); header height grows from 4.25rem to 4.75rem; delivered-roles grid goes to four columns.
 
@@ -298,7 +298,7 @@ There are no cards in the soft sense; there are frames.
 - **Header:** sticky, cream, 3px ink bottom rule, height 4.25rem (4.75rem from lg). Left: a 2.5rem ink square monogram "TP" plus the name in Archivo 850 at wdth 120, uppercase (name shown from 640px, visually hidden again from 1024px to 1279px so the seven-item nav and the Contact button fit inside the container, and shown from 1280px). The name is screen-reader text when visually hidden, never `display: none`, and the link has no aria-label: its accessible name is its own text, "TP Theophilus Paintsil", so the visible "TP" is always part of it (WCAG 2.5.3).
 - **Desktop (from 1024px):** text links in Archivo bold 0.9375rem at wdth 108, padding 0.5rem 0.75rem; hover and current page (`aria-current="page"`) are an ink block with cream text. Contact sits apart as a compact primary button.
 - **Mobile (below 1024px):** a secondary "Menu" button opens a full-screen modal dialog with an ink scrim; the menu is a ruled list of uppercase links at clamp(1.75rem, 8vw, 2.5rem), wdth 118, with the current page underlined at 3px. It closes on navigation, on backdrop click, on Escape, and when the viewport grows to desktop; focus returns to the Menu button.
-- **Footer:** ink ground, cream text, name at headline size, roles and colophon in grey, link columns using inline links; a 2px charcoal rule above the colophon.
+- **Footer:** ink ground, cream text, name at headline size, the title in cream and the specialisations and colophon in grey, link columns using inline links; a 2px charcoal rule above the colophon.
 
 ### Section header
 Large heading on the left (6–7 columns), supporting lead copy on the right from column 8, aligned to the heading's bottom edge. Nothing sits above the heading.
@@ -307,7 +307,7 @@ Large heading on the left (6–7 columns), supporting lead copy on the right fro
 Inner pages open with a 10-column uppercase Headline Large title, the lead intro offset to start at column 5 on a 66ch measure, and an optional block below for stamps, a manifest or actions.
 
 ### Role strip (signature)
-The three positioning roles in one 3px-ruled box: the first cell is an ink block, the others cream, separated by 3px rules. Archivo 800 at wdth 115, clamp(0.9375rem, 0.85rem + 0.4vw, 1.1875rem). Stacked on mobile, three in a row from 640px. On load each cell wipes in from the left with a clip-path reveal over 720ms on the system ease, staggered 0, 110 and 220ms. This is the site's one authored motion.
+The professional title and its three specialisations in one 3px-ruled box. "Senior Software Engineer" sits in a full-width ink bar (Archivo 800); the specialisations sit under it in cream cells (Archivo 750) separated by 3px rules. Both at wdth 115, clamp(0.9375rem, 0.85rem + 0.4vw, 1.1875rem). The bar's width and fill rank the title above the specialisations. Specialisations are stacked on mobile and three in a row from 640px, except from 768 to 999px, where the portrait column narrows the hero and they stack again rather than break words. On load each cell wipes in from the left with a clip-path reveal over 720ms on the system ease, staggered 0, 110, 220 and 330ms. This is the site's one authored motion.
 
 ### Portrait frame
 The portrait sits in a 3px ink frame on the hollow offset shadow, 4:5 in its own column from 768px, 16:9 cropped wide under the role strip on mobile.

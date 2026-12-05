@@ -14,17 +14,24 @@ web
 
 ## Product Purpose
 
-The personal site of Theophilus Paintsil (theopaintsil.online). It establishes him as **Software Engineer | Application Security | DevSecOps**: an engineer with 8+ years shipping web, mobile, backend and cloud software who is now moving into secure software engineering. Success means a visitor understands that positioning within one viewport, finds proof of delivery in the work and experience, sees an honest, growing security practice, and contacts him.
+The personal site of Theophilus Paintsil (theopaintsil.online). It establishes him as a **Senior Software Engineer**, with **Technical Delivery · Application Security · DevSecOps** as supporting specialisations: an engineer with 8+ years shipping web, mobile, backend and cloud software who is now moving into secure software engineering. Success means a visitor understands that positioning within one viewport, finds proof of delivery in the work and experience, sees an honest, growing security practice, and contacts him.
 
 ## Positioning
 
 An experienced delivery engineer and technical lead (fintech in West Africa, IoT water systems for Grundfos, a cybersecurity product for Juduh, enterprise frontends for tech11) expanding into AppSec and DevSecOps. The security direction is presented as active development backed by labs and practical work, never as an established security architect or penetration tester career.
 
+Identity, confirmed by the owner (2026-12-04), all read from `profile` in `lib/content/profile.ts`:
+
+- Name: "Theophilus Paintsil" in metadata and structured data; displayed as "THEOPHILUS PAINTSIL" (never lowercase styling). The home `h1` carries the strongest type on the site.
+- Title: "Senior Software Engineer". Specialisations: "Technical Delivery · Application Security · DevSecOps". This is the reading order everywhere: name, title, specialisations.
+- Professional description (Person structured data): "Software engineer with 8+ years of experience building web, mobile and cloud systems, developing deeper expertise in application security and secure software delivery."
+- AppSec and DevSecOps are developing specialisations. Never imply years of security experience, penetration testing, formal auditing or certification.
+
 Confirmed by the owner (2026-12-03) and used verbatim across Home, About, Contact, the footer, metadata, Open Graph cards and structured data (all read from `profile` in `lib/content/profile.ts`):
 
 - Headline: "Building software. Securing systems. Improving how technology ships."
-- Intro: "I build web, mobile and cloud software, understand the systems behind it, and focus on making software delivery more secure."
-- Availability: "Open to senior engineering, application security and DevSecOps opportunities, remote or hybrid, as well as consulting engagements."
+- Intro: "I build web, mobile and cloud software and lead the teams and pipelines that ship it. Application security and DevSecOps are my developing specialisations, built on that engineering background."
+- Availability: "Open to senior engineering and technical delivery roles, remote, hybrid or with international teams, and to consulting and contract engagements. In security, to application security and DevSecOps roles that build on an engineering background."
 - Security closing: "I am looking for teams where delivery experience counts and security depth can grow."
 
 ## Operating Context
@@ -44,7 +51,7 @@ Confirmed by the owner (2026-12-03) and used verbatim across Home, About, Contac
 - Do not invent project descriptions, outcomes, metrics, employers, technologies or responsibilities. Facts that are not on record are omitted from the site, never shown as placeholders, and logged in `CONTENT-REVIEW.md`.
 - Confidential: the NOC proof of concept's client is never named, and Echo's client and its private audit findings are never published.
 - Phone number and WhatsApp are not shown publicly (confirmed 2026-12-03).
-- Domain: https://theopaintsil.online. Social: linkedin.com/in/theopaintsil, github.com/tHEO2k17.
+- Domain: <https://theopaintsil.online>. Social: linkedin.com/in/theopaintsil, github.com/tHEO2k17.
 
 ## Brand Commitments
 

@@ -1,6 +1,7 @@
 import { OG_IMAGE_PATH } from "./seo";
 import { profile } from "./content/profile";
 import {
+  HOME_URL,
   PERSON_DESCRIPTION,
   PERSON_ID,
   PERSON_JOB_TITLE,
@@ -36,7 +37,7 @@ export function getPersonSchema() {
     "@id": PERSON_ID,
     name: SITE_NAME,
     jobTitle: PERSON_JOB_TITLE,
-    url: SITE_URL,
+    url: HOME_URL,
     image: `${SITE_URL}/theophilus-portrait.jpg`,
     sameAs: [...PERSON_SAME_AS],
     description: PERSON_DESCRIPTION,
@@ -64,7 +65,7 @@ export function getPersonSchema() {
 }
 
 /** A reference to the one Person node, for authors and providers. */
-export const personRef = { "@id": PERSON_ID, name: SITE_NAME, url: SITE_URL };
+export const personRef = { "@id": PERSON_ID, name: SITE_NAME, url: HOME_URL };
 
 /**
  * About is the profile page: Google reads ProfilePage with the Person as its
@@ -106,7 +107,7 @@ export function getWebSiteSchema() {
     "@type": "WebSite",
     "@id": SITE_ID,
     name: SITE_NAME,
-    url: SITE_URL,
+    url: HOME_URL,
     description: WEBSITE_DESCRIPTION,
     publisher: { "@id": PERSON_ID },
     inLanguage: "en",
@@ -162,8 +163,6 @@ type ArticleSchemaInput = {
   title: string;
   description: string;
   slug: string;
-  author: string;
-  authorRole: string;
   publishedAt: string;
   updatedAt?: string;
   tags: string[];
@@ -175,8 +174,6 @@ export function getArticleStructuredData({
   title,
   description,
   slug,
-  author,
-  authorRole,
   publishedAt,
   updatedAt,
   tags,
@@ -194,7 +191,9 @@ export function getArticleStructuredData({
       "@type": "BlogPosting",
       headline: title,
       description,
-      author: { "@type": "Person", ...personRef, name: author, jobTitle: authorRole },
+      // The page carries the full Person node below; the author points to it
+      // rather than restating a name or job title that could drift from it.
+      author: { "@type": "Person", ...personRef },
       datePublished: publishedAt,
       dateModified: updatedAt ?? publishedAt,
       mainEntityOfPage: url,
