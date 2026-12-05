@@ -46,7 +46,7 @@ export const kubernetesGitops: ArticleSource = {
       "why-gitops",
       "Why the repository should decide what runs",
       p(
-        "As a consultant on Grundfos's Flow platform, I built the CI/CD pipeline with Azure DevOps, Docker and Kubernetes, which cut release cycle time by about 40% and removed inconsistencies between environments, and designed delivery pipelines that used Argo CD, Helm and GitHub Actions. That system's design is not mine to publish. This article describes the general approach, with illustrative configuration, and the details I would insist on in any similar setup.",
+        "As a consultant on [Grundfos's Flow platform](/work/grundfos-flow), I built the CI/CD pipeline with Azure DevOps, Docker and Kubernetes, which cut release cycle time by about 40% and removed inconsistencies between environments, and designed delivery pipelines that used Argo CD, Helm and GitHub Actions. That system's design is not mine to publish. This article describes the general approach, with illustrative configuration, and the details I would insist on in any similar setup.",
       ),
       p(
         "The traditional pipeline ends with a step that pushes to the cluster: `kubectl apply` or `helm upgrade` run from CI with cluster credentials. It works, but the cluster's real state drifts from anything written down, the CI system holds powerful credentials, and answering \"what exactly is running in production, and since when?\" means reading pipeline logs.",

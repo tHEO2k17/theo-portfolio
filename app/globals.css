@@ -570,15 +570,17 @@
 
   /* ---------- Hero ------------------------------------------------------ */
 
+  /* The professional title in an ink bar, the specialisations ruled under
+     it: width and fill rank the title above them. */
   .role-strip {
     display: grid;
-    grid-template-columns: 1fr;
     width: fit-content;
     max-width: 100%;
     border: var(--rule) solid var(--color-ink);
   }
 
-  .role-strip > li {
+  .role-strip-title,
+  .role-strip-list > li {
     padding: 0.75rem 1rem;
     font-weight: 800;
     font-stretch: 115%;
@@ -586,49 +588,54 @@
     line-height: 1.15;
   }
 
-  .role-strip > li + li {
-    border-top: var(--rule) solid var(--color-ink);
-  }
-
-  .role-strip > li:first-child {
+  .role-strip-title {
     background: var(--color-ink);
     color: var(--color-cream);
   }
 
-  /* Two ruled columns from 640px: four roles do not fit on one line beside
-     the portrait, and a 2 x 2 grid keeps every cell ruled on all sides. */
-  @media (min-width: 640px) {
-    .role-strip {
-      grid-template-columns: repeat(2, auto);
+  .role-strip-list {
+    display: grid;
+    grid-template-columns: 1fr;
+    border-top: var(--rule) solid var(--color-ink);
+  }
+
+  .role-strip-list > li {
+    font-weight: 750;
+  }
+
+  .role-strip-list > li + li {
+    border-top: var(--rule) solid var(--color-ink);
+  }
+
+  /* The three specialisations share one ruled row where it fits whole: from
+     640px, except between 768 and 1000px, where the portrait column narrows the
+     hero and the row would break words inside its cells. */
+  @media (min-width: 640px) and (max-width: 767.98px), (min-width: 1000px) {
+    .role-strip-list {
+      grid-template-columns: repeat(3, auto);
     }
 
-    .role-strip > li + li {
+    .role-strip-list > li + li {
       border-top: 0;
-    }
-
-    .role-strip > li:nth-child(even) {
       border-left: var(--rule) solid var(--color-ink);
-    }
-
-    .role-strip > li:nth-child(n + 3) {
-      border-top: var(--rule) solid var(--color-ink);
     }
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .role-strip > li {
+    .role-strip-title,
+    .role-strip-list > li {
       animation: wipe-in 720ms var(--ease-out) both;
     }
 
-    .role-strip > li:nth-child(2) {
+    .role-strip-list > li:nth-child(1) {
       animation-delay: 110ms;
     }
 
-    .role-strip > li:nth-child(3) {
+    .role-strip-list > li:nth-child(2) {
       animation-delay: 220ms;
     }
 
-    .role-strip > li:nth-child(4) {
+    .role-strip-list > li:nth-child(3) {
       animation-delay: 330ms;
     }
   }

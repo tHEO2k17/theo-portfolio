@@ -38,47 +38,38 @@ async function loadAssets() {
   };
 }
 
-/** The home role strip as a ruled 2 x 2 grid: four roles do not fit in one row beside the portrait. */
+/** The home role strip: the title in an ink bar, the specialisations ruled under it. */
 function RoleStrip() {
-  const rows = [profile.roles.slice(0, 2), profile.roles.slice(2, 4)];
+  const cell = {
+    display: "flex",
+    alignItems: "center",
+    padding: "10px 18px",
+    fontSize: 24,
+    fontWeight: 800,
+  } as const;
   return (
-    <div style={{ display: "flex", flexDirection: "column", border: `5px solid ${INK}`, width: 620 }}>
-      {rows.map((row, rowIndex) => (
-        <div
-          key={row.join()}
-          style={{
-            display: "flex",
-            borderTop: rowIndex === 0 ? "none" : `5px solid ${INK}`,
-          }}
-        >
-          {row.map((role, index) => {
-            const first = rowIndex === 0 && index === 0;
-            return (
-              <div
-                key={role}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  width: index === 0 ? 345 : 265,
-                  padding: "10px 16px",
-                  fontSize: 23,
-                  fontWeight: 800,
-                  background: first ? INK : CREAM,
-                  color: first ? CREAM : INK,
-                  borderLeft: index === 0 ? "none" : `5px solid ${INK}`,
-                }}
-              >
-                {role}
-              </div>
-            );
-          })}
-        </div>
-      ))}
+    <div style={{ display: "flex", flexDirection: "column", border: `5px solid ${INK}`, alignSelf: "flex-start" }}>
+      <div style={{ ...cell, background: INK, color: CREAM }}>{profile.title}</div>
+      <div style={{ display: "flex", borderTop: `5px solid ${INK}` }}>
+        {profile.specialisations.map((item, index) => (
+          <div
+            key={item}
+            style={{
+              ...cell,
+              fontSize: 21,
+              fontWeight: 500,
+              borderLeft: index === 0 ? "none" : `5px solid ${INK}`,
+            }}
+          >
+            {item}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
 
-/** Site-wide card: name, roles and the portrait. */
+/** Site-wide card: name, title, specialisations and the portrait. */
 export async function renderProfileCard() {
   const { fonts, portrait } = await loadAssets();
 
@@ -115,8 +106,9 @@ export async function renderProfileCard() {
               textTransform: "uppercase",
             }}
           >
-            <span>Theophilus</span>
-            <span>Paintsil</span>
+            {profile.displayName.split(" ").map((word) => (
+              <span key={word}>{word}</span>
+            ))}
           </div>
           <RoleStrip />
           <div
@@ -238,10 +230,17 @@ export async function renderTitleCard(options: {
           }}
         >
           <div style={{ display: "flex", flexDirection: "column" }}>
-            <span style={{ fontSize: 30, fontWeight: 800 }}>Theophilus Paintsil</span>
-            <span style={{ fontSize: 22, fontWeight: 500, color: "#242424" }}>
-              {options.detail ?? "Senior Software Engineer · Technical Delivery · AppSec · DevSecOps"}
+            <span style={{ fontSize: 30, fontWeight: 800, letterSpacing: 0.5 }}>
+              {profile.displayName}
             </span>
+            <span style={{ fontSize: 22, fontWeight: 800, marginTop: 4 }}>
+              {options.detail ?? profile.title}
+            </span>
+            {options.detail ? null : (
+              <span style={{ fontSize: 20, fontWeight: 500, color: "#242424", marginTop: 2 }}>
+                {profile.specialisations.join(" · ")}
+              </span>
+            )}
           </div>
           <span style={{ fontFamily: "Martian Mono", fontSize: 18, color: INK }}>
             THEOPAINTSIL.ONLINE
