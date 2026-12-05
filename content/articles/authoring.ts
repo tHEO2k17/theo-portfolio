@@ -96,5 +96,5 @@ export const ref = (label: string, url: string): ArticleReadMoreLink => ({
 
 export const AUTHOR = {
   author: "Theophilus Paintsil",
-  authorRole: "Software engineer",
+  authorRole: "Senior Software Engineer",
 } as const;

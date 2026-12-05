@@ -7,12 +7,17 @@ import type {
 export const profile = {
   name: "Theophilus Paintsil",
   shortName: "Theo",
-  roles: [
-    "Senior Software Engineer",
-    "Technical Delivery",
-    "Application Security",
-    "DevSecOps",
-  ],
+  /** Display form of the name: the site sets it in capitals. */
+  displayName: "THEOPHILUS PAINTSIL",
+  /** The professional title. It leads; the specialisations support it. */
+  title: "Senior Software Engineer",
+  specialisations: ["Technical Delivery", "Application Security", "DevSecOps"],
+  /**
+   * The professional description, used for the Person entity. AppSec and
+   * DevSecOps are developing specialisations, not years of security work.
+   */
+  description:
+    "Software engineer with 8+ years of experience building web, mobile and cloud systems, developing deeper expertise in application security and secure software delivery.",
   /** Display statement on the home page and the Open Graph card. */
   statement:
     "Building software. Securing systems. Improving how technology ships.",

@@ -47,7 +47,7 @@ export const flutterArchitecture: ArticleSource = {
       'where-it-breaks',
       'Fine at three screens, broken at twelve',
       p(
-        "I have spent a good part of my career in Flutter: I owned the production app at Borga Money end to end, including its architecture and state management, built Flutter field apps as a consultant on Grundfos's Flow platform, and took Banbo to the app stores on my own. The structural problems that appear as these apps grow are remarkably consistent, and they rarely have anything to do with Flutter itself.",
+        "I have spent a good part of my career in Flutter: I owned the production app at Borga Money end to end, including its architecture and state management, built Flutter field apps as a consultant on [Grundfos's Flow platform](/work/grundfos-flow), and took Banbo to the app stores on my own. The structural problems that appear as these apps grow are remarkably consistent, and they rarely have anything to do with Flutter itself.",
       ),
       p(
         'A new app starts with a few screens, and putting an HTTP call inside a widget feels harmless. By the time there are a dozen screens, the same patterns have multiplied:',
