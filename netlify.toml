@@ -2,5 +2,12 @@
   command = "npm run build"
   publish = ".next"
 
+# Pin the build to the Node 22 line, the same major the CI workflow uses
+# (NODE_VERSION in .github/workflows/ci.yml). Netlify resolves "22" to the
+# latest 22.x release, which meets Vite 7 (>= 22.12) and Next.js 16 (>= 20.9).
+# Without a pin, the build follows the site's UI setting or Netlify's default.
+[build.environment]
+  NODE_VERSION = "22"
+
 [[plugins]]
   package = "@netlify/plugin-nextjs"
