@@ -42,7 +42,7 @@ export const ciPipeline: ArticleSource = {
       "trust",
       "A pipeline is only as useful as the trust people place in it",
       p(
-        "CI/CD has been a recurring part of my work: GitHub Actions workflows at Juduh that reduced manual deployment effort by over 60%, quality gates across products at Code Raccoon, and an Azure DevOps, Docker and Kubernetes pipeline at Grundfos that cut release cycle time by about 40%. The lesson that held across all of them is that the technical setup matters less than whether developers believe the result.",
+        "CI/CD has been a recurring part of my work: GitHub Actions workflows at [Juduh](/work/mirrored-defense) that reduced manual deployment effort by over 60%, quality gates across products at Code Raccoon, and an Azure DevOps, Docker and Kubernetes pipeline at [Grundfos](/work/grundfos-flow) that cut release cycle time by about 40%. The lesson that held across all of them is that the technical setup matters less than whether developers believe the result.",
       ),
       note(
         "Illustrative example",
