@@ -25,3 +25,33 @@ describe("article code blocks", () => {
     for (const tag of pres) expect(tag).toContain("tabIndex={0}");
   });
 });
+
+describe("reduced motion", () => {
+  const css = read("app/globals.css");
+  const block = (() => {
+    const start = css.indexOf("@media (prefers-reduced-motion: reduce)");
+    expect(start).toBeGreaterThan(-1);
+    let depth = 0;
+    for (let i = css.indexOf("{", start); i < css.length; i++) {
+      if (css[i] === "{") depth++;
+      if (css[i] === "}" && --depth === 0) return css.slice(start, i + 1);
+    }
+    return "";
+  })();
+
+  it("still cuts animations short for readers who reduce motion", () => {
+    expect(block).toMatch(/animation-duration:\s*1ms\s*!important/);
+    expect(block).toMatch(/animation-iteration-count:\s*1\s*!important/);
+  });
+
+  // A non-zero duration here starts a transition on every property of every
+  // element (transition-property defaults to "all"). Mermaid then measured its
+  // labels mid-transition and drew flowcharts on a canvas about three times too
+  // large, only for readers who reduce motion.
+  it("switches transitions off instead of shortening them", () => {
+    const durations = [...block.matchAll(/transition-duration:\s*([^;!]+)/g)].map((m) => m[1].trim());
+    expect(durations.length).toBeGreaterThan(0);
+    for (const value of durations) expect(value).toMatch(/^0m?s$/);
+    expect(block).not.toMatch(/transition:\s*(?!none)/);
+  });
+});
