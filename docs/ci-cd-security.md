@@ -47,34 +47,67 @@ builds `master` for production.
   duplicate GitHub secret scanning, GitGuardian, CodeQL and the audit for a
   small static site, and each adds a dependency to maintain.
 
-## Repository settings (manual, by the owner)
+## Repository settings
 
-These live in GitHub settings, not in files, so they are not changed by this
-pipeline:
+These live in GitHub and Netlify settings, not in workflow files, so this
+pipeline cannot change them. The owner changes them by hand.
 
-1. **Ruleset for `master`.** Require a pull request, require these status
-   checks to pass, block force pushes and deletions:
-   - `Typecheck, lint, test and build`
-   - `Dependency audit`
-   - `Dependency review`
-   - `CodeQL (javascript-typescript)`
-   - `CodeQL (actions)`
-2. **Dependency graph, Dependabot alerts and Dependabot security updates.**
-   All three are currently disabled. Enable them under Settings > Advanced
-   Security. The **Dependency review** job needs the dependency graph: until
-   it is enabled, the job fails with `403 Forbidden` from the dependency
-   review API. After enabling it, check that the job lists changes to
-   `pnpm-lock.yaml` on a pull request that touches dependencies.
-3. **Private vulnerability reporting.** Optional. Lets people report issues
-   privately.
-4. **Netlify.** Keep production deploys limited to `master`. Leave the deploy
-   previews on.
+### Configured
 
-Status checked on 4 December 2026: secret scanning and push protection were
-enabled; the dependency graph, Dependabot alerts and Dependabot security
-updates were disabled; `master` had no branch
-protection or ruleset; CodeQL default setup was not configured (this workflow
-is the advanced setup, so default setup should stay off).
+Checked against the GitHub API on 5 December 2026.
+
+| Control | State |
+|---|---|
+| Dependency graph | Enabled. The **Dependency review** job depends on it. |
+| Dependabot alerts | Enabled. |
+| Dependabot security updates | Enabled. Dependabot opens pull requests for vulnerable dependencies. |
+| Secret scanning and push protection | Enabled. |
+| CodeQL | Advanced setup through `codeql.yml`. Default setup is off and should stay off, so the two do not conflict. |
+| `master` ruleset ("master protection") | Active, with no bypass actors. The rules are listed below. |
+
+The `master` ruleset:
+
+- **Pull request required.** Every change reaches `master` through a pull
+  request. No approving review is required: this is a single-maintainer
+  repository, and the status checks are the gate.
+- **Required status checks, strict.** The branch must be up to date with
+  `master`, and these checks must pass:
+  - `Typecheck, lint, test and build`
+  - `Dependency audit`
+  - `Dependency review`
+  - `CodeQL (javascript-typescript)`
+  - `CodeQL (actions)`
+- **Code scanning results.** A pull request is blocked by a CodeQL security
+  alert of high severity or above, or by any CodeQL error.
+- **Force pushes blocked.**
+- **Deletion of `master` blocked.**
+
+Netlify builds on Node 22, pinned with `NODE_VERSION` in `netlify.toml`. This
+is the same major version that `ci.yml` uses.
+
+### Dependency remediation
+
+- `pnpm.overrides` in `package.json` raise vulnerable transitive dependencies
+  to patched releases. Each override is scoped to the vulnerable range, for
+  example `zod@<4.6.6`, so it stops applying once the parent package ships the
+  fix itself.
+- Dependabot regenerates `pnpm-lock.yaml` without these overrides, so its
+  pull requests can fail `pnpm install --frozen-lockfile`. Before merging one,
+  regenerate the lockfile with pnpm 9 on the branch and check that the
+  overrides are still there.
+- Version ranges stay tight where a minor release changed behaviour. For
+  example, `mermaid` is held at `~11.16.1` because 11.17 changed diagram
+  layout.
+
+### Planned or optional, not configured
+
+- **Private vulnerability reporting.** Off. Turning it on would let people
+  report issues privately.
+- **Secret scanning for non-provider patterns, and validity checks.** Off.
+- **Required approving reviews.** Not required while the repository has one
+  maintainer.
+- **Netlify.** Keep production deploys limited to `master`, and leave deploy
+  previews on. Check this in the Netlify UI; GitHub cannot see it.
 
 ## Updating a pinned action
 
